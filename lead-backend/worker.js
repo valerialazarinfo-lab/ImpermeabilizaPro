@@ -1,4 +1,4 @@
-// ImpermeabilizaPro private lead intake. Deploy separately as a Cloudflare Worker.
+// Lazar & Souza private lead intake. Deploy separately as a Cloudflare Worker.
 // Bind D1 database as LEADS_DB. Set TURNSTILE_SECRET, RESEND_API_KEY,
 // RESEND_FROM, LEADS_TO as encrypted Worker secrets/variables, never in GitHub.
 const ORIGIN='https://impermeabilizapro.pt';
