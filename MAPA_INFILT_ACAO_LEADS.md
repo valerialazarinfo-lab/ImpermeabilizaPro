@@ -6,7 +6,7 @@ O simulador está alojado no GitHub Pages (website estático). Neste momento NÃ
 
 ## Implementação recomendada (sem credenciais no GitHub)
 1. Criar endpoint HTTPS serverless dedicado POST /api/leads com segredo apenas no serviço, fora do repositório público.
-2. Configurar allowlist de origem https://impermeabilizapro.pt, CORS rigoroso, limite de tamanho de payload, validação de dados no servidor, rate limiting, honeypot e proteção anti-abuso.
+2. Configurar allowlist de origem https://lazarsouza.pt, CORS rigoroso, limite de tamanho de payload, validação de dados no servidor, rate limiting, honeypot e proteção anti-abuso.
 3. Aceitar só dados necessários: tipo, situação, localidade, area opcional, acessos, momento, base, descrição, contacto fornecido e consentimento. Não enviar dados de contacto ao Analytics.
 4. Guardar pedido em base de dados privada com ID e timestamp, usar encriptação em trânsito, retenção definida e acesso restrito ao responsável.
 5. Disparar notificação por email empresarial através de fornecedor transacional com domínio autenticado (SPF/DKIM/DMARC); não usar senha do Gmail nem API key no navegador.

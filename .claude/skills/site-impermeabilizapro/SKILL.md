@@ -1,9 +1,9 @@
 ---
 name: site-impermeabilizapro
-description: Melhorar, gerar, testar e publicar o site impermeabilizapro.pt (calculadora, preços, páginas de serviço/zona/obras/guias, SEO, páginas legais). Usar sempre que o pedido for sobre o site da Lazar & Souza.
+description: Melhorar, gerar, testar e publicar o site lazarsouza.pt (calculadora, preços, páginas de serviço/zona/obras/guias, SEO, páginas legais). Usar sempre que o pedido for sobre o site da Lazar & Souza.
 ---
 
-# Site impermeabilizapro.pt: como trabalhar
+# Site lazarsouza.pt: como trabalhar
 
 Fala com a Valeria em português de Portugal. Esta skill é só para o site. Custos internos, margens e CRM tratam-se noutra conversa, com o Google Drive como base de dados: daqui não se mexe nisso.
 

@@ -2,9 +2,9 @@
 O projeto está no GitHub Pages, que não executa código de backend. Estes ficheiros são uma implementação preparada, **não um endpoint ativo**.
 
 ## Infraestrutura proposta
-- Cloudflare Worker em `https://leads.impermeabilizapro.pt/api/leads` (só depois de configurar DNS/domínio).
+- Cloudflare Worker em `https://leads.lazarsouza.pt/api/leads` (só depois de configurar DNS/domínio).
 - Cloudflare D1: base de dados privada com tabela em `schema.sql`, binding `LEADS_DB`.
-- Cloudflare Turnstile em `impermeabilizapro.pt`, com chave pública `sitekey` no cliente e segredo `TURNSTILE_SECRET` no Worker.
+- Cloudflare Turnstile em `lazarsouza.pt`, com chave pública `sitekey` no cliente e segredo `TURNSTILE_SECRET` no Worker.
 - Resend para notificação ao `proimpermeabiliza@gmail.com`, com domínio de envio verificado, variável `RESEND_FROM` e segredo `RESEND_API_KEY`.
 - `LEADS_TO=proimpermeabiliza@gmail.com`.
 
@@ -16,7 +16,7 @@ O projeto está no GitHub Pages, que não executa código de backend. Estes fich
 5. Instalar rota e DNS HTTPS. Testar com pedidos fictícios e verificar D1 + email.
 6. **Só após testes**, inserir antes de `lead-delivery.js` no HTML:
 ```html
-<script>window.IMPERMEABILIZAPRO_LEADS={endpoint:"https://leads.impermeabilizapro.pt/api/leads",sitekey:"CHAVE_PUBLICA_REAL"};</script>
+<script>window.IMPERMEABILIZAPRO_LEADS={endpoint:"https://leads.lazarsouza.pt/api/leads",sitekey:"CHAVE_PUBLICA_REAL"};</script>
 ```
 7. Testar telemóvel, desktop, indisponibilidade de rede, spam e duplicados.
 8. Rever política de privacidade, prazo de retenção, eliminação e acesso seguro aos pedidos. Implementar reenvio de emails falhados e limpeza periódica dos registos antes do lançamento.
