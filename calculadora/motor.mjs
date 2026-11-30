@@ -1,5 +1,5 @@
 /*
- * Motor da calculadora ImpermeabilizaPro. Não contém preços: tudo vem de precos.csv (fonte única).
+ * Motor da calculadora Lazar & Souza. Não contém preços: tudo vem de precos.csv (fonte única).
  * Funciona no navegador (import) e em Node (testes: node --test calculadora/motor.test.mjs).
  *
  * Cálculo (valor médio de cada linha = (min + max) / 2):
@@ -63,7 +63,7 @@ export function calcular(entrada, t) {
   if (sup?.regras.includes('servico_a_parte')) {
     return { estado: 'avaliacao', motivo: 'As casas de banho e zonas interiores são um serviço à parte: o orçamento é feito depois de vermos fotografias. O mínimo de m² não se aplica.' };
   }
-  if (sup?.regras.includes('excluido')) return { estado: 'excluido', motivo: `${sup.descricao}: este trabalho não é feito pela ImpermeabilizaPro.` };
+  if (sup?.regras.includes('excluido')) return { estado: 'excluido', motivo: `${sup.descricao}: este trabalho não é feito pela Lazar & Souza.` };
   if (!Number.isFinite(area) || area <= 0) return { estado: 'invalido', falta: 'area', motivo: 'Indique a área aproximada em m².' };
   if (area < minimo) return { estado: 'abaixo_minimo', minimo, motivo: `O mínimo de obra é ${minimo} m².` };
   if (area > cfg(t, 'area_maxima_m2')) {
@@ -76,7 +76,7 @@ export function calcular(entrada, t) {
     if (!esc[g]) return { estado: 'invalido', falta: g, motivo: 'Responda a todas as perguntas.' };
   }
   for (const g of PERGUNTAS) {
-    if (esc[g].regras.includes('excluido')) return { estado: 'excluido', motivo: `${esc[g].descricao}: este trabalho não é feito pela ImpermeabilizaPro.` };
+    if (esc[g].regras.includes('excluido')) return { estado: 'excluido', motivo: `${esc[g].descricao}: este trabalho não é feito pela Lazar & Souza.` };
   }
   for (const g of PERGUNTAS) {
     if (esc[g].regras.includes('avaliacao')) return { estado: 'avaliacao', motivo: `${esc[g].descricao}: precisamos de ver fotografias antes de indicar um valor.` };

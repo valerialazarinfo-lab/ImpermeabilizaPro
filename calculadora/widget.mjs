@@ -77,7 +77,7 @@ export async function montarCalculadora(raiz) {
   let materialEscolhido = false;
   form.elements.material.addEventListener('change', () => { materialEscolhido = true; });
   const desc = (g, d) => t[g][d[g]]?.descricao || '—';
-  const mensagem = (d, r) => ['Olá, fiz a estimativa na calculadora do site ImpermeabilizaPro.', '',
+  const mensagem = (d, r) => ['Olá, fiz a estimativa na calculadora do site Lazar & Souza.', '',
     'Cliente: ' + desc('cliente', d), 'Superfície: ' + desc('superficie', d), 'Área: ' + (d.area || '—') + ' m²', 'Localização: ' + desc('localizacao', d),
     'Material: ' + desc('material', d), 'Fornecimento: ' + desc('fornecimento', d), 'Superfície/suporte: ' + desc('suporte', d), 'Remoção: ' + desc('remocao', d), 'Acesso: ' + desc('acesso', d),
     'Ralos: ' + (d.ralos || 0), 'Remates: ' + desc('remates', d), 'Isolamento: ' + desc('isolamento', d), 'Acabamento: ' + desc('acabamento', d), 'Prazo: ' + desc('urgencia', d), '',

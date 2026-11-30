@@ -27,7 +27,7 @@ EMPRESA = dict(denominacao="LAZAR & SOUZA, LDA", nipc="519771311", tipo="Socieda
                conservatoria="Conservatória do Registo Comercial", registada=True)
 EMPRESA_LEGAL = (f"{EMPRESA['denominacao']} · {EMPRESA['tipo']} · Sede: {EMPRESA['sede']} · "
                  f"NIPC e matrícula {EMPRESA['nipc']}, {EMPRESA['conservatoria']} · Capital social {EMPRESA['capital']}")
-EMPRESA_FRASE = (f"ImpermeabilizaPro é uma marca da {EMPRESA['denominacao']}, sociedade por quotas com sede na {EMPRESA['sede']}, "
+EMPRESA_FRASE = (f"Lazar & Souza é o nome comercial da {EMPRESA['denominacao']}, sociedade por quotas com sede na {EMPRESA['sede']}, "
                  f"NIPC e matrícula {EMPRESA['nipc']} ({EMPRESA['conservatoria']}), capital social {EMPRESA['capital']}.")
 WA_BASE = "https://wa.me/351930446198?text="
 e = lambda s: html.escape(str(s), quote=True)
@@ -146,7 +146,7 @@ PAGINAS = {
         precos=PRECOS_TELA, faq=[("Que sistema usam numa cobertura plana?", "Normalmente tela asfáltica em duas camadas com acabamento mineral quando fica exposta. Em coberturas com muitos remates ou equipamentos, membrana líquida."), FAQ_MIN, FAQ_IVA],
         servico="Impermeabilização de coberturas planas", oferta=("material", "tela_2")),
     "terracos": dict(
-        titulo="Impermeabilização de Terraços: Preço por m² | ImpermeabilizaPro",
+        titulo="Impermeabilização de Terraços: Preço por m² | Lazar & Souza",
         desc=f"Impermeabilização de terraços de cobertura, sobre garagens e de condomínios. Tela asfáltica ou membrana líquida, a partir de {MIN} m². Preço por m² na hora.",
         eyebrow="TERRAÇOS", h1="Impermeabilização de terraços",
         sub="Terraços de cobertura, sobre garagens e de condomínios. Com ou sem remoção do sistema antigo.",
@@ -158,7 +158,7 @@ PAGINAS = {
         precos=PRECOS_TERRACO, faq=[("É preciso levantar o pavimento?", "Nem sempre. Em alguns casos aplica-se o sistema sobre o cerâmico existente; noutros, levantar é a única forma de garantir o resultado. Decidimos depois de ver fotografias."), FAQ_MIN, FAQ_IVA],
         servico="Impermeabilização de terraços", oferta=("material", "tela_2")),
     "impermeabilizacao-terraco-garagem": dict(
-        titulo="Impermeabilização de Terraço sobre Garagem: Preço por m² | ImpermeabilizaPro",
+        titulo="Impermeabilização de Terraço sobre Garagem: Preço por m² | Lazar & Souza",
         desc=f"Infiltrações no teto da garagem? Impermeabilização de terraços e lajes sobre garagens de prédios e condomínios, com tela asfáltica, a partir de {MIN} m². Preço por m² na hora.",
         eyebrow="TERRAÇOS SOBRE GARAGENS", h1="Impermeabilização de terraço sobre garagem",
         sub="Para infiltrações no teto da garagem: impermeabilização do terraço ou da laje por cima, em prédios, condomínios e obra nova. Já fizemos um terraço sobre garagem com 440 m².",
@@ -177,7 +177,7 @@ PAGINAS = {
         servico="Impermeabilização de terraço sobre garagem", oferta=("material", "tela_2"),
         wa="Olá, temos infiltrações no teto da garagem e queria uma proposta para impermeabilizar o terraço por cima. Tem cerca de [m²] e fica em [localidade]."),
     "paredes": dict(
-        titulo="Impermeabilização de Caves e Paredes Enterradas | ImpermeabilizaPro",
+        titulo="Impermeabilização de Caves e Paredes Enterradas | Lazar & Souza",
         desc=f"Impermeabilização de caves, fundações e paredes enterradas com tela asfáltica, em obra nova e reabilitação. A partir de {MIN} m². Preço por m².",
         eyebrow="CAVES E PAREDES ENTERRADAS", h1="Impermeabilização de caves e paredes enterradas",
         sub="Fundações, muros e paredes em contacto com o terreno, em obra nova e reabilitação. Já executámos mais de 3.000 m² numa só obra.",
@@ -190,7 +190,7 @@ PAGINAS = {
         faq=[("Fazem só a mão de obra?", "Sim. Trabalhamos com material e mão de obra ou só a execução, em subempreitada."), FAQ_MIN, FAQ_IVA],
         servico="Impermeabilização de caves e paredes enterradas", oferta=("material", "tela_1")),
     "tela-asfaltica": dict(
-        titulo="Aplicação de Tela Asfáltica em Coberturas e Terraços | ImpermeabilizaPro",
+        titulo="Aplicação de Tela Asfáltica em Coberturas e Terraços | Lazar & Souza",
         desc=f"Aplicação de tela asfáltica de uma ou duas camadas em coberturas, terraços e paredes enterradas. A partir de {MIN} m². Veja o preço por m².",
         eyebrow="TELA ASFÁLTICA", h1="Aplicação de tela asfáltica",
         sub="Uma ou duas camadas, soldadas a maçarico, com ou sem acabamento mineral. Coberturas, terraços e paredes enterradas.",
@@ -224,7 +224,7 @@ PAGINAS = {
         precos=PRECOS_TELA, faq=[("A tela antiga tem de ser retirada?", "Se estiver descolada, com bolhas ou várias camadas sobrepostas, sim. Se estiver aderente, pode servir de base."), FAQ_IVA, FAQ_MIN],
         servico="Aplicação de tela asfáltica", oferta=("material", "tela_2")),
     "reparacao-infiltracoes": dict(
-        titulo="Infiltrações em Coberturas e Terraços | ImpermeabilizaPro",
+        titulo="Infiltrações em Coberturas e Terraços | Lazar & Souza",
         desc=f"Infiltrações em coberturas planas e terraços de prédios, armazéns e condomínios: renovação completa da impermeabilização a partir de {MIN} m².",
         eyebrow="INFILTRAÇÕES", h1="Infiltrações em coberturas e terraços",
         sub=f"Quando a impermeabilização já não protege, renovamos o sistema inteiro. Não fazemos pequenas reparações pontuais: trabalhamos a partir de {MIN} m².",
@@ -235,7 +235,7 @@ PAGINAS = {
         precos=PRECOS_TELA[:4], faq=[("Fazem reparações pequenas?", f"Não. Fazemos a renovação da impermeabilização em coberturas e áreas planas a partir de {MIN} m²."), FAQ_IVA, FAQ_ZONA],
         servico="Renovação de impermeabilização com infiltrações", oferta=("material", "tela_2")),
     "humidade-parede-exterior": dict(
-        titulo="Humidade em Paredes Exteriores e Enterradas | ImpermeabilizaPro",
+        titulo="Humidade em Paredes Exteriores e Enterradas | Lazar & Souza",
         desc=f"Impermeabilização de paredes exteriores até ao 1.º piso e paredes enterradas com humidade. Obras a partir de {MIN} m². Preço por m².",
         eyebrow="PAREDES", h1="Humidade em paredes exteriores e enterradas",
         sub="Paredes encostadas ao terreno, muros e paredes exteriores até ao 1.º piso. Não fazemos trabalhos em grande altura.",
@@ -247,7 +247,7 @@ PAGINAS = {
         faq=[("Fazem fachadas de prédios?", "Só até ao 1.º piso, sem andaimes de grande altura."), FAQ_MIN, FAQ_IVA],
         servico="Impermeabilização de paredes", oferta=("material", "membrana_liquida")),
     "casas-de-banho": dict(
-        titulo="Impermeabilização de Casas de Banho | ImpermeabilizaPro",
+        titulo="Impermeabilização de Casas de Banho | Lazar & Souza",
         desc="Impermeabilização de casas de banho e zonas húmidas interiores antes do revestimento. Serviço à parte, orçamentado depois de vermos fotografias.",
         eyebrow="CASAS DE BANHO", h1="Impermeabilização de casas de banho",
         sub="Zonas de duche, cantos e passagens de tubos, antes do revestimento. É um serviço à parte: orçamentamos depois de ver fotografias.",
@@ -259,7 +259,7 @@ PAGINAS = {
         servico="Impermeabilização de casas de banho", oferta=None,
         wa="Olá, preciso de impermeabilizar uma casa de banho. A obra fica em [localidade]. Posso enviar fotografias."),
     "empresas": dict(
-        titulo="Subempreitada de Impermeabilização para Construtoras | ImpermeabilizaPro",
+        titulo="Subempreitada de Impermeabilização para Construtoras | Lazar & Souza",
         desc=f"Subempreitada de impermeabilização para construtoras e empreiteiros: coberturas, terraços e paredes enterradas. Com material ou só mão de obra. A partir de {MIN} m².",
         eyebrow="CONSTRUTORAS E EMPREITEIROS", h1="Subempreitada de impermeabilização para construtoras",
         sub="Coberturas, terraços e paredes enterradas, com material e mão de obra ou só a execução. Integrados no planeamento da sua obra.",
@@ -301,7 +301,7 @@ PAGINAS = {
             email=("Pedido de proposta: terraço de condomínio",
                    "Olá,\n\nCondomínio (localidade): \nÁrea aproximada do terraço (m²): \nAcesso à cobertura: \n\nSeguem em anexo as fotografias do terraço.\n"))),
     "precos-impermeabilizacao": dict(
-        titulo="Preços de Impermeabilização por m² em 2026 | ImpermeabilizaPro",
+        titulo="Preços de Impermeabilização por m² em 2026 | Lazar & Souza",
         desc=f"Tabela de preços de impermeabilização por m² em 2026: tela asfáltica, membrana líquida e cimentícia, com e sem IVA, e acréscimos. Obras a partir de {MIN} m².",
         eyebrow="PREÇOS 2026", h1="Preços de impermeabilização por m²",
         sub="Tabela de preços com e sem IVA, para obras a partir de 100 m². Para o valor da sua obra, use a calculadora.",
@@ -358,7 +358,7 @@ for i, (slug, d) in enumerate(LOCAIS.items()):
     n = d["nome"]
     em = d.get("em", "em")  # "na Amadora", "no Cadaval"
     PAGINAS["impermeabilizacao-" + slug] = dict(
-        titulo=f"Impermeabilização {em} {n}: Coberturas e Terraços | ImpermeabilizaPro",
+        titulo=f"Impermeabilização {em} {n}: Coberturas e Terraços | Lazar & Souza",
         desc=f"Impermeabilização de coberturas planas, terraços e caves {em} {n}, para construtoras, condomínios e empresas. A partir de {MIN} m². Veja o preço por m².",
         eyebrow=f"IMPERMEABILIZAÇÃO · {n.upper()}", h1=f"Impermeabilização {em} {n}",
         sub=f"Coberturas planas, terraços e caves {em} {n}, para construtoras, condomínios e empresas. Obras a partir de {MIN} m².",
@@ -393,7 +393,7 @@ def pagina(slug, p):
     wa = WA_BASE + urllib.parse.quote(p.get("wa", "Olá, gostaria de pedir uma proposta de impermeabilização. A obra tem cerca de [m²] e fica em [localidade]."))
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}
     serv = {"@context": "https://schema.org", "@type": "Service", "name": p["servico"], "serviceType": "Impermeabilização", "url": url,
-            "provider": {"@type": "HomeAndConstructionBusiness", "@id": NEGOCIO_ID, "name": "ImpermeabilizaPro", "legalName": EMPRESA["denominacao"], "taxID": EMPRESA["nipc"], "email": EMAIL, "address": {"@type": "PostalAddress", "streetAddress": EMPRESA["rua"], "postalCode": EMPRESA["codigo_postal"], "addressLocality": EMPRESA["localidade"], "addressCountry": "PT"}, "telephone": "+351930446198", "url": SITE + "/"},
+            "provider": {"@type": "HomeAndConstructionBusiness", "@id": NEGOCIO_ID, "name": "Lazar & Souza", "legalName": EMPRESA["denominacao"], "taxID": EMPRESA["nipc"], "email": EMAIL, "address": {"@type": "PostalAddress", "streetAddress": EMPRESA["rua"], "postalCode": EMPRESA["codigo_postal"], "addressLocality": EMPRESA["localidade"], "addressCountry": "PT"}, "telephone": "+351930446198", "url": SITE + "/"},
             "areaServed": [{"@type": "AdministrativeArea", "name": p.get("area")}] if p.get("area") else [{"@type": "AdministrativeArea", "name": n} for n in ("Distrito de Lisboa", "Distrito de Santarém", "Distrito de Setúbal", "Distrito de Leiria")]}
     if p.get("oferta"):
         serv["offers"] = oferta(*p["oferta"])
@@ -506,7 +506,7 @@ def sitemap():
 
 def llms():
     linhas = [f"- {linha(g, k)['descricao']}: {n0(faixa(g, k)[0])}–{n0(faixa(g, k)[1])} €/m² sem IVA" + (" (material e mão de obra)" if g == "material" else (" (sem material)" if g == "mo" else " (acréscimo)")) for g, k in com_fonte(PRECOS_TODOS)]
-    txt = f"""# ImpermeabilizaPro
+    txt = f"""# Lazar & Souza
 
 > Marca da {EMPRESA['denominacao']} (NIPC {EMPRESA['nipc']}, sede em {EMPRESA['localidade']}). Impermeabilização de coberturas planas, terraços, caves e paredes enterradas para construtoras, condomínios e empresas, em Portugal (distritos de Lisboa, Santarém, Setúbal e Leiria). Base em Sobral de Monte Agraço. Responsável: Vinícius Nascimento (5 anos de experiência). Obras a partir de {MIN} m².
 
@@ -533,7 +533,7 @@ def llms():
 # ---------------------------------------------------------------- obras reais e guias
 OBRAS = {
     "aroeira-paredes-enterradas": dict(
-        titulo="Obra: Paredes Enterradas na Aroeira, mais de 3.000 m² | ImpermeabilizaPro",
+        titulo="Obra: Paredes Enterradas na Aroeira, mais de 3.000 m² | Lazar & Souza",
         desc="Impermeabilização de mais de 3.000 m² de paredes enterradas na Aroeira, com tela Imperalum com armadura em poliéster.",
         h1="Paredes enterradas na Aroeira", img="caso-aroeira-3000m2.webp",
         ficha=[("Local", "Aroeira"), ("Área", "Mais de 3.000 m²"), ("Tipo", "Paredes enterradas"), ("Sistema", "Tela Imperalum com armadura em poliéster"), ("Estado", "Em execução")],
@@ -541,7 +541,7 @@ OBRAS = {
                "Numa parede enterrada, a água vem do terreno e exerce pressão: a impermeabilização tem de ser contínua, bem soldada nas sobreposições e rematada junto à fundação."],
         galeria=["parede_maquina", "parede_imperalum", "parede_fundacao"], sup="cave"),
     "gaia-terraco-garagem-440m2": dict(
-        titulo="Obra: Terraço sobre Garagem em Vila Nova de Gaia, 440 m² | ImpermeabilizaPro",
+        titulo="Obra: Terraço sobre Garagem em Vila Nova de Gaia, 440 m² | Lazar & Souza",
         desc="Impermeabilização de um terraço sobre garagem com 440 m² em Vila Nova de Gaia: duas camadas de tela e acabamento mineral em xisto.",
         h1="Terraço sobre garagem em Vila Nova de Gaia", img="caso-gaia-440m2.webp",
         ficha=[("Local", "Vila Nova de Gaia"), ("Área", "440 m²"), ("Tipo", "Terraço sobre garagem"), ("Sistema", "Duas camadas de tela asfáltica"), ("Acabamento", "Mineral em xisto")],
@@ -549,7 +549,7 @@ OBRAS = {
                "A segunda camada tem acabamento mineral em xisto, que protege a tela do sol quando fica à vista."],
         galeria=["gaia_largo", "gaia_obra", "gaia_vista", "gaia_juntas", "gaia_remate"], galeria_titulo="Fotografias da obra", sup="terraco"),
     "ericeira-terraco-cobertura-200m2": dict(
-        titulo="Obra: Terraço de Cobertura na Ericeira, cerca de 200 m² | ImpermeabilizaPro",
+        titulo="Obra: Terraço de Cobertura na Ericeira, cerca de 200 m² | Lazar & Souza",
         desc="Impermeabilização de um terraço de cobertura com cerca de 200 m² na Ericeira (Mafra): tela com fibra de vidro e acabamento mineral em xisto.",
         h1="Terraço de cobertura na Ericeira", img="caso-ericeira-200m2.webp",
         ficha=[("Local", "Ericeira (Mafra)"), ("Área", "Cerca de 200 m²"), ("Tipo", "Terraço de cobertura"), ("Sistema", "Tela com armadura em fibra de vidro"), ("Acabamento", "Mineral em xisto")],
@@ -565,7 +565,7 @@ OBRAS = {
 # Campos opcionais (ficam escondidos se vazios): tipo_cliente, data, duracao, fases (antes/durante/depois).
 MODELO_OBRA = dict(
     publicar=False, autorizacao_cliente=False,
-    titulo="Obra: [Tipo] em [Localidade], [área] m² | ImpermeabilizaPro",
+    titulo="Obra: [Tipo] em [Localidade], [área] m² | Lazar & Souza",
     desc="Impermeabilização de [tipo] com [área] m² em [localidade]: [sistema] e [acabamento].",
     h1="[Tipo] em [Localidade]", img="caso-[localidade]-[area]m2.webp",
     ficha=[("Local", "[Concelho]"), ("Área", "[área] m²"), ("Tipo", "[cobertura plana / terraço / cave]"), ("Sistema", "[sistema e marca]"), ("Acabamento", "[acabamento]")],
@@ -592,7 +592,7 @@ def obras_publicadas():
 
 GUIAS = {
     "tela-asfaltica-ou-membrana-liquida": dict(
-        titulo="Tela Asfáltica ou Membrana Líquida: Qual Escolher? | ImpermeabilizaPro",
+        titulo="Tela Asfáltica ou Membrana Líquida: Qual Escolher? | Lazar & Souza",
         desc="Tela asfáltica ou membrana líquida numa cobertura plana ou terraço: diferenças, quando usar cada uma e preço por m².",
         h1="Tela asfáltica ou membrana líquida: qual escolher?", sup="cobertura_plana",
         resumo="Em coberturas planas e terraços grandes, a tela asfáltica em duas camadas é normalmente a opção mais económica e robusta. A membrana líquida compensa quando há muitos remates, equipamentos ou formas irregulares.",
@@ -661,7 +661,7 @@ GUIAS = {
 
 GUIAS.update({
     "coberturas-armazens-pavilhoes": dict(
-        titulo="Impermeabilização de Coberturas de Armazéns e Pavilhões | ImpermeabilizaPro",
+        titulo="Impermeabilização de Coberturas de Armazéns e Pavilhões | Lazar & Souza",
         desc="Como impermeabilizar a cobertura plana de um armazém ou pavilhão sem parar a atividade: sistema, fases, escoamento e preço por m².",
         h1="Coberturas planas de armazéns e pavilhões: como impermeabilizar", sup="cobertura_plana", cliente="empresa",
         resumo="Em coberturas planas de grande área, o que mais conta é o escoamento (pendentes, caleiras e ralos) e fazer a obra por fases, para o armazém continuar a trabalhar. A tela asfáltica em duas camadas é a solução mais usada.",
@@ -761,7 +761,7 @@ def pagina_indice(tipo):
     corpo = (f'<section class="h-hero slim"><img src="/assets/foto-real-20260915-162914-1600.webp" srcset="/assets/foto-real-20260915-162914-800.webp 800w, /assets/foto-real-20260915-162914-1600.webp 1600w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high">'
              f'<div class="wrap"><p class="h-crumbs"><a href="/">Início</a> › {h1}</p><h1>{h1}</h1><p class="h-sub">{e(desc)}</p></div></section>'
              f'<section class="h-sec"><div class="wrap"><div class="h-servicos h-servicos-3">{cards}</div><p style="margin-top:24px"><a class="btn whatsapp big" href="/calculadora/">Calcular o preço da minha obra</a></p></div></section>')
-    return cabeca(f"{h1} | ImpermeabilizaPro", desc, url, [crumbs]) + f"<main id=\"conteudo\">\n{corpo}\n</main>\n<footer></footer>\n</body>\n</html>\n"
+    return cabeca(f"{h1} | Lazar & Souza", desc, url, [crumbs]) + f"<main id=\"conteudo\">\n{corpo}\n</main>\n<footer></footer>\n</body>\n</html>\n"
 
 
 def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large", extra_head="", imagem=None):
@@ -810,7 +810,7 @@ def apresentacao():
             ("g-parede-real-01.webp", "Caves e paredes enterradas", "Obra nova, antes do aterro."), ("g-telhado-real-01.webp", "Tela asfáltica", "Uma ou duas camadas, acabamento mineral.")]
     servh = "".join(f'<div class="sv"><img src="/assets/{i}" alt=""><b>{e(t)}</b><span>{e(d)}</span></div>' for i, t, d in serv)
     html_ = f'''<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
-<title>Apresentação ImpermeabilizaPro</title><link rel="canonical" href="{SITE}/apresentacao/">
+<title>Apresentação Lazar &amp; Souza</title><link rel="canonical" href="{SITE}/apresentacao/">
 <style>
 @page{{size:A4;margin:0}}*{{box-sizing:border-box}}body{{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#122943}}
 .pg{{width:210mm;height:297mm;padding:16mm 15mm;position:relative;page-break-after:always;overflow:hidden}}
@@ -833,21 +833,21 @@ h2{{font-size:24px;margin:0 0 4px;color:#0a2340}}.lead{{color:#4a5e6f;margin:0 0
 .fim{{background:#0a2340;color:#fff;border-radius:12px;padding:14px 16px;margin-top:14px}}.fim b{{font-size:18px}}
 </style></head><body>
 <section class="pg capa"><img src="/assets/foto-real-20260915-162914-1600.webp" alt=""><div class="in">
-<div class="logo"><img src="/assets/logo-impermeabilizapro.webp" alt="">ImpermeabilizaPro</div>
+<div class="logo">Lazar &amp; Souza</div>
 <h1>Impermeabilização de coberturas, terraços e caves para obras</h1>
 <p>Para construtoras, condomínios e empresas nos distritos de Lisboa, Santarém, Setúbal e Leiria. Base em Sobral de Monte Agraço.</p>
 <div class="chips"><span>Obras a partir de {MIN} m²</span><span>De {MIN} a mais de 3.000 m²</span><span>Com material ou só execução</span><span>Preço claro por m²</span></div>
 <div class="ct">Vinícius Nascimento · 5 anos de experiência<br><b>930 446 198</b> (telefone e WhatsApp)<br>geral@lazarsouza.pt · impermeabilizapro.pt</div></div></section>
 <section class="pg"><h2>O que fazemos</h2><p class="lead">Coberturas e áreas planas a partir de {MIN} m². Subempreitada ou obra completa.</p><div class="svs">{servh}</div>
 <div class="para"><div><b>Construtoras e empreiteiros</b>Subempreitada com material e mão de obra, ou só execução.</div><div><b>Condomínios e administrações</b>Proposta com preço por m² e total para a assembleia.</div><div><b>Empresas e armazéns</b>Coberturas planas de grande área.</div><div><b>Moradias com grandes áreas</b>Coberturas e terraços a partir de {MIN} m².</div></div>
-<p class="nao">Não fazemos pequenas reparações, telhados de telha nem trabalhos em grande altura.</p><div class="rod"><span>ImpermeabilizaPro</span><span>930 446 198 · impermeabilizapro.pt</span></div></section>
-<section class="pg"><h2>Obras reais</h2><p class="lead">Fotografias das nossas obras.</p>{obras}<div class="rod"><span>ImpermeabilizaPro</span><span>930 446 198 · impermeabilizapro.pt</span></div></section>
+<p class="nao">Não fazemos pequenas reparações, telhados de telha nem trabalhos em grande altura.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · impermeabilizapro.pt</span></div></section>
+<section class="pg"><h2>Obras reais</h2><p class="lead">Fotografias das nossas obras.</p>{obras}<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · impermeabilizapro.pt</span></div></section>
 <section class="pg"><h2>Preços de referência por m²</h2><p class="lead">Material e mão de obra, obras a partir de {MIN} m² com acesso fácil. Preço médio de mercado, claro desde o primeiro contacto. Áreas maiores têm preço por m² ligeiramente mais baixo.</p>
 {tabela_precos(PRECOS_TERRACO)}
 <p class="nota">Valores indicativos ({HOJE}); não são orçamento. {e(IVA_LONGO)} O valor final é confirmado depois de vermos a obra.</p>
 <h2 style="margin-top:14px">Como trabalhamos</h2><div class="passos"><div><b>1. Medições e fotografias</b>Planta, mapa de quantidades ou caderno de encargos.</div><div><b>2. Proposta</b>Solução, preço por m², total e o que está incluído.</div><div><b>3. Execução</b>Datas combinadas com o planeamento da obra.</div></div>
 <div class="fim"><b>Peça uma proposta</b><br>930 446 198 (telefone e WhatsApp) · geral@lazarsouza.pt<br>Calculadora de preço por m²: impermeabilizapro.pt/calculadora</div>
-<div class="rod"><span>ImpermeabilizaPro</span><span>930 446 198 · impermeabilizapro.pt</span></div></section>
+<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · impermeabilizapro.pt</span></div></section>
 </body></html>'''
     # Imagens em JPEG leve (assets/pdf/) para o PDF não ficar pesado.
     html_ = re.sub(r'src="/assets/(?!logo)([^"]+)\.(webp|jpeg)"', r'src="/assets/pdf/\1.jpg"', html_)
@@ -860,7 +860,7 @@ REVIEW_URL = "https://g.page/r/CSxqX6SG4QDvEBM/review"
 
 PRIVACIDADE = [
     ("Quem trata os dados", [
-        e(f"Responsável pelo tratamento: {EMPRESA['denominacao']}, sociedade por quotas com sede na {EMPRESA['sede']}, NIPC {EMPRESA['nipc']}. ImpermeabilizaPro é uma marca desta sociedade. Gerente: Vinícius Nascimento."),
+        e(f"Responsável pelo tratamento: {EMPRESA['denominacao']}, sociedade por quotas com sede na {EMPRESA['sede']}, NIPC {EMPRESA['nipc']}. Lazar & Souza é o nome comercial desta sociedade. Gerente: Vinícius Nascimento."),
         'Contacto para privacidade: <a href="mailto:geral@lazarsouza.pt">geral@lazarsouza.pt</a> · <a href="tel:+351930446198">930 446 198</a>.']),
     ("Calculadora de preço", [
         "As respostas à calculadora (tipo de cliente, superfície, área, localização, estado da superfície e outras) são usadas no seu navegador para calcular a estimativa. Não são enviadas para nenhuma base de dados do site.",
@@ -927,7 +927,7 @@ def pagina_sobre():
         quem = (e(EMPRESA_FRASE) + " "
                 "Fazemos impermeabilização de coberturas planas, terraços, caves e paredes enterradas para construtoras, condomínios e empresas.")
     else:
-        quem = ("ImpermeabilizaPro é uma empresa de impermeabilização com base em Sobral de Monte Agraço. "
+        quem = ("A Lazar & Souza é uma empresa de impermeabilização com base em Sobral de Monte Agraço. "
                 "Fazemos impermeabilização de coberturas planas, terraços, caves e paredes enterradas para construtoras, condomínios e empresas. "
                 'Os dados da empresa estão nas <a href="/informacoes-legais/">informações legais</a>.')
     pessoas = [("Vinícius Nascimento", "Sócio-gerente, direção técnica",
@@ -963,19 +963,19 @@ def pagina_sobre():
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Sobre nós", "item": url}]}
     sobre = {"@context": "https://schema.org", "@type": "AboutPage", "name": "Sobre nós", "url": url, "inLanguage": "pt-PT", "about": {"@id": NEGOCIO_ID},
              "mentions": [{"@type": "Person", "name": "Vinícius Nascimento", "jobTitle": "Sócio-gerente, direção técnica", "worksFor": {"@id": NEGOCIO_ID}, "image": f"{SITE}/assets/vinicius-nascimento-v2.webp"}]}
-    return (cabeca("Sobre Nós: Quem Faz a Sua Impermeabilização | ImpermeabilizaPro",
+    return (cabeca("Sobre Nós: Quem Faz a Sua Impermeabilização | Lazar & Souza",
                    "Quem somos, o que fazemos e o que não fazemos: impermeabilização de coberturas planas, terraços e caves para construtoras, condomínios e empresas.", url, [crumbs, sobre])
             + f"<main id=\"conteudo\">\n{corpo}\n</main>\n<footer></footer>\n</body>\n</html>\n")
 
 
 def pagina_avaliar():
     """/avaliar/: endereço curto (e código QR em assets/qr-avaliar.png) que leva ao formulário de avaliação do Google."""
-    corpo = ('<section class="h-hero slim h-hero-texto"><div class="wrap"><h1>Avaliar a ImpermeabilizaPro no Google</h1>'
+    corpo = ('<section class="h-hero slim h-hero-texto"><div class="wrap"><h1>Avaliar a Lazar &amp; Souza no Google</h1>'
              '<p class="h-sub">Obrigado por nos ajudar. Vai ser encaminhado para o Google, onde pode deixar a sua opinião sobre a obra.</p>'
              f'<p><a class="btn whatsapp big" href="{REVIEW_URL}" rel="noopener">Abrir o Google para avaliar</a></p></div></section>')
     extra = (f'<meta http-equiv="refresh" content="0;url={REVIEW_URL}">'
              f'<script>location.replace({json.dumps(REVIEW_URL)})</script>')
-    head = cabeca("Avaliar no Google | ImpermeabilizaPro", "Deixe a sua avaliação da ImpermeabilizaPro no Google.", SITE + "/", [], robots="noindex,nofollow", extra_head=extra)
+    head = cabeca("Avaliar no Google | Lazar & Souza", "Deixe a sua avaliação da Lazar & Souza no Google.", SITE + "/", [], robots="noindex,nofollow", extra_head=extra)
     return head + f"<main id=\"conteudo\">\n{corpo}\n</main>\n<footer></footer>\n</body>\n</html>\n"
 
 
@@ -994,18 +994,18 @@ def pagina_404():
              '<div class="calc-acoes" id="calcAcoes" hidden><a class="btn whatsapp big" id="calcWa" data-placement="calculadora_404" href="https://wa.me/351930446198" target="_blank" rel="noopener noreferrer">Pedir proposta pelo WhatsApp</a>'
              '<a class="btn outline big" href="tel:+351930446198" data-track="phone_calculadora">Ligar</a><a class="btn outline big calc-email" id="calcEmail" href="mailto:geral@lazarsouza.pt">Enviar por email (com plantas)</a></div></div>'
              f'<h2 style="margin-top:28px;font-size:1.2rem">Serviços</h2><div class="h-links">{servicos}</div></div></section>')
-    head = cabeca("Página não encontrada | ImpermeabilizaPro", "Esta página não existe. Veja o preço por m² da sua obra ou escolha o serviço.", SITE + "/", [], robots="noindex,follow")
+    head = cabeca("Página não encontrada | Lazar & Souza", "Esta página não existe. Veja o preço por m² da sua obra ou escolha o serviço.", SITE + "/", [], robots="noindex,follow")
     fim = '</main>\n<footer></footer>\n<script type="module" src="/calculadora/widget.mjs?v=20261126-1"></script>\n</body>\n</html>\n'
     (RAIZ / "404.html").write_text(head + '<main id="conteudo">\n' + corpo + '\n' + fim, encoding="utf-8")
 
 
 def gerar_legais():
     paginas = {
-        "privacidade": pagina_texto("privacidade", "Política de Privacidade e Cookies | ImpermeabilizaPro",
-                                    "Como o site ImpermeabilizaPro trata informação quando usa a calculadora, navega ou nos contacta.", "Privacidade e cookies", PRIVACIDADE),
-        "informacoes-legais": pagina_texto("informacoes-legais", "Informações Legais e Contactos | ImpermeabilizaPro",
+        "privacidade": pagina_texto("privacidade", "Política de Privacidade e Cookies | Lazar & Souza",
+                                    "Como o site Lazar & Souza trata informação quando usa a calculadora, navega ou nos contacta.", "Privacidade e cookies", PRIVACIDADE),
+        "informacoes-legais": pagina_texto("informacoes-legais", "Informações Legais e Contactos | Lazar & Souza",
                                            "Quem somos, como funcionam os preços e as propostas, reclamações e litígios de consumo.", "Informações legais e contactos", LEGAIS),
-        "telhados": pagina_texto("telhados", "Telhados de Telha: Não Fazemos | ImpermeabilizaPro",
+        "telhados": pagina_texto("telhados", "Telhados de Telha: Não Fazemos | Lazar & Souza",
                                  "Não fazemos telhados de telha ou inclinados. Fazemos impermeabilização de coberturas planas, terraços e caves.", "Telhados de telha: não fazemos",
                                  [("O que fazemos", ['Impermeabilização de <a href="/coberturas-planas/">coberturas planas</a>, <a href="/terracos/">terraços</a> e <a href="/paredes/">caves e paredes enterradas</a>, a partir de ' + f"{MIN} m²."]),
                                   ("O que não fazemos", ["Telhados de telha ou inclinados, trabalhos em grande altura e pequenas reparações."])],
