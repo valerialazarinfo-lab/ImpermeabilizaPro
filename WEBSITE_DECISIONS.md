@@ -152,3 +152,10 @@ Decisões da responsável (2026-11-13), aplicadas no PR «Calculadora com IVA, m
 - Por confirmar: se o capital já foi depositado; se não, o art. 171.º pode exigir indicar o capital realizado.
 - Email do site passa de proimpermeabiliza@gmail.com para geral@lazarsouza.pt (testado a 26-11: SPF, DKIM e DMARC PASS). A ficha Google continua gerida pela conta proimpermeabiliza. O backend de pedidos (não ativo) mantém a configuração antiga.
 - Por confirmar na certidão permanente: o nome exato da conservatória (o site diz «Conservatória do Registo Comercial», como as assinaturas).
+
+## Marca única Lazar & Souza — 30 novembro 2026
+
+Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (nome comercial da LAZAR & SOUZA, LDA), com «Impermeabilização» à frente dos títulos e na etiqueta do cabeçalho para manter as palavras-chave.
+- Passo A (feito no código): nome, títulos, dados estruturados, textos legais, apresentação PDF, mensagem da calculadora e assinaturas. O logótipo antigo (traz «ImpermeabilizaPro» escrito) saiu do cabeçalho, rodapé e apresentação até haver o logótipo novo; o ícone do separador ainda é o antigo.
+- Passo B (por fazer): mudar o domínio para lazarsouza.pt com `scripts/mudar_dominio.py`. Só com o DNS apontado e o 301 de impermeabilizapro.pt ativo (Cloudflare; o GitHub Pages não faz redirecionamentos entre domínios e o `_redirects` não tem efeito aí). Atualizar no mesmo dia Search Console (mudança de endereço), GA4, Google Ads, ficha do Google e Bing.
+- Os nomes dos ficheiros em /assets (logo-impermeabilizapro.webp, apresentacao-impermeabilizapro.pdf) mantêm-se para não partir ligações; renomear com o logótipo novo.
