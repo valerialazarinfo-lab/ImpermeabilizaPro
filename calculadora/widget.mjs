@@ -82,6 +82,7 @@ export async function montarCalculadora(raiz) {
     'Material: ' + desc('material', d), 'Fornecimento: ' + desc('fornecimento', d), 'Superfície/suporte: ' + desc('suporte', d), 'Remoção: ' + desc('remocao', d), 'Acesso: ' + desc('acesso', d),
     'Ralos: ' + (d.ralos || 0), 'Remates: ' + desc('remates', d), 'Isolamento: ' + desc('isolamento', d), 'Acabamento: ' + desc('acabamento', d), 'Prazo: ' + desc('urgencia', d), '',
     r ? `Estimativa do site: ${intervalo(r.m2ComIva, '/m²')} · total ${intervalo(r.totalComIva)} ${r.autoliquidacao ? '(sem IVA, autoliquidação)' : 'com IVA'}.` : '',
+    'Como encontrou o site (Google, Maps, indicação, outro)? ',
     'Posso enviar fotografias e a planta/medições.'].join('\n');
   const mostrarAcoes = (d, r) => {
     wa.href = WA + encodeURIComponent(mensagem(d, r));
