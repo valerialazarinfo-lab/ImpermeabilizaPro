@@ -169,3 +169,4 @@ Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (n
 
 - Símbolo LS dourado (ficheiro «Assinatura logotipo Lazar e Souza.png», Drive) refeito em vetor: assets/logo-ls.svg. Favicon, ícones (assets/favicon.svg, favicon-48/192, apple-touch-icon, icon-512, favicon.ico) e identidade das assinaturas (scripts/gerar_assinatura_identidade.py) usam-no. Logótipo antigo removido.
 - O texto «Engenharia & Tecnologia» do ficheiro original não foi usado: o site mantém «Impermeabilização» junto ao nome por causa das pesquisas.
+- Publicação do logótipo confirmada no site real a 04/12/2026 (ver verificação no PR seguinte).
