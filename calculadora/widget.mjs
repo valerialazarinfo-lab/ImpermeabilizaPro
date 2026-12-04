@@ -120,7 +120,7 @@ export async function montarCalculadora(raiz) {
     }
     if (r.estado === 'excluido') { res.replaceChildren(el('p', { class: 'calc-aviso calc-stop' }, r.motivo)); return; }
     if (r.estado === 'avaliacao') {
-      res.replaceChildren(el('p', { class: 'calc-aviso' }, r.motivo), el('p', { class: 'calc-nota' }, 'Envie fotografias e medidas pelo WhatsApp: respondemos com a solução e o valor.'));
+      res.replaceChildren(el('p', { class: 'calc-aviso' }, r.motivo), el('p', { class: 'calc-nota' }, 'Envie fotografias e medidas pelo WhatsApp: respondemos em 8 a 24 horas com a solução e o valor.'));
       mostrarAcoes(d, null); return;
     }
     const ivaTxt = r.autoliquidacao ? 'sem IVA · autoliquidação (empresa com IVA dedutível)' : `com IVA (${r.iva}%)` + (d.cliente === 'empresa' ? ' · dedutível para empresas' : '');
@@ -132,7 +132,8 @@ export async function montarCalculadora(raiz) {
         el('p', {}, el('span', {}, `Total para ${r.area.toLocaleString('pt-PT')} m²`), el('b', {}, intervalo(r.totalComIva))),
         r.autoliquidacao ? null : el('p', {}, el('span', {}, d.cliente === 'empresa' ? 'Sem IVA (o que conta para empresas)' : 'Sem IVA'), el('b', {}, intervalo(r.m2SemIva, '/m²')))),
       el('p', { class: 'calc-nota' }, r.naoSei ? `Com ${r.naoSei} resposta(s) «Não sei»: o mínimo é o preço se estiver tudo em bom estado e o máximo o pior caso. Responda para estreitar.` : `Intervalo de ±${r.margem}%. Valor final confirmado depois de vermos a obra.`),
-      ...r.notas.map((n) => el('p', { class: 'calc-nota' }, n)));
+      ...r.notas.map((n) => el('p', { class: 'calc-nota' }, n)),
+      el('p', { class: 'calc-nota' }, 'Depois de nos contactar, respondemos em 8 a 24 horas.'));
     mostrarAcoes(d, r);
   }
   form.elements.superficie.addEventListener('change', filtrar);
