@@ -21,14 +21,16 @@ OG = {
 
 
 def icones():
-    logo = Image.open(A / "logo-impermeabilizapro.webp").convert("RGB")
-    for nome, tam in (("favicon-48.png", 48), ("favicon-192.png", 192), ("apple-touch-icon.png", 180)):
+    """Ícones a partir de assets/favicon.svg (símbolo LS). Precisa de rsvg-convert."""
+    import subprocess
+    svg = A / "favicon.svg"
+    for nome, tam in (("favicon-48.png", 48), ("favicon-192.png", 192), ("apple-touch-icon.png", 180), ("icon-512.png", 512)):
         p = A / nome
         if not p.exists():
-            logo.resize((tam, tam), Image.LANCZOS).save(p, optimize=True)
+            subprocess.run(["rsvg-convert", "-w", str(tam), "-h", str(tam), str(svg), "-o", str(p)], check=True)
     ico = RAIZ / "favicon.ico"
     if not ico.exists():
-        logo.save(ico, sizes=[(16, 16), (32, 32), (48, 48)])
+        Image.open(A / "icon-512.png").convert("RGBA").save(ico, sizes=[(16, 16), (32, 32), (48, 48)])
 
 
 def partilha():

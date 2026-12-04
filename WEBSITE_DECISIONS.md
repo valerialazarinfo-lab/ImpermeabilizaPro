@@ -163,3 +163,9 @@ Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (n
 ## Sem morada no site — 26 novembro 2026
 
 - Decisão da Valeria: a morada da sede não aparece no site nem no repositório. Fica só «sede em Sobral de Monte Agraço». Ponto fraco registado: o art. 171.º do CSC pede a sede em sítios na Internet.
+
+
+## Logótipo LS — 4 dezembro 2026
+
+- Símbolo LS dourado (ficheiro «Assinatura logotipo Lazar e Souza.png», Drive) refeito em vetor: assets/logo-ls.svg. Favicon, ícones (assets/favicon.svg, favicon-48/192, apple-touch-icon, icon-512, favicon.ico) e identidade das assinaturas (scripts/gerar_assinatura_identidade.py) usam-no. Logótipo antigo removido.
+- O texto «Engenharia & Tecnologia» do ficheiro original não foi usado: o site mantém «Impermeabilização» junto ao nome por causa das pesquisas.

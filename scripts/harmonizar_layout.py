@@ -22,7 +22,7 @@ FOOTER = (RAIZ / "scripts/partials/footer.html").read_text(encoding="utf-8").str
 
 RX_HEADER = re.compile(r'<header class="header">.*?</header>\s*(<div class="min-obra-bar".*?</div>)?', re.S)
 RX_FIM = re.compile(r"<footer>.*?(?=</body>)", re.S)
-ICONES = ('<link rel="icon" href="/assets/logo-impermeabilizapro.webp" type="image/webp">'
+ICONES = ('<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">'
           '<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">'
           '<link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">'
           '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">')
