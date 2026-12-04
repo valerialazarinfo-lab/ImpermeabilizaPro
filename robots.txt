@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://impermeabilizapro.pt/sitemap.xml
+Sitemap: https://lazarsouza.pt/sitemap.xml

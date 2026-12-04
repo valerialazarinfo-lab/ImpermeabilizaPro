@@ -1,6 +1,6 @@
 > Nota de método: pesquisa feita a 2026-11-13 a partir de resultados de pesquisa web. Os sites dos concorrentes não puderam ser abertos diretamente nesta sessão (domínios bloqueados pela rede), por isso os valores devem ser confirmados antes de serem usados em comunicação pública. Os valores usados na calculadora estão em `calculadora/precos.csv`, com a origem de cada um.
 
-# Concorrentes de impermeabilização em Portugal: análise para impermeabilizapro.pt
+# Concorrentes de impermeabilização em Portugal: análise para lazarsouza.pt
 
 **Data de consulta:** 2026-11-13
 
@@ -250,9 +250,9 @@
 
 ---
 
-## 4. Oportunidades para impermeabilizapro.pt (ordenadas por impacto [E])
+## 4. Oportunidades para lazarsouza.pt (ordenadas por impacto [E])
 
-> Nota: o WebSearch não devolveu nenhuma página indexada de impermeabilizapro.pt, por isso estas recomendações são comparativas e não uma auditoria ao site atual. A falta de indexação é, só por si, um sinal a verificar no Google Search Console.
+> Nota: o WebSearch não devolveu nenhuma página indexada de lazarsouza.pt, por isso estas recomendações são comparativas e não uma auditoria ao site atual. A falta de indexação é, só por si, um sinal a verificar no Google Search Console.
 
 1. **Calculadora com preço imediato e intervalo honesto.** Só a TEKTUM tem simulador, e só pede a área. Proposta: perguntar a superfície (terraço, cobertura, varanda, fachada, cave), o acabamento atual (betão, cerâmica ou tela antiga), a remoção, a área, o acesso (elevador ou andaimes) e o distrito. Mostrar **logo** um intervalo em €/m² e o total **com e sem IVA**, e só depois pedir contacto para "fixar o preço com visita". Isto supera a TEKTUM e todas as plataformas.
 2. **Tabela de preços pública e coerente, com IVA explícito** (sem IVA, com IVA a 23 % e uma nota sobre quando se pode aplicar a taxa reduzida de 6 % em reabilitação de habitação, a confirmar com o contabilista [E]). Ganha à impermeabilizar.pt só por ser coerente entre páginas.

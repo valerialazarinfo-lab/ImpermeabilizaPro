@@ -14,7 +14,7 @@ Branch de revisão: `codex/fase-1-seo-links-medicao`
 
 ## Redirecionamento HTTP 301
 
-A regra `/telhados/ /coberturas-planas/ 301!` está em `_redirects`, formato documentado pela Netlify. Em 15-10-2026, um pedido `HEAD` a `https://impermeabilizapro.pt/telhados/` devolveu **200**, sem cabeçalho `Location`; a produção é servida pelo GitHub Pages. A regra não está a produzir o 301 pretendido.
+A regra `/telhados/ /coberturas-planas/ 301!` está em `_redirects`, formato documentado pela Netlify. Em 15-10-2026, um pedido `HEAD` a `https://lazarsouza.pt/telhados/` devolveu **200**, sem cabeçalho `Location`; a produção é servida pelo GitHub Pages. A regra não está a produzir o 301 pretendido.
 
 `telhados/index.html` foi preservado: continua com `noindex,follow`, canónica para `/coberturas-planas/` e atualização por meta tag. O sitemap continua a incluir `/coberturas-planas/` e a omitir `/telhados/`. Esta situação evita apagar uma URL antiga antes de existir uma solução de encaminhamento HTTP testada. Um 301 requer uma capacidade de redirecionamento no alojamento ou na camada de distribuição, que não foi configurada nesta fase. A configuração de domínio/DNS e os dados de indexação do Search Console devem ser consultados antes de uma decisão.
 
