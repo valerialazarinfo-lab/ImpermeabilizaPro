@@ -181,3 +181,8 @@ Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (n
 - Zona de atuação: até 150 km de Sobral de Monte Agraço (substitui os distritos de Lisboa, Santarém, Setúbal e Leiria). Perfil Google: 20 localidades dentro do raio, morada de casa escondida.
 - Foco: coberturas e paredes em obra nova ou em construção; substituição de impermeabilização só em obras maiores.
 - Não queremos: pequenos trabalhos, pequenas reparações, nem obras com muitos remates e pouca margem. Casas de banho só em obras maiores (vários apartamentos ou remodelações completas), nunca uma isolada.
+
+## 2026-12-04: garantia de 8 anos
+- A Valeria autorizou pôr «8 anos, por escrito» no site (Sobre nós, empresas e página inicial). Texto no `SOBRE["credenciais"]` do gerador.
+- Pendente: o Vinícius decide com a Dora (advogada) o prazo final, o que cobre e as exclusões. Se mudar, alterar só essa linha e a etiqueta da página inicial. Tarefa no Google Tarefas.
+- Depois: criar termo de garantia modelo (PDF) para entregar no fim da obra.

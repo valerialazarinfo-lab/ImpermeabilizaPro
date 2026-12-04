@@ -915,7 +915,7 @@ SOBRE = dict(
     # Pessoas além do Vinícius: (nome, função, texto, imagem em /assets/ ou None). Só com autorização da pessoa.
     equipa_extra=[],
     # Credenciais só quando emitidas: (nome, valor), ex.: ("Alvará IMPIC", "n.º … classe …"), ("Seguro de responsabilidade civil", "…").
-    credenciais=[],
+    credenciais=[("Garantia da obra", "8 anos, por escrito, com as condições indicadas no orçamento")],
 )
 
 
@@ -944,7 +944,7 @@ def pagina_sobre():
     lista = lambda xs: "<ul>" + "".join(f"<li>{minimo_span(x)}</li>" for x in xs) + "</ul>"
     obras = obras_publicadas()
     cards = "".join(f'<a class="h-servico" href="/obras/{s_}/"><img src="/assets/{a["img"]}" srcset="/assets/{a["img"].replace(".webp", "-600.webp")} 600w, /assets/{a["img"]} 1200w" sizes="(max-width: 620px) 100vw, 33vw" alt="" width="1200" height="675" loading="lazy"><div><strong>{e(a["h1"])}</strong><span>{e(a["desc"])}</span></div></a>' for s_, a in obras.items())
-    cred = ("<h2>Documentos da empresa</h2><table class=\"price-table h-ficha\"><tbody>" + "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in SOBRE["credenciais"]) + "</tbody></table>") if SOBRE["credenciais"] else ""
+    cred = ("<h2>Garantia e documentos da empresa</h2><table class=\"price-table h-ficha\"><tbody>" + "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in SOBRE["credenciais"]) + "</tbody></table>") if SOBRE["credenciais"] else ""
     wa = WA_BASE + urllib.parse.quote("Olá, gostaria de pedir uma proposta de impermeabilização. A obra tem cerca de [m²] e fica em [localidade].")
     corpo = (f'<section class="h-hero slim"><img src="/assets/foto-real-20260915-162914-1600.webp" srcset="/assets/foto-real-20260915-162914-800.webp 800w, /assets/foto-real-20260915-162914-1600.webp 1600w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high">'
              f'<div class="wrap"><p class="h-crumbs"><a href="/">Início</a> › Sobre nós</p><h1>Sobre nós</h1><p class="h-sub">Impermeabilização de coberturas planas, terraços e caves para construtoras, condomínios e empresas, a partir de Sobral de Monte Agraço.</p></div></section>'
