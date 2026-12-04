@@ -465,9 +465,9 @@ def pagina(slug, p):
 <meta property="og:title" content="{e(p["titulo"])}"><meta property="og:description" content="{e(p["desc"])}">
 <meta property="og:image" content="{og_img((p.get('fotos') or [None])[0])}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a2340">
-<link rel="icon" href="/assets/logo-impermeabilizapro.webp" type="image/webp">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="/assets/foto-real-20260915-162914-800.webp" imagesrcset="/assets/foto-real-20260915-162914-800.webp 800w, /assets/foto-real-20260915-162914-1600.webp 1600w" imagesizes="100vw">
-<link rel="stylesheet" href="/style.css?v=20261113-limpo">
+<link rel="stylesheet" href="/style.css?v=20261204-logo">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261113-8">
 <link rel="stylesheet" href="/assets/b2b.css?v=20261113-6">
 <script type="application/ld+json">{json.dumps(serv, ensure_ascii=False)}</script>
@@ -778,9 +778,9 @@ def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large"
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{imagem or og_img(None)}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a2340">
-<link rel="icon" href="/assets/logo-impermeabilizapro.webp" type="image/webp">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="/assets/foto-real-20260915-162914-800.webp" imagesrcset="/assets/foto-real-20260915-162914-800.webp 800w, /assets/foto-real-20260915-162914-1600.webp 1600w" imagesizes="100vw">
-<link rel="stylesheet" href="/style.css?v=20261113-limpo">
+<link rel="stylesheet" href="/style.css?v=20261204-logo">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261113-8">
 <link rel="stylesheet" href="/assets/b2b.css?v=20261113-6">
 {"".join(f'<script type="application/ld+json">{json.dumps(l, ensure_ascii=False)}</script>' for l in lds)}
