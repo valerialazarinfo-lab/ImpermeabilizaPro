@@ -34,7 +34,7 @@ Regras confirmadas nas páginas de ajuda da Google (ver Fontes). Não inventar f
 
 ## 2. Descrição (pronta a colar, 750 caracteres no máximo)
 
-> ImpermeabilizaPro é o serviço de impermeabilização de Vinícius Nascimento, com base em Sobral de Monte Agraço e 5 anos de experiência. Impermeabilizamos coberturas planas, terraços, varandas, caves, garagens e paredes enterradas, com tela asfáltica, membranas líquidas e cimentícias. Trabalhamos nos distritos de Lisboa, Santarém, Setúbal e Leiria, em coberturas e áreas planas a partir de 100 m². Não fazemos pequenas reparações nem telhados de telha. Casas de banho são um serviço à parte, orçamentado após avaliação. Também trabalhamos com empreiteiros. Envie fotografias pelo WhatsApp para uma primeira avaliação ou calcule um preço indicativo, com IVA, no nosso site.
+> ImpermeabilizaPro é o serviço de impermeabilização de Vinícius Nascimento, com base em Sobral de Monte Agraço e 5 anos de experiência. Impermeabilizamos coberturas planas, terraços, varandas, caves, garagens e paredes enterradas, com tela asfáltica, membranas líquidas e cimentícias. Trabalhamos num raio de 150 km de Sobral de Monte Agraço, em coberturas e áreas planas a partir de 100 m². Não fazemos pequenas reparações nem telhados de telha. Casas de banho são um serviço à parte, orçamentado após avaliação. Também trabalhamos com empreiteiros. Envie fotografias pelo WhatsApp para uma primeira avaliação ou calcule um preço indicativo, com IVA, no nosso site.
 
 ## 3. Serviços (um por linha, com a descrição curta)
 

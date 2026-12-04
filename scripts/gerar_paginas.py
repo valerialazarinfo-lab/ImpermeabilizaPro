@@ -123,7 +123,7 @@ F = {
 # ---------------------------------------------------------------- conteúdo
 FAQ_MIN = ("Qual é o mínimo de obra?", f"Trabalhamos em coberturas, terraços e outras áreas planas a partir de {MIN} m². Não fazemos pequenas reparações. Várias zonas da mesma morada somam-se.")
 FAQ_IVA = ("Os preços têm IVA?", IVA_LONGO)
-FAQ_ZONA = ("Em que zonas trabalham?", "A partir de Sobral de Monte Agraço, nos distritos de Lisboa, Santarém, Setúbal e Leiria. Outras zonas mediante confirmação.")
+FAQ_ZONA = ("Em que zonas trabalham?", "A partir de Sobral de Monte Agraço, num raio de 150 km de Sobral de Monte Agraço. Mais longe, só mediante confirmação.")
 LINKS_SERV = [("/coberturas-planas/", "Coberturas planas"), ("/terracos/", "Terraços"), ("/impermeabilizacao-terraco-garagem/", "Terraços sobre garagens"), ("/paredes/", "Caves e paredes enterradas"), ("/tela-asfaltica/", "Tela asfáltica"),
               ("/impermeabilizacao-condominios/", "Condomínios"), ("/empresas/", "Construtoras"), ("/precos-impermeabilizacao/", "Preços por m²"), ("/obras/", "Obras reais"), ("/guias/", "Guias")]
 PRECOS_TELA = [("material", "tela_1"), ("material", "tela_2"), ("remocao", "tela_antiga"), ("suporte", "degradado"), ("suporte", "pendentes"), ("acesso", "escadas")]
@@ -253,7 +253,7 @@ PAGINAS = {
         sup=None, fotos=[],
         inclui=[("Antes do revestimento", "Em remodelações e obra nova."), ("Membrana líquida ou cimentícia", "Compatível com a cola e o azulejo."),
                 ("Cantos e tubagens", "Com bandas de reforço."), ("Para empreiteiros", "Integrado no planeamento da remodelação.")],
-        texto=["O mínimo de 100 m² aplica-se a coberturas e áreas planas, não a casas de banho. Envie fotografias, a fase da obra e a localidade."],
+        texto=["O mínimo de 100 m² aplica-se a coberturas e áreas planas. Nas casas de banho só aceitamos obras maiores, como vários apartamentos ou remodelações completas. Não fazemos uma casa de banho isolada, com muitos remates. Envie fotografias, a fase da obra e a localidade."],
         precos=[], faq=[("Conseguem dar preço por m²?", "Nas casas de banho o preço depende sobretudo dos cantos, tubagens e bases de duche, por isso orçamentamos depois de ver fotografias."), FAQ_IVA, FAQ_ZONA],
         servico="Impermeabilização de casas de banho", oferta=None,
         wa="Olá, preciso de impermeabilizar uma casa de banho. A obra fica em [localidade]. Posso enviar fotografias."),
@@ -308,7 +308,7 @@ PAGINAS = {
         inclui=[("Preço base", "Material e mão de obra por m²."), ("Acréscimos", "Somam-se quando se aplicam."),
                 ("Escala", "Acima de 200 m² o preço por m² desce ligeiramente."), ("IVA", IVA_CURTO)],
         texto=[f"Os preços são indicativos para obras a partir de {MIN} m², com acesso fácil, na zona de Lisboa e Oeste. Os preços estão na média do mercado e são iguais aos da calculadora."],
-        precos=PRECOS_TODOS, faq=[FAQ_IVA, FAQ_MIN, ("O preço inclui deslocação?", "Na zona de Sobral de Monte Agraço e Oeste, sim. Para Lisboa, Santarém, Setúbal e Leiria pode haver um pequeno acréscimo, que a calculadora já inclui.")],
+        precos=PRECOS_TODOS, faq=[FAQ_IVA, FAQ_MIN, ("O preço inclui deslocação?", "Na zona de Sobral de Monte Agraço e Oeste, sim. Para o resto do raio de 150 km pode haver um pequeno acréscimo, que a calculadora já inclui.")],
         servico="Impermeabilização", oferta=("material", "tela_1")),
 }
 
@@ -393,7 +393,7 @@ def pagina(slug, p):
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}
     serv = {"@context": "https://schema.org", "@type": "Service", "name": p["servico"], "serviceType": "Impermeabilização", "url": url,
             "provider": {"@type": "HomeAndConstructionBusiness", "@id": NEGOCIO_ID, "name": "Lazar & Souza", "legalName": EMPRESA["denominacao"], "taxID": EMPRESA["nipc"], "email": EMAIL, "address": {"@type": "PostalAddress", "addressLocality": EMPRESA["localidade"], "addressCountry": "PT"}, "telephone": "+351930446198", "url": SITE + "/"},
-            "areaServed": [{"@type": "AdministrativeArea", "name": p.get("area")}] if p.get("area") else [{"@type": "AdministrativeArea", "name": n} for n in ("Distrito de Lisboa", "Distrito de Santarém", "Distrito de Setúbal", "Distrito de Leiria")]}
+            "areaServed": [{"@type": "AdministrativeArea", "name": p.get("area")}] if p.get("area") else [{"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 38.9, "longitude": -9.15}, "geoRadius": "150000"}]}
     if p.get("oferta"):
         serv["offers"] = oferta(*p["oferta"])
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": p["h1"], "item": url}]}
@@ -507,7 +507,7 @@ def llms():
     linhas = [f"- {linha(g, k)['descricao']}: {n0(faixa(g, k)[0])}–{n0(faixa(g, k)[1])} €/m² sem IVA" + (" (material e mão de obra)" if g == "material" else (" (sem material)" if g == "mo" else " (acréscimo)")) for g, k in com_fonte(PRECOS_TODOS)]
     txt = f"""# Lazar & Souza
 
-> Marca da {EMPRESA['denominacao']} (NIPC {EMPRESA['nipc']}, sede em {EMPRESA['localidade']}). Impermeabilização de coberturas planas, terraços, caves e paredes enterradas para construtoras, condomínios e empresas, em Portugal (distritos de Lisboa, Santarém, Setúbal e Leiria). Base em Sobral de Monte Agraço. Responsável: Vinícius Nascimento (5 anos de experiência). Obras a partir de {MIN} m².
+> Marca da {EMPRESA['denominacao']} (NIPC {EMPRESA['nipc']}, sede em {EMPRESA['localidade']}). Impermeabilização de coberturas planas, terraços, caves e paredes enterradas para construtoras, condomínios e empresas, em Portugal (até 150 km de Sobral de Monte Agraço). Base em Sobral de Monte Agraço. Responsável: Vinícius Nascimento (5 anos de experiência). Obras a partir de {MIN} m².
 
 ## Factos
 - Serviços: coberturas planas, terraços, caves e paredes enterradas, aplicação de tela asfáltica (uma ou duas camadas), membranas líquidas e cimentícias, subempreitada para construtoras. Casas de banho: serviço à parte.
@@ -834,7 +834,7 @@ h2{{font-size:24px;margin:0 0 4px;color:#0a2340}}.lead{{color:#4a5e6f;margin:0 0
 <section class="pg capa"><img src="/assets/foto-real-20260915-162914-1600.webp" alt=""><div class="in">
 <div class="logo">Lazar &amp; Souza</div>
 <h1>Impermeabilização de coberturas, terraços e caves para obras</h1>
-<p>Para construtoras, condomínios e empresas nos distritos de Lisboa, Santarém, Setúbal e Leiria. Base em Sobral de Monte Agraço.</p>
+<p>Para construtoras, condomínios e empresas num raio de 150 km de Sobral de Monte Agraço.</p>
 <div class="chips"><span>Obras a partir de {MIN} m²</span><span>De {MIN} a mais de 3.000 m²</span><span>Com material ou só execução</span><span>Preço claro por m²</span></div>
 <div class="ct">Vinícius Nascimento · 5 anos de experiência<br><b>930 446 198</b> (telefone e WhatsApp)<br>geral@lazarsouza.pt · lazarsouza.pt</div></div></section>
 <section class="pg"><h2>O que fazemos</h2><p class="lead">Coberturas e áreas planas a partir de {MIN} m². Subempreitada ou obra completa.</p><div class="svs">{servh}</div>
@@ -951,7 +951,7 @@ def pagina_sobre():
              f'<section class="h-sec"><div class="wrap narrow h-artigo"><h2>Quem somos</h2><p>{quem}</p>{cred}</div></section>'
              f'<section class="h-sec soft"><div class="wrap narrow"><h2>Quem faz a obra</h2>{equipa}</div></section>'
              f'<section class="h-sec"><div class="wrap narrow h-artigo"><h2>O que fazemos</h2>{lista(fazemos)}<h2>O que não fazemos</h2>{lista(nao_fazemos)}'
-             f'<h2>Onde trabalhamos</h2><p>A partir de Sobral de Monte Agraço, nos distritos de Lisboa, Santarém, Setúbal e Leiria. Outras zonas mediante confirmação.</p></div></section>'
+             f'<h2>Onde trabalhamos</h2><p>A partir de Sobral de Monte Agraço, num raio de 150 km de Sobral de Monte Agraço. Mais longe, só mediante confirmação.</p></div></section>'
              '<section class="h-sec soft"><div class="wrap"><h2>Como trabalhamos</h2><ol class="h-passos"><li><strong>Envie medidas e fotografias</strong>Pelo WhatsApp ou email: área, localização e, se tiver, planta ou caderno de encargos.</li>'
              '<li><strong>Receba a proposta</strong>Solução, preço por m² e total, e o que está incluído.</li><li><strong>Execução</strong>Combinamos datas com a obra e acompanhamos até ao fim.</li></ol></div></section>'
              + (f'<section class="h-sec"><div class="wrap"><h2>Algumas obras</h2><div class="h-servicos h-servicos-3">{cards}</div><p style="margin-top:16px"><a href="/obras/">Ver todas as obras</a></p></div></section>' if cards else "")
