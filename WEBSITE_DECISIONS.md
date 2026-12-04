@@ -176,3 +176,8 @@ Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (n
 - A Valeria autorizou publicar sem pedir de novo tudo o que melhore o site (ver skill site-impermeabilizapro). Continuam a pedir aprovação: preços, afirmações novas (garantia, alvará, seguro, certificações, números), texto legal e qualquer custo.
 - Prazo de resposta anunciado: 8 a 24 horas (rodapé, página inicial, calculadora, llms.txt).
 - Avaliações: pedir pessoalmente na entrega da obra e enviar a mensagem do guia (`docs/google-perfil-empresa.md`) nesse mesmo dia, com o endereço lazarsouza.pt/avaliar. Fotografias antes, durante e depois de cada obra.
+
+## Zona e tipo de obra — 4 dezembro 2026
+- Zona de atuação: até 150 km de Sobral de Monte Agraço (substitui os distritos de Lisboa, Santarém, Setúbal e Leiria). Perfil Google: 20 localidades dentro do raio, morada de casa escondida.
+- Foco: coberturas e paredes em obra nova ou em construção; substituição de impermeabilização só em obras maiores.
+- Não queremos: pequenos trabalhos, pequenas reparações, nem obras com muitos remates e pouca margem. Casas de banho só em obras maiores (vários apartamentos ou remodelações completas), nunca uma isolada.
