@@ -1,7 +1,7 @@
 // Lazar & Souza private lead intake. Deploy separately as a Cloudflare Worker.
 // Bind D1 database as LEADS_DB. Set TURNSTILE_SECRET, RESEND_API_KEY,
 // RESEND_FROM, LEADS_TO as encrypted Worker secrets/variables, never in GitHub.
-const ORIGIN='https://impermeabilizapro.pt';
+const ORIGIN='https://lazarsouza.pt';
 const headers={'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Vary':'Origin','Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8'};
 const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers});
 const clean=(value,max)=>String(value??'').trim().slice(0,max);
@@ -30,7 +30,7 @@ export default {
  const captcha=clean(d.turnstile,2200);
  if(!captcha)return reply({error:'captcha_missing'},400);
  let check;try{check=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:captcha})}).then(r=>r.json())}catch{return reply({error:'captcha_unavailable'},503)}
- if(!check.success||check.hostname!=='impermeabilizapro.pt')return reply({error:'captcha_invalid'},400);
+ if(!check.success||check.hostname!=='lazarsouza.pt')return reply({error:'captcha_invalid'},400);
  try{
  await env.LEADS_DB.prepare('INSERT INTO leads (id, created_at, tipo, area, local, estado, acesso, prazo, momento, base, descricao, nome, telefone, email, consent_at, email_status) VALUES (?, datetime(\'now\'), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime(\'now\'), ?)').bind(lead.id,lead.tipo,lead.area,lead.local,lead.estado,lead.acesso,lead.prazo,lead.momento,lead.base,lead.descricao,lead.nome,lead.telefone,lead.email,'pending').run();
  }catch{return reply({error:'storage_unavailable'},503)}

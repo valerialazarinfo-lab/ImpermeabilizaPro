@@ -16,14 +16,14 @@ Não há forma honesta de garantir o 1.º lugar: depende da concorrência, das a
 ## O que tens de fazer (por ordem de impacto)
 
 ### 1. Google Search Console (15 min) — sem isto o Google pode nem ver as páginas novas
-1. Entrar em https://search.google.com/search-console com a conta que já tem acesso a `impermeabilizapro.pt`.
-2. **Sitemaps** → enviar `https://impermeabilizapro.pt/sitemap.xml`.
+1. Entrar em https://search.google.com/search-console com a conta que já tem acesso a `lazarsouza.pt`.
+2. **Sitemaps** → enviar `https://lazarsouza.pt/sitemap.xml`.
 3. **Inspeção de URL** → pedir indexação da página inicial, `/precos-impermeabilizacao/`, `/empresas/`, `/impermeabilizacao-condominios/` e das 4 zonas novas.
 4. Voltar ao fim de 1 semana: ver **Páginas** (o que está indexado) e **Desempenho** (pesquisas que já trazem visitas).
 
 ### 2. Perfil da Empresa no Google (Google Maps) — guia em `docs/google-perfil-empresa.md`
 - Completar tudo: categoria, serviços, área de serviço, descrição, fotografias reais, horário.
-- Website: `https://impermeabilizapro.pt/?utm_source=google&utm_medium=organic&utm_campaign=gbp`.
+- Website: `https://lazarsouza.pt/?utm_source=google&utm_medium=organic&utm_campaign=gbp`.
 - Publicar 1 fotografia de obra por semana.
 - **Avaliações** são o fator n.º 1 no Maps: pedir a todos os clientes no fim da obra (mensagens prontas no guia). Nunca oferecer nada em troca.
 
@@ -36,7 +36,7 @@ Não há forma honesta de garantir o 1.º lugar: depende da concorrência, das a
 - https://businessconnect.apple.com → mesmo nome, telefone, site e área que no Google.
 
 ### 5. Diretórios e perfis gratuitos (1 a 2 horas, uma vez)
-Usar **sempre** o mesmo nome, telefone e site: `ImpermeabilizaPro · 930 446 198 · https://impermeabilizapro.pt`.
+Usar **sempre** o mesmo nome, telefone e site: `ImpermeabilizaPro · 930 446 198 · https://lazarsouza.pt`.
 - Facebook (página de negócio) e Instagram: fotografias das obras.
 - LinkedIn (página): importante para construtoras.
 - Diretórios portugueses citados em guias de SEO local: Cylex Portugal, Empresas.pt, Zipleo ([Ranktracker](https://www.ranktracker.com/blog/a-complete-guide-for-doing-local-seo-in-portugal)). Verificar que o registo é gratuito antes de submeter; ignorar ofertas pagas de «citações».

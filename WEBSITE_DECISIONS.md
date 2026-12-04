@@ -63,8 +63,8 @@ The inherited assets/vinicius-nascimento.webp is invalid (both browser display a
 
 ## Tracking audit and access-transfer attempt — 18 September 2026
 
-- Confirmed repository CNAME, canonical URLs, sitemap and active ad destinations use impermeabilizapro.pt. Do not revert to the older .blog domain.
-- Connected reporting sources: Ads 396-652-0841, GA4 property 554830576, Search Console https://impermeabilizapro.pt/. Reporting connectivity does not establish administrator access or corporate ownership.
+- Confirmed repository CNAME, canonical URLs, sitemap and active ad destinations use lazarsouza.pt. Do not revert to the older .blog domain.
+- Connected reporting sources: Ads 396-652-0841, GA4 property 554830576, Search Console https://lazarsouza.pt/. Reporting connectivity does not establish administrator access or corporate ownership.
 - Corporate account requested: proimpermeabiliza@gmail.com. No access transfer was completed: Google Tag Manager and Google Ads administration returned 502 Connection refused in this session. Preserve existing personal access until corporate administrator/publish access is verified.
 - Ads campaign 24188606637 uses manual CPC, location PRESENCE, no Display and no Search partners. Existing negatives already exclude many material/product/tutorial searches. No budgets, bids, campaigns or exclusions were changed during this audit.
 - Reporting for 2026-09-11 through 2026-09-18: 150 impressions, 24 clicks, 27.45 account-currency spend, 1 conversion under the historical “Pedido de Avaliação Enviado” label. The conversion settings response marks that action secondary; historical conversions may predate that change. Do not treat this metric as a confirmed received quote request.
@@ -157,7 +157,7 @@ Decisões da responsável (2026-11-13), aplicadas no PR «Calculadora com IVA, m
 
 Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (nome comercial da LAZAR & SOUZA, LDA), com «Impermeabilização» à frente dos títulos e na etiqueta do cabeçalho para manter as palavras-chave.
 - Passo A (feito no código): nome, títulos, dados estruturados, textos legais, apresentação PDF, mensagem da calculadora e assinaturas. O logótipo antigo (traz «ImpermeabilizaPro» escrito) saiu do cabeçalho, rodapé e apresentação até haver o logótipo novo; o ícone do separador ainda é o antigo.
-- Passo B (por fazer): mudar o domínio para lazarsouza.pt com `scripts/mudar_dominio.py`. Só com o DNS apontado e o 301 de impermeabilizapro.pt ativo (Cloudflare; o GitHub Pages não faz redirecionamentos entre domínios e o `_redirects` não tem efeito aí). Atualizar no mesmo dia Search Console (mudança de endereço), GA4, Google Ads, ficha do Google e Bing.
+- Passo B (por fazer): mudar o domínio para lazarsouza.pt com `scripts/mudar_dominio.py`. Só com o DNS apontado e o 301 de lazarsouza.pt ativo (Cloudflare; o GitHub Pages não faz redirecionamentos entre domínios e o `_redirects` não tem efeito aí). Atualizar no mesmo dia Search Console (mudança de endereço), GA4, Google Ads, ficha do Google e Bing.
 - Os nomes dos ficheiros em /assets (logo-impermeabilizapro.webp, apresentacao-impermeabilizapro.pdf) mantêm-se para não partir ligações; renomear com o logótipo novo.
 
 ## Sem morada no site — 26 novembro 2026

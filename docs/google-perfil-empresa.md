@@ -9,12 +9,12 @@ Regras confirmadas nas páginas de ajuda da Google (ver Fontes). Não inventar f
 - Categorias: «Empresa de impermeabilização» (principal), «Empreiteiro» e «Serviço de reparação de danos causados pela água».
 - 7 serviços sem telhados (terraços e varandas, coberturas planas, paredes e paredes enterradas, casas de banho e interiores, tela asfáltica, reparação de infiltrações, subcontratação para empreiteiros).
 - Área de serviço: 13 concelhos (Sobral de Monte Agraço, Torres Vedras, Arruda dos Vinhos, Alenquer, Mafra, Loures, Lisboa, Sintra, Odivelas, Vila Franca de Xira, Lourinhã, Cadaval, Amadora). Todos têm página no site.
-- Website na ficha: `https://impermeabilizapro.pt/?utm_source=google&utm_medium=organic&utm_campaign=gbp` (nos relatórios, procurar a campanha `gbp`).
+- Website na ficha: `https://lazarsouza.pt/?utm_source=google&utm_medium=organic&utm_campaign=gbp` (nos relatórios, procurar a campanha `gbp`).
 - Horário: 08:00–22:00 todos os dias (confirmado). Data de abertura: fica como está.
 - Publicações antigas que anunciavam telhados eliminadas; publicação nova sem telhados, com botão «Ligar agora».
 - 10 fotografias reais carregadas; 3 cópias exatas eliminadas. Falta apagar as 2 versões antigas do terraço com clarabóia quando as novas saírem de «Pending».
 - Link para pedir avaliações: https://g.page/r/CSxqX6SG4QDvEBM/review (já no rodapé do site).
-- (24-11-2026) Endereço curto para pedir avaliações: **https://impermeabilizapro.pt/avaliar/** (leva ao formulário do Google). Código QR pronto a imprimir em `assets/qr-avaliar.png` (propostas, faturas, cartões). Se o link do Google mudar, muda-se só `REVIEW_URL` em `scripts/gerar_paginas.py`; os QR impressos continuam a funcionar.
+- (24-11-2026) Endereço curto para pedir avaliações: **https://lazarsouza.pt/avaliar/** (leva ao formulário do Google). Código QR pronto a imprimir em `assets/qr-avaliar.png` (propostas, faturas, cartões). Se o link do Google mudar, muda-se só `REVIEW_URL` em `scripts/gerar_paginas.py`; os QR impressos continuam a funcionar.
 - **Descrição a corrigir:** a descrição colocada de manhã não refere o mínimo de 100 m² nem a falta de pequenas reparações. Substituir pela descrição da secção 2.
 - Ponto de partida (relatório Google de outubro de 2026): 67 visualizações, 1 visita ao site, 0 chamadas.
 
@@ -26,7 +26,7 @@ Regras confirmadas nas páginas de ajuda da Google (ver Fontes). Não inventar f
 | Categoria principal | Procurar «impermeabiliza» e escolher a categoria de serviço de impermeabilização que aparecer |
 | Categorias extra | Empreiteiro de coberturas (se existir «coberturas planas»), Empreiteiro geral — só se corresponderem ao que fazem |
 | Telefone | 930 446 198 |
-| Website | `https://impermeabilizapro.pt/?utm_source=google&utm_medium=organic&utm_campaign=gbp` (o que está na ficha) |
+| Website | `https://lazarsouza.pt/?utm_source=google&utm_medium=organic&utm_campaign=gbp` (o que está na ficha) |
 | Morada | Tipo «empresa de área de serviço»: **esconder a morada** aos clientes (trabalham na obra do cliente) |
 | Área de serviço | Distritos de Lisboa, Santarém, Setúbal e Leiria (ou os concelhos principais: Sobral de Monte Agraço, Arruda dos Vinhos, Alenquer, Torres Vedras, Mafra, Loures, Lisboa, Sintra, Vila Franca de Xira) |
 | Horário | O horário real em que atendem o telefone |
@@ -65,7 +65,7 @@ Regras confirmadas nas páginas de ajuda da Google (ver Fontes). Não inventar f
 
 ### Mensagem para WhatsApp (copiar e substituir [nome] e [link])
 
-> Olá [nome], obrigado por ter confiado em nós a impermeabilização. Se puder, deixe a sua opinião sobre o trabalho no Google, demora um minuto e ajuda outras pessoas a escolher: impermeabilizapro.pt/avaliar. Obrigado! Vinícius, ImpermeabilizaPro
+> Olá [nome], obrigado por ter confiado em nós a impermeabilização. Se puder, deixe a sua opinião sobre o trabalho no Google, demora um minuto e ajuda outras pessoas a escolher: lazarsouza.pt/avaliar. Obrigado! Vinícius, ImpermeabilizaPro
 
 ### Mensagem para email (fica sempre em rascunho até confirmarem)
 

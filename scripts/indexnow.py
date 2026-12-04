@@ -12,8 +12,8 @@ import sys
 import urllib.request
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://impermeabilizapro.pt"
-HOST = "impermeabilizapro.pt"
+SITE = "https://lazarsouza.pt"
+HOST = "lazarsouza.pt"
 
 
 def chave():

@@ -13,7 +13,7 @@ import re
 import subprocess
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://impermeabilizapro.pt"
+SITE = "https://lazarsouza.pt"
 HOJE = datetime.date.today().isoformat()
 DATA = re.compile(r"20\d\d-\d\d-\d\d")
 

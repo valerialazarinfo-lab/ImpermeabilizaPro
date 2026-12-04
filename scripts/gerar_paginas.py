@@ -15,7 +15,7 @@ import re
 import urllib.parse
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://impermeabilizapro.pt"
+SITE = "https://lazarsouza.pt"
 HOJE = datetime.date.today().isoformat()
 NEGOCIO_ID = SITE + "/#negocio"
 # Sociedade (registo definitivo AP. 18/20261123; certidão permanente de 25-11-2026; sede e capital do pacto social, artigos 2.º e 4.º).
@@ -836,17 +836,17 @@ h2{{font-size:24px;margin:0 0 4px;color:#0a2340}}.lead{{color:#4a5e6f;margin:0 0
 <h1>Impermeabilização de coberturas, terraços e caves para obras</h1>
 <p>Para construtoras, condomínios e empresas nos distritos de Lisboa, Santarém, Setúbal e Leiria. Base em Sobral de Monte Agraço.</p>
 <div class="chips"><span>Obras a partir de {MIN} m²</span><span>De {MIN} a mais de 3.000 m²</span><span>Com material ou só execução</span><span>Preço claro por m²</span></div>
-<div class="ct">Vinícius Nascimento · 5 anos de experiência<br><b>930 446 198</b> (telefone e WhatsApp)<br>geral@lazarsouza.pt · impermeabilizapro.pt</div></div></section>
+<div class="ct">Vinícius Nascimento · 5 anos de experiência<br><b>930 446 198</b> (telefone e WhatsApp)<br>geral@lazarsouza.pt · lazarsouza.pt</div></div></section>
 <section class="pg"><h2>O que fazemos</h2><p class="lead">Coberturas e áreas planas a partir de {MIN} m². Subempreitada ou obra completa.</p><div class="svs">{servh}</div>
 <div class="para"><div><b>Construtoras e empreiteiros</b>Subempreitada com material e mão de obra, ou só execução.</div><div><b>Condomínios e administrações</b>Proposta com preço por m² e total para a assembleia.</div><div><b>Empresas e armazéns</b>Coberturas planas de grande área.</div><div><b>Moradias com grandes áreas</b>Coberturas e terraços a partir de {MIN} m².</div></div>
-<p class="nao">Não fazemos pequenas reparações, telhados de telha nem trabalhos em grande altura.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · impermeabilizapro.pt</span></div></section>
-<section class="pg"><h2>Obras reais</h2><p class="lead">Fotografias das nossas obras.</p>{obras}<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · impermeabilizapro.pt</span></div></section>
+<p class="nao">Não fazemos pequenas reparações, telhados de telha nem trabalhos em grande altura.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
+<section class="pg"><h2>Obras reais</h2><p class="lead">Fotografias das nossas obras.</p>{obras}<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
 <section class="pg"><h2>Preços de referência por m²</h2><p class="lead">Material e mão de obra, obras a partir de {MIN} m² com acesso fácil. Preço médio de mercado, claro desde o primeiro contacto. Áreas maiores têm preço por m² ligeiramente mais baixo.</p>
 {tabela_precos(PRECOS_TERRACO)}
 <p class="nota">Valores indicativos ({HOJE}); não são orçamento. {e(IVA_LONGO)} O valor final é confirmado depois de vermos a obra.</p>
 <h2 style="margin-top:14px">Como trabalhamos</h2><div class="passos"><div><b>1. Medições e fotografias</b>Planta, mapa de quantidades ou caderno de encargos.</div><div><b>2. Proposta</b>Solução, preço por m², total e o que está incluído.</div><div><b>3. Execução</b>Datas combinadas com o planeamento da obra.</div></div>
-<div class="fim"><b>Peça uma proposta</b><br>930 446 198 (telefone e WhatsApp) · geral@lazarsouza.pt<br>Calculadora de preço por m²: impermeabilizapro.pt/calculadora</div>
-<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · impermeabilizapro.pt</span></div></section>
+<div class="fim"><b>Peça uma proposta</b><br>930 446 198 (telefone e WhatsApp) · geral@lazarsouza.pt<br>Calculadora de preço por m²: lazarsouza.pt/calculadora</div>
+<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
 </body></html>'''
     # Imagens em JPEG leve (assets/pdf/) para o PDF não ficar pesado.
     html_ = re.sub(r'src="/assets/(?!logo)([^"]+)\.(webp|jpeg)"', r'src="/assets/pdf/\1.jpg"', html_)

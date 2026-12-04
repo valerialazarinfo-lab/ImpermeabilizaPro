@@ -3,7 +3,7 @@ from io import BytesIO
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-ROOT = "https://impermeabilizapro.pt/assinatura/"
+ROOT = "https://lazarsouza.pt/assinatura/"
 OUT = Path("assinaturas/vinicius")
 OUT.mkdir(parents=True, exist_ok=True)
 
