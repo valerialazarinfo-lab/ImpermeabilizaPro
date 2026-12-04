@@ -63,16 +63,18 @@ Regras confirmadas nas páginas de ajuda da Google (ver Fontes). Não inventar f
 
 **Proibido pela Google:** oferecer descontos, ofertas ou qualquer recompensa em troca de avaliações; pedir só aos clientes satisfeitos; pedir para mudar ou apagar uma avaliação negativa em troca de compensação; escrever avaliações próprias ou de familiares.
 
+**Quando pedir (decisão de 4-12-2026):** pessoalmente, no momento da entrega da obra, com o cliente a ver o resultado (um «se ficar satisfeito, ajudava-nos uma avaliação, envio-lhe já o link»), e **enviar a mensagem abaixo nesse mesmo dia**, logo ao sair da obra. Se esperar dias, a taxa de resposta cai. Pedir a todos os clientes, sem oferecer nada em troca e sem sugerir o que escrever. Obras de condomínio ou empresa: enviar ao administrador ou ao responsável da obra.
+
 ### Mensagem para WhatsApp (copiar e substituir [nome] e [link])
 
-> Olá [nome], obrigado por ter confiado em nós a impermeabilização. Se puder, deixe a sua opinião sobre o trabalho no Google, demora um minuto e ajuda outras pessoas a escolher: lazarsouza.pt/avaliar. Obrigado! Vinícius, ImpermeabilizaPro
+> Olá [nome], obrigado por ter confiado em nós a impermeabilização. Se puder, deixe a sua opinião sobre o trabalho no Google, demora um minuto e ajuda outras pessoas a escolher: lazarsouza.pt/avaliar. Obrigado! Vinícius, Lazar & Souza
 
 ### Mensagem para email (fica sempre em rascunho até confirmarem)
 
 > Assunto: A sua opinião sobre a obra
 >
 > Olá [nome],
-> Obrigado por ter escolhido a ImpermeabilizaPro. Se puder, deixe a sua opinião sobre o trabalho no Google, neste link: [link]. Demora um minuto e ajuda outras pessoas a escolher.
+> Obrigado por ter escolhido a Lazar & Souza. Se puder, deixe a sua opinião sobre o trabalho no Google, neste link: [link]. Demora um minuto e ajuda outras pessoas a escolher.
 > Com os melhores cumprimentos,
 > Vinícius Nascimento · 930 446 198
 

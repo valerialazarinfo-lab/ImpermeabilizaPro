@@ -170,3 +170,9 @@ Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (n
 - Símbolo LS dourado (ficheiro «Assinatura logotipo Lazar e Souza.png», Drive) refeito em vetor: assets/logo-ls.svg. Favicon, ícones (assets/favicon.svg, favicon-48/192, apple-touch-icon, icon-512, favicon.ico) e identidade das assinaturas (scripts/gerar_assinatura_identidade.py) usam-no. Logótipo antigo removido.
 - O texto «Engenharia & Tecnologia» do ficheiro original não foi usado: o site mantém «Impermeabilização» junto ao nome por causa das pesquisas.
 - Publicação do logótipo confirmada no site real a 04/12/2026 (ver verificação no PR seguinte).
+
+## Publicação e avaliações — 4 dezembro 2026
+
+- A Valeria autorizou publicar sem pedir de novo tudo o que melhore o site (ver skill site-impermeabilizapro). Continuam a pedir aprovação: preços, afirmações novas (garantia, alvará, seguro, certificações, números), texto legal e qualquer custo.
+- Prazo de resposta anunciado: 8 a 24 horas (rodapé, página inicial, calculadora, llms.txt).
+- Avaliações: pedir pessoalmente na entrega da obra e enviar a mensagem do guia (`docs/google-perfil-empresa.md`) nesse mesmo dia, com o endereço lazarsouza.pt/avaliar. Fotografias antes, durante e depois de cada obra.
