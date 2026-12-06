@@ -508,6 +508,21 @@ def tabela_home():
     p.write_text(s, encoding="utf-8")
 
 
+def avaliacoes_home():
+    """Secção «O que dizem os clientes» da página inicial, a partir de scripts/avaliacoes.json (avaliações reais do Google, texto original)."""
+    d = json.loads((RAIZ / "scripts" / "avaliacoes.json").read_text(encoding="utf-8"))
+    itens = d["avaliacoes"][:6]
+    figs = "".join(
+        f'<figure class="h-resumo" style="margin:0 0 12px"><blockquote style="margin:0"><p style="margin:0">{e(a["texto"])}</p></blockquote>'
+        f'<figcaption style="margin-top:8px"><strong>{e(a["nome"])}</strong>, avaliação de {a["estrelas"]} estrelas no Google, {e(a["data"])}</figcaption></figure>' for a in itens)
+    bloco = ('<!-- avaliacoes:inicio -->\n<section class="h-sec soft" id="avaliacoes"><div class="wrap narrow"><h2>O que dizem os clientes</h2>' + figs +
+             f'<p style="margin-top:12px"><a href="{e(d["perfil_url"])}" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a> · <a href="/avaliar/">Deixar uma avaliação</a></p></div></section>\n<!-- avaliacoes:fim -->')
+    p = RAIZ / "index.html"
+    t = p.read_text(encoding="utf-8")
+    t = re.sub(r"<!-- avaliacoes:inicio -->.*?<!-- avaliacoes:fim -->", lambda m: bloco, t, flags=re.S)
+    p.write_text(t, encoding="utf-8")
+
+
 def sitemap():
     urls = ["", "calculadora/"] + [f"{s}/" for s in PAGINAS] + ["sobre-nos/", "obras/"] + [f"obras/{s}/" for s in obras_publicadas()] + ["guias/"] + [f"guias/{s}/" for s in GUIAS]
     corpo = "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls)
@@ -1057,6 +1072,7 @@ if __name__ == "__main__":
     pagina_404()
     apresentacao()
     tabela_home()
+    avaliacoes_home()
     sitemap()
     llms()
     print(f"{len(PAGINAS)} páginas geradas, sitemap e llms.txt atualizados.")
