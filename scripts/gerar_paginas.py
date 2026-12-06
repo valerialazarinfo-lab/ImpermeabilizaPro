@@ -120,6 +120,7 @@ F = {
     "queijas_durante_1": ("g-obra-queijas-durante-01.webp", "Queijas: rolo de tela a ser aplicado a maçarico"),
     "queijas_durante_2": ("g-obra-queijas-durante-02.webp", "Queijas: tela aplicada na superfície do terraço"),
     "queijas_depois_1": ("g-obra-queijas-depois-01.webp", "Queijas: terraço terminado com acabamento mineral"),
+    "cob35_antes_1": ("g-obra-cobertura35-antes-01.webp", "Cobertura plana em Boeiro antes da obra"),
     "cob35_durante_1": ("g-obra-cobertura35-durante-01.webp", "Cobertura plana: aplicação da tela asfáltica a maçarico"),
     "cob35_durante_2": ("g-obra-cobertura35-durante-02.webp", "Cobertura plana: faixas de tela e remates a meio da obra"),
     "cob35_depois_1": ("g-obra-cobertura35-depois-01.webp", "Cobertura plana de 35 m² com a tela aplicada"),
@@ -584,7 +585,7 @@ OBRAS = {
         data="dezembro de 2026",
         texto=["Cobertura plana com platibandas à volta, impermeabilizada com tela asfáltica aplicada a maçarico, em faixas sobrepostas.",
                "Numa cobertura com platibandas, a tela sobe pelos muretes e os remates laterais são a parte mais importante: é por aí que a água entra mais vezes. Esta obra é pequena e serve de exemplo do nosso trabalho."],
-        fases=dict(durante=["cob35_durante_1", "cob35_durante_2"], depois=["cob35_depois_1", "cob35_depois_2", "cob35_depois_3"]), sup="cobertura_plana"),
+        fases=dict(antes=["cob35_antes_1"], durante=["cob35_durante_1", "cob35_durante_2"], depois=["cob35_depois_1", "cob35_depois_2", "cob35_depois_3"]), sup="cobertura_plana"),
 }
 
 # ---------------------------------------------------------------- modelo de obra nova (guia: docs/modelo-obra.md)
