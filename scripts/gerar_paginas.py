@@ -137,10 +137,10 @@ FAQ_IVA = ("Os preços têm IVA?", IVA_LONGO)
 FAQ_ZONA = ("Em que zonas trabalham?", "A partir de Sobral de Monte Agraço, num raio de 150 km de Sobral de Monte Agraço. Mais longe, só mediante confirmação.")
 LINKS_SERV = [("/coberturas-planas/", "Coberturas planas"), ("/terracos/", "Terraços"), ("/impermeabilizacao-terraco-garagem/", "Terraços sobre garagens"), ("/paredes/", "Caves e paredes enterradas"), ("/tela-asfaltica/", "Tela asfáltica"),
               ("/impermeabilizacao-condominios/", "Condomínios"), ("/empresas/", "Construtoras"), ("/precos-impermeabilizacao/", "Preços por m²"), ("/obras/", "Obras reais"), ("/guias/", "Guias")]
-PRECOS_TELA = [("material", "tela_1"), ("material", "tela_2"), ("remocao", "tela_antiga"), ("suporte", "degradado"), ("suporte", "pendentes"), ("acesso", "escadas")]
-PRECOS_TERRACO = [("material", "tela_1"), ("material", "tela_2"), ("material", "membrana_liquida"), ("remocao", "tela_antiga"), ("remocao", "sobre_ceramico"), ("suporte", "degradado"), ("suporte", "pendentes"), ("acesso", "escadas")]
+PRECOS_TELA = [("material", "tela_1"), ("material", "tela_2"), ("acesso", "escadas")]
+PRECOS_TERRACO = [("material", "tela_1"), ("material", "tela_2"), ("material", "membrana_liquida"), ("acesso", "escadas")]
 PRECOS_MO = [("mo", "tela_1"), ("mo", "tela_2")]
-PRECOS_TODOS = PRECOS_TERRACO[:3] + PRECOS_MO + [("material", "cimenticia")] + PRECOS_TERRACO[3:] + [("isolamento", "xps"), ("acabamento", "protecao_pesada")]
+PRECOS_TODOS = PRECOS_TERRACO[:3] + PRECOS_MO + [("material", "cimenticia")] + PRECOS_TERRACO[3:]
 
 PAGINAS = {
     "coberturas-planas": dict(
@@ -149,8 +149,8 @@ PAGINAS = {
         eyebrow="COBERTURAS PLANAS", h1="Impermeabilização de coberturas planas",
         sub="Edifícios, armazéns, pavilhões e moradias com grandes áreas. Tela asfáltica de uma ou duas camadas, ou membrana líquida.",
         sup="cobertura_plana", fotos=["gaia_largo", "gaia_rolo", "cobertura_mineral", "gaia_juntas", "cobertura_remates", "gaia_remate"],
-        inclui=[("Preparação da superfície", "Limpeza, regularização e primário."), ("Tela ou membrana", "Uma ou duas camadas, conforme a exposição."),
-                ("Remates e ralos", "Platibandas, muretes, tubos e escoamentos."), ("Acabamento", "Mineral, pintura UV ou proteção pesada.")],
+        inclui=[("Preparação da superfície", "Limpeza e primário."), ("Tela ou membrana", "Uma ou duas camadas, conforme a exposição."),
+                ("Remates e ralos", "Platibandas, muretes, tubos e escoamentos."), ("Acabamento", "Tela com acabamento mineral, quando fica à vista.")],
         texto=["Numa cobertura plana, a água entra quase sempre pelos pontos singulares: ralos, encontros com platibandas, juntas e passagens de tubos. Por isso o preço por m² inclui sempre os remates.",
                "Quanto maior a área, mais baixo é o preço por m². Em coberturas acima de 500 m² preparamos proposta com planeamento por fases, para não parar a atividade do edifício."],
         precos=PRECOS_TELA, faq=[("Que sistema usam numa cobertura plana?", "Normalmente tela asfáltica em duas camadas com acabamento mineral quando fica exposta. Em coberturas com muitos remates ou equipamentos, membrana líquida."), FAQ_MIN, FAQ_IVA],
@@ -161,11 +161,10 @@ PAGINAS = {
         eyebrow="TERRAÇOS", h1="Impermeabilização de terraços",
         sub="Terraços de cobertura, sobre garagens e de condomínios. Com ou sem remoção do sistema antigo.",
         sup="terraco", fotos=["gaia_caso", "ericeira", "terraco_grua", "terraco_claraboia", "terraco_passadico", "murete"],
-        inclui=[("Remoção do sistema antigo", "Tela, membrana ou pavimento, quando necessário."), ("Pendentes e regularização", "Para a água não ficar acumulada."),
-                ("Impermeabilização", "Tela de uma ou duas camadas, ou membrana líquida."), ("Ralos, soleiras e muretes", "Onde a água entra mais vezes.")],
+        inclui=[("Remoção do sistema antigo", "Tela, membrana ou pavimento, quando necessário."), ("Impermeabilização", "Tela de uma ou duas camadas, ou membrana líquida."), ("Ralos, soleiras e muretes", "Onde a água entra mais vezes.")],
         texto=["Num terraço transitável, a impermeabilização fica protegida por pavimento ou proteção pesada. Num terraço técnico, a tela pode ficar à vista com acabamento mineral.",
                "Em condomínios preparamos a proposta com preço por m² e total, pronta para levar à assembleia."],
-        precos=PRECOS_TERRACO, faq=[("É preciso levantar o pavimento?", "Nem sempre. Em alguns casos aplica-se o sistema sobre o cerâmico existente; noutros, levantar é a única forma de garantir o resultado. Decidimos depois de ver fotografias."), FAQ_MIN, FAQ_IVA],
+        precos=PRECOS_TERRACO, faq=[("É preciso levantar o pavimento?", "Nem sempre. Em alguns casos aplica-se o sistema sobre o cerâmico existente; quando não é possível, o pavimento tem de ser levantado antes de começarmos, porque a preparação do suporte é feita pelo cliente. Decidimos depois de ver fotografias."), FAQ_MIN, FAQ_IVA],
         servico="Impermeabilização de terraços", oferta=("material", "tela_2")),
     "impermeabilizacao-terraco-garagem": dict(
         titulo="Impermeabilização de Terraço sobre Garagem: Preço por m² | Lazar & Souza",
@@ -182,7 +181,7 @@ PAGINAS = {
                "Para lajes com circulação de viaturas, o sistema é avaliado caso a caso, depois de vermos a obra."],
         precos=PRECOS_TERRACO,
         faq=[("A água entra pelo teto da garagem. O problema está no terraço?", "Muitas vezes sim, sobretudo junto a ralos, juntas e encontros com paredes. Confirmamos com fotografias do teto da garagem e do terraço por cima."),
-             ("É preciso levantar o pavimento do terraço?", "Nem sempre. Em alguns casos aplica-se o sistema sobre o pavimento existente; noutros, levantar é a única forma de garantir o resultado. Decidimos depois de ver fotografias."),
+             ("É preciso levantar o pavimento do terraço?", "Nem sempre. Em alguns casos aplica-se o sistema sobre o pavimento existente; quando não é possível, o pavimento tem de ser levantado antes de começarmos, porque a preparação do suporte é feita pelo cliente. Decidimos depois de ver fotografias."),
              ("Fazem a proposta para a assembleia do condomínio?", "Sim. A proposta escrita tem o preço por m², o total com IVA e o que está incluído."), FAQ_MIN, FAQ_IVA],
         servico="Impermeabilização de terraço sobre garagem", oferta=("material", "tela_2"),
         wa="Olá, temos infiltrações no teto da garagem e queria uma proposta para impermeabilizar o terraço por cima. Tem cerca de [m²] e fica em [localidade]."),
@@ -192,11 +191,11 @@ PAGINAS = {
         eyebrow="CAVES E PAREDES ENTERRADAS", h1="Impermeabilização de caves e paredes enterradas",
         sub="Fundações, muros e paredes em contacto com o terreno, em obra nova e reabilitação. Já executámos mais de 3.000 m² numa só obra.",
         sup="cave", fotos=["aroeira", "parede_maquina", "parede_imperalum", "parede_fundacao"],
-        inclui=[("Preparação da parede", "Limpeza, regularização e primário."), ("Tela asfáltica", "Tela com armadura em poliéster, soldada a maçarico."),
+        inclui=[("Preparação da parede", "Limpeza e primário."), ("Tela asfáltica", "Tela com armadura em poliéster, soldada a maçarico."),
                 ("Remates na fundação", "Encontro com a sapata e juntas."), ("Coordenação com a obra", "Antes do aterro, no planeamento da construtora.")],
         texto=["Em obra nova, a impermeabilização de paredes enterradas tem de ser feita antes do aterro: depois, o acesso é muito mais caro. Trabalhamos no planeamento da construtora.",
                "Na obra da Aroeira, com mais de 3.000 m² de paredes enterradas, aplicámos tela Imperalum com armadura em poliéster."],
-        precos=[("material", "tela_1"), ("material", "tela_2"), ("mo", "tela_1"), ("material", "cimenticia"), ("suporte", "degradado")],
+        precos=[("material", "tela_1"), ("material", "tela_2"), ("mo", "tela_1"), ("material", "cimenticia")],
         faq=[("Fazem só a mão de obra?", "Sim. Trabalhamos com material e mão de obra ou só a execução, em subempreitada."), FAQ_MIN, FAQ_IVA],
         servico="Impermeabilização de caves e paredes enterradas", oferta=("material", "tela_1")),
     "tela-asfaltica": dict(
@@ -217,7 +216,7 @@ PAGINAS = {
         eyebrow="PREÇO · TERRAÇOS", h1="Quanto custa impermeabilizar um terraço?",
         sub="Preços por m² com e sem IVA, e o que faz o preço subir. Calcule o valor para a sua obra.",
         sup="terraco", fotos=["gaia_caso", "terraco_claraboia", "ericeira"], precos_topo=True,
-        inclui=[("Material e mão de obra", "Os preços da tabela incluem os dois."), ("O que faz subir", "Remoção, regularização, pendentes e acessos."),
+        inclui=[("Material e mão de obra", "Os preços da tabela incluem os dois."), ("O que faz subir", "Remoção do sistema antigo e acessos."),
                 ("O que faz descer", "Áreas grandes e superfícies em bom estado."), ("IVA", IVA_CURTO)],
         texto=[f"Os valores são indicativos, para obras a partir de {MIN} m² com acesso fácil. O valor final é confirmado depois de vermos fotografias ou a obra."],
         precos=PRECOS_TERRACO, faq=[("Porque é que o preço por m² desce em áreas grandes?", "Os custos de montagem, deslocação e remates pesam menos quando a área é maior."), FAQ_IVA, FAQ_MIN],
@@ -253,7 +252,7 @@ PAGINAS = {
         inclui=[("Origem da humidade", "Terreno, chuva batida ou capilaridade."), ("Paredes enterradas", "Tela asfáltica antes do aterro."),
                 ("Paredes exteriores", "Membrana cimentícia ou líquida."), ("Sem grande altura", "Até ao 1.º piso.")],
         texto=["Numa parede enterrada, a água vem do terreno e a solução é pelo lado de fora, antes do aterro. Numa parede exterior, a chuva batida entra por fissuras e juntas: aí usamos membranas cimentícias ou líquidas."],
-        precos=[("material", "cimenticia"), ("material", "membrana_liquida"), ("material", "tela_1"), ("suporte", "degradado")],
+        precos=[("material", "cimenticia"), ("material", "membrana_liquida"), ("material", "tela_1")],
         faq=[("Fazem fachadas de prédios?", "Só até ao 1.º piso, sem andaimes de grande altura."), FAQ_MIN, FAQ_IVA],
         servico="Impermeabilização de paredes", oferta=("material", "membrana_liquida")),
     "casas-de-banho": dict(
@@ -318,7 +317,7 @@ PAGINAS = {
         sup=None, fotos=["gaia_largo", "aroeira", "ericeira"], precos_topo=True,
         inclui=[("Preço base", "Material e mão de obra por m²."), ("Acréscimos", "Somam-se quando se aplicam."),
                 ("Escala", "Acima de 200 m² o preço por m² desce ligeiramente."), ("IVA", IVA_CURTO)],
-        texto=[f"Os preços são indicativos para obras a partir de {MIN} m², com acesso fácil, na zona de Lisboa e Oeste. Os preços estão na média do mercado e são iguais aos da calculadora."],
+        texto=[f"Os preços são indicativos para obras a partir de {MIN} m², com acesso fácil, na zona de Lisboa e Oeste. Os preços são iguais aos da calculadora."],
         precos=PRECOS_TODOS, faq=[FAQ_IVA, FAQ_MIN, ("O preço inclui deslocação?", "Na zona de Sobral de Monte Agraço e Oeste, sim. Para o resto do raio de 150 km pode haver um pequeno acréscimo, que a calculadora já inclui.")],
         servico="Impermeabilização", oferta=("material", "tela_1")),
 }
@@ -429,7 +428,7 @@ def pagina(slug, p):
         local = fr
     precos = ""
     if com_fonte(p["precos"]):
-        precos = (f'<section class="h-sec soft" id="precos"><div class="wrap"><h2>Preços de referência por m²</h2><p class="h-lead">Material e mão de obra, para obras a partir de <span data-minimo-obra>{MIN}</span> m² com acesso fácil. Preço médio de mercado, claro desde o primeiro contacto.</p>'
+        precos = (f'<section class="h-sec soft" id="precos"><div class="wrap"><h2>Preços de referência por m²</h2><p class="h-lead">Material e mão de obra, para obras a partir de <span data-minimo-obra>{MIN}</span> m² com acesso fácil. Preços claros desde o primeiro contacto.</p>'
                   f'{tabela_precos(p["precos"])}<p class="calc-legal">Valores indicativos, não são orçamento. A calculadora junta os acréscimos e o desconto por área. Atualizado em {HOJE}.</p></div></section>')
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{minimo_span(a)}</p></details>" for q, a in p["faq"])
     links = "".join(f'<a href="{u}">{e(t)}</a>' for u, t in LINKS_SERV if u != f"/{slug}/")
@@ -461,7 +460,7 @@ def pagina(slug, p):
     corpo += (f'<section class="h-sec soft"><div class="wrap"><div class="h-cta"><div><h2>Tem uma obra a partir de <span data-minimo-obra>{MIN}</span> m²?</h2><p>Envie medidas e fotografias. Respondemos com preço por m² e total.</p></div>'
               f'<a class="btn whatsapp big wa-direct" data-placement="cta_final" href="{wa}" target="_blank" rel="noopener noreferrer">Pedir proposta pelo WhatsApp</a></div>'
               f'<h2 style="margin-top:28px;font-size:1.2rem">Outros serviços</h2><div class="h-links">{links}</div><h2 style="margin-top:20px;font-size:1.2rem">Zonas</h2><div class="h-links">{zonas}</div></div></section>')
-    modulo = '<script type="module" src="/calculadora/widget.mjs?v=20261204-prazo"></script>' if 'data-calc ' in calc or 'data-calc>' in calc else ""
+    modulo = '<script type="module" src="/calculadora/widget.mjs?v=20261206-filtros2"></script>' if 'data-calc ' in calc or 'data-calc>' in calc else ""
     return f'''<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -501,8 +500,8 @@ def tabela_home():
     p = RAIZ / "index.html"
     s = p.read_text(encoding="utf-8")
     bloco = (f'<!-- precos-referencia:inicio -->\n<section class="h-sec soft" id="precos"><div class="wrap"><h2>Preços de referência por m²</h2>'
-             f'<p class="h-lead">Material e mão de obra, para obras a partir de <span data-minimo-obra>{MIN}</span> m² com acesso fácil. Preço médio de mercado, claro desde o primeiro contacto.</p>'
-             f'{tabela_precos(PRECOS_TERRACO[:3] + [("remocao", "tela_antiga"), ("suporte", "degradado"), ("acesso", "escadas")])}'
+             f'<p class="h-lead">Material e mão de obra, para obras a partir de <span data-minimo-obra>{MIN}</span> m² com acesso fácil. Preços claros desde o primeiro contacto.</p>'
+             f'{tabela_precos(PRECOS_TERRACO[:3] + [("acesso", "escadas")])}'
              f'<p style="margin-top:14px"><a class="btn whatsapp big" href="/precos-impermeabilizacao/">Ver todos os preços</a></p></div></section>\n<!-- precos-referencia:fim -->')
     s = re.sub(r"<!-- precos-referencia:inicio -->.*?<!-- precos-referencia:fim -->", bloco, s, flags=re.S)
     p.write_text(s, encoding="utf-8")
@@ -643,7 +642,7 @@ GUIAS = {
         resumo="Em coberturas planas e terraços grandes, a tela asfáltica em duas camadas é normalmente a opção mais económica e robusta. A membrana líquida compensa quando há muitos remates, equipamentos ou formas irregulares.",
         secoes=[("Tela asfáltica", ["Rolos de betume modificado com armadura (poliéster ou fibra de vidro), soldados a maçarico, em uma ou duas camadas.", "Boa em áreas grandes e regulares. Com acabamento mineral pode ficar à vista; sem acabamento, precisa de proteção."]),
                 ("Membrana líquida", ["Produto aplicado a rolo, trincha ou projeção, que forma uma película contínua sem juntas.", "Boa em superfícies com muitos tubos, maciços, caleiras ou claraboias, onde soldar tela à volta de cada ponto é demorado."]),
-                ("O que pesa mais do que o material", ["Preparação da superfície, remoção do sistema antigo, pendentes e remates. Um bom material mal rematado infiltra.", "A durabilidade depende do produto concreto: peça sempre a ficha técnica do sistema proposto."])],
+                ("O que pesa mais do que o material", ["Preparação da superfície, remoção do sistema antigo e remates. Um bom material mal rematado infiltra.", "A durabilidade depende do produto concreto: peça sempre a ficha técnica do sistema proposto."])],
         precos=[("material", "tela_1"), ("material", "tela_2"), ("material", "membrana_liquida")],
         faq=[("Posso aplicar membrana líquida sobre tela antiga?", "Depende do estado e da compatibilidade dos produtos. Se a tela antiga estiver descolada ou com bolhas, tem de ser removida."), ("Qual dura mais?", "Depende do produto, da espessura e da exposição. Compare as fichas técnicas dos sistemas propostos.")]),
     "impermeabilizar-terraco-condominio": dict(
@@ -655,7 +654,7 @@ GUIAS = {
                 ("Quem paga", ["As despesas de conservação das partes comuns são pagas pelos condóminos na proporção do valor das frações (art. 1424.º, n.º 1).", "Há regras próprias para partes comuns que servem só alguns condóminos (art. 1424.º, n.º 3). Em caso de dúvida, confirme com a administração ou um jurista."]),
                 ("Urgências", ["Reparações indispensáveis e urgentes podem ser feitas por iniciativa de qualquer condómino quando o administrador não o faça (art. 1427.º)."]),
                 ("Como preparar a assembleia", ["Fotografias e descrição das infiltrações.", "Duas ou três propostas comparáveis: mesma área, mesmo sistema, mesmos remates.", "Preço por m² e total com IVA, prazo, condições de pagamento e garantia escrita."])],
-        precos=[("material", "tela_2"), ("remocao", "tela_antiga"), ("acesso", "escadas")],
+        precos=[("material", "tela_2"), ("acesso", "escadas")],
         faq=[("O condómino do último andar paga tudo?", "Em regra não: o terraço de cobertura é parte comum. Há exceções para partes de uso exclusivo; confirme com a administração."), ("Que IVA se aplica?", "A taxa legal: 23%, ou 6% em obras de reparação em habitação quando a lei o permite.")]),
     "infiltracao-teto-ultimo-andar": dict(
         titulo="Infiltração no Teto do Último Andar: Vem do Terraço?",
@@ -666,7 +665,7 @@ GUIAS = {
                 ("Quando pode não ser o terraço", ["Manchas que aparecem sem chuva, por exemplo por baixo de casas de banho ou cozinhas, podem vir de canalizações.", "Bolor em cantos frios, sobretudo no inverno e com pouca ventilação, pode ser condensação."]),
                 ("O que fotografar", ["O teto com a mancha, de perto e de longe.", "O terraço por cima: vista geral, ralos, platibandas, soleiras e juntas.", "Se possível, logo depois de chover."]),
                 ("Próximos passos num prédio", ["O terraço de cobertura é parte comum do prédio: informe a administração do condomínio.", "Peça propostas comparáveis: a mesma área, o mesmo sistema e os mesmos remates incluídos."])],
-        precos=[("material", "tela_2"), ("remocao", "tela_antiga"), ("acesso", "escadas")],
+        precos=[("material", "tela_2"), ("acesso", "escadas")],
         faq=[("A mancha pode aparecer longe do ponto onde a água entra?", "Pode. A água pode correr por baixo da impermeabilização ou pela laje antes de aparecer no teto. Por isso pedimos fotografias do teto e do terraço."),
              ("Pintar o teto resolve?", "Não. Se a água vem do terraço, a mancha volta enquanto a entrada de água não for corrigida."),
              ("Fazem a reparação de só um canto do terraço?", f"Não fazemos pequenas reparações. Trabalhamos em terraços e coberturas a partir de {MIN} m².")]),
@@ -679,7 +678,7 @@ GUIAS = {
                 ("Escoamento", ["Depois de chover, ou com água de uma mangueira, a água corre para os ralos e não fica parada em zonas grandes.", "Ralos e caleiras estão limpos e desentupidos."]),
                 ("Teste de alagamento", ["Antes de colocar pavimento ou proteção, é prática comum encher a cobertura com água durante algum tempo e verificar por baixo se aparece humidade.", "Se a impermeabilização fica à vista, observe o comportamento depois das primeiras chuvas."]),
                 ("Documentos a pedir", ["Descrição do sistema aplicado: materiais, número de camadas e acabamento.", "Fichas técnicas dos materiais usados.", "Fatura e, se tiver sido acordada, a garantia por escrito.", "Fotografias de antes, durante e depois."])],
-        precos=[("material", "tela_2"), ("remocao", "tela_antiga"), ("suporte", "pendentes")],
+        precos=[("material", "tela_2")],
         faq=[("Quando devo fazer o teste de alagamento?", "Antes de tapar a impermeabilização com pavimento ou proteção, porque depois é muito mais difícil corrigir."),
              ("A impermeabilização pode ficar à vista?", "Pode, com tela autoprotegida com acabamento mineral ou com proteção adequada. Num terraço transitável leva pavimento ou proteção por cima."),
              ("O que fazer se aparecer humidade depois da obra?", "Fotografar o local e a data e contactar logo quem fez a obra, para verificar os remates e ralos dessa zona.")]),
@@ -688,7 +687,7 @@ GUIAS = {
         desc="O que deve constar num orçamento de impermeabilização para comparar propostas: área, sistema, remoção, remates, acabamento, prazo, garantia e IVA.",
         h1="Como comparar orçamentos de impermeabilização", sup=None,
         resumo="Dois orçamentos só são comparáveis se tiverem a mesma área, o mesmo sistema e os mesmos trabalhos incluídos. Use esta lista antes de decidir.",
-        secoes=[("O que tem de estar escrito", ["Área medida em m² e como foi medida.", "Sistema e produto: tela de uma ou duas camadas, membrana líquida ou cimentícia, com marca e ficha técnica.", "Preparação: limpeza, regularização, primário e remoção do sistema antigo.", "Ralos, remates, platibandas, soleiras e juntas incluídos.", "Acabamento: mineral, pintura UV, proteção pesada ou pavimento.", "Prazo, condições de pagamento, garantia escrita e IVA."]),
+        secoes=[("O que tem de estar escrito", ["Área medida em m² e como foi medida.", "Sistema e produto: tela de uma ou duas camadas, membrana líquida ou cimentícia, com marca e ficha técnica.", "Preparação: limpeza, primário e remoção do sistema antigo.", "Remates, platibandas, soleiras e juntas incluídos.", "Acabamento: mineral, ou o que estiver especificado.", "Prazo, condições de pagamento, garantia escrita e IVA."]),
                 ("Sinais de alerta", ["Preço por m² muito abaixo sem explicar a preparação.", "Proposta sem marca nem sistema.", "Remates e ralos «a orçamentar depois»."])],
         precos=[("material", "tela_1"), ("material", "tela_2"), ("material", "membrana_liquida")],
         faq=[("Porque é que os preços variam tanto?", "Sobretudo pela preparação, remoção do sistema antigo, remates e acessos, não tanto pelo material."), ("Vale a pena a proposta mais barata?", "Só se incluir o mesmo que as outras. Compare linha a linha.")]),
@@ -698,7 +697,7 @@ GUIAS = {
         h1="Paredes enterradas em obra nova: quando e como impermeabilizar", sup="cave", cliente="empresa",
         resumo="A impermeabilização de paredes enterradas faz-se pelo lado de fora, depois da betonagem e antes do aterro. Depois do aterro, a reparação é muito mais cara.",
         secoes=[("Quando", ["Com as paredes betonadas e secas, antes do aterro.", "Combinar com a construtora a sequência: impermeabilização, proteção e drenagem, aterro."]),
-                ("Como", ["Limpeza e regularização da parede, primário e tela asfáltica com armadura em poliéster, soldada a maçarico, com sobreposições.", "Remate no encontro com a fundação e nas juntas de betonagem.", "Proteção da tela antes do aterro, para não ser danificada."]),
+                ("Como", ["Limpeza da parede, primário e tela asfáltica com armadura em poliéster, soldada a maçarico, com sobreposições.", "Remate no encontro com a fundação e nas juntas de betonagem.", "Proteção da tela antes do aterro, para não ser danificada."]),
                 ("Drenagem", ["Em terrenos com água, a impermeabilização é complementada por drenagem junto à fundação, definida no projeto."])],
         precos=[("material", "tela_1"), ("material", "tela_2")],
         faq=[("Uma ou duas camadas?", "Depende do projeto e da presença de água no terreno. Em zonas com água sob pressão usa-se normalmente sistema reforçado."), ("Fazem só a mão de obra?", "Sim, quando a construtora fornece o material.")]),
@@ -712,9 +711,9 @@ GUIAS.update({
         resumo="Em coberturas planas de grande área, o que mais conta é o escoamento (pendentes, caleiras e ralos) e fazer a obra por fases, para o armazém continuar a trabalhar. A tela asfáltica em duas camadas é a solução mais usada.",
         secoes=[("Antes de começar", ["Ver por onde entra a água: ralos entupidos, caleiras, juntas de dilatação e encontros com platibandas são os pontos habituais.", "Medir a área e confirmar o acesso à cobertura (escada fixa ou acesso interior). Não fazemos trabalhos em grande altura."]),
                 ("Por fases, sem parar a atividade", ["A cobertura é dividida em zonas. Cada zona fica impermeabilizada no mesmo dia ou protegida ao fim do dia, para não entrar água durante a obra.", "Os trabalhos são marcados para dias secos."]),
-                ("Escoamento", ["Água parada estraga qualquer sistema. Corrigir pendentes e aumentar ou desentupir ralos e caleiras faz parte da solução."]),
+                ("Escoamento", ["Água parada estraga qualquer sistema. O escoamento tem de estar resolvido antes de impermeabilizar."]),
                 ("Sistema", ["Normalmente duas camadas de tela asfáltica, com a segunda autoprotegida com acabamento mineral. Em zonas com muitos equipamentos, membrana líquida à volta dos pontos difíceis."])],
-        precos=[("material", "tela_2"), ("mo", "tela_2"), ("suporte", "pendentes")],
+        precos=[("material", "tela_2"), ("mo", "tela_2")],
         faq=[("É preciso parar o armazém?", "Não. Trabalhamos por zonas e protegemos cada zona ao fim do dia."), ("Fazem coberturas de chapa?", "Fazemos coberturas planas. Telhados inclinados, de telha ou chapa, não fazemos.")]),
     "planear-impermeabilizacao-obra-nova": dict(
         titulo="Planear a Impermeabilização numa Obra Nova (para Construtoras)",
@@ -736,7 +735,7 @@ GUIAS.update({
                 ("Quando fazer", ["Antes do outono e depois de tempestades fortes. Registar com fotografias, para comparar de ano para ano."]),
                 ("Sinais de que é preciso renovar", ["Manchas no teto do último andar depois da chuva, bolhas ou tela descolada em várias zonas, ou reparações repetidas no mesmo sítio."]),
                 ("Cuidados", ["Não furar o terraço para fixar antenas, toldos ou equipamentos sem rematar a impermeabilização.", "Não usar ferramentas cortantes na limpeza."])],
-        precos=[("material", "tela_2"), ("remocao", "tela_antiga"), ("acesso", "escadas")],
+        precos=[("material", "tela_2"), ("acesso", "escadas")],
         faq=[("A limpeza dos ralos é connosco?", "Não fazemos manutenções pequenas. Fazemos a renovação da impermeabilização a partir de 100 m²."), ("Quem paga a renovação?", "Em regra os condóminos, na proporção da permilagem, porque o terraço de cobertura é parte comum. Veja o guia sobre o terraço do condomínio.")]),
 })
 
@@ -786,7 +785,7 @@ def pagina_artigo(caminho, a, tipo):
             f'<div class="wrap"><p class="h-crumbs"><a href="/">Início</a> › <a href="{crumbs_url}">{crumbs_nome}</a></p><p class="h-eyebrow">{"OBRA REAL" if tipo == "obra" else "GUIA"}</p><h1>{e(a["h1"])}</h1><p class="h-sub">{e(a["desc"])}</p>'
             f'<p><a class="btn whatsapp big" href="#pedido">Ver preço para a minha obra</a> <a class="h-tel" href="tel:+351930446198" data-track="phone_hero">930 446 198</a></p></div></section>')
     chave_og = a.get("og") or {"caso-aroeira-3000m2.webp": "aroeira", "caso-gaia-440m2.webp": "gaia_caso", "caso-ericeira-200m2.webp": "ericeira"}.get(a.get("img", ""))
-    return cabeca(a["titulo"], a["desc"], url, lds, imagem=og_img(chave_og) if chave_og else None) + f"<main id=\"conteudo\">\n{hero}\n{corpo}\n</main>\n<footer></footer>\n<script type=\"module\" src=\"/calculadora/widget.mjs?v=20261204-prazo\"></script>\n</body>\n</html>\n"
+    return cabeca(a["titulo"], a["desc"], url, lds, imagem=og_img(chave_og) if chave_og else None) + f"<main id=\"conteudo\">\n{hero}\n{corpo}\n</main>\n<footer></footer>\n<script type=\"module\" src=\"/calculadora/widget.mjs?v=20261206-filtros2\"></script>\n</body>\n</html>\n"
 
 
 def pagina_indice(tipo):
@@ -887,7 +886,7 @@ h2{{font-size:24px;margin:0 0 4px;color:#0a2340}}.lead{{color:#4a5e6f;margin:0 0
 <div class="para"><div><b>Construtoras e empreiteiros</b>Subempreitada com material e mão de obra, ou só execução.</div><div><b>Condomínios e administrações</b>Proposta com preço por m² e total para a assembleia.</div><div><b>Empresas e armazéns</b>Coberturas planas de grande área.</div><div><b>Moradias com grandes áreas</b>Coberturas e terraços a partir de {MIN} m².</div></div>
 <p class="nao">Não fazemos pequenas reparações, telhados de telha nem trabalhos em grande altura.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
 <section class="pg"><h2>Obras reais</h2><p class="lead">Fotografias das nossas obras.</p>{obras}<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
-<section class="pg"><h2>Preços de referência por m²</h2><p class="lead">Material e mão de obra, obras a partir de {MIN} m² com acesso fácil. Preço médio de mercado, claro desde o primeiro contacto. Áreas maiores têm preço por m² ligeiramente mais baixo.</p>
+<section class="pg"><h2>Preços de referência por m²</h2><p class="lead">Material e mão de obra, obras a partir de {MIN} m² com acesso fácil. Preços claros desde o primeiro contacto. Áreas maiores têm preço por m² ligeiramente mais baixo.</p>
 {tabela_precos(PRECOS_TERRACO)}
 <p class="nota">Valores indicativos ({HOJE}); não são orçamento. {e(IVA_LONGO)} O valor final é confirmado depois de vermos a obra.</p>
 <h2 style="margin-top:14px">Como trabalhamos</h2><div class="passos"><div><b>1. Medições e fotografias</b>Planta, mapa de quantidades ou caderno de encargos.</div><div><b>2. Proposta</b>Solução, preço por m², total e o que está incluído.</div><div><b>3. Execução</b>Datas combinadas com o planeamento da obra.</div></div>
@@ -1040,7 +1039,7 @@ def pagina_404():
              '<a class="btn outline big" href="tel:+351930446198" data-track="phone_calculadora">Ligar</a><a class="btn outline big calc-email" id="calcEmail" href="mailto:geral@lazarsouza.pt">Enviar por email (com plantas)</a></div></div>'
              f'<h2 style="margin-top:28px;font-size:1.2rem">Serviços</h2><div class="h-links">{servicos}</div></div></section>')
     head = cabeca("Página não encontrada | Lazar & Souza", "Esta página não existe. Veja o preço por m² da sua obra ou escolha o serviço.", SITE + "/", [], robots="noindex,follow")
-    fim = '</main>\n<footer></footer>\n<script type="module" src="/calculadora/widget.mjs?v=20261204-prazo"></script>\n</body>\n</html>\n'
+    fim = '</main>\n<footer></footer>\n<script type="module" src="/calculadora/widget.mjs?v=20261206-filtros2"></script>\n</body>\n</html>\n'
     (RAIZ / "404.html").write_text(head + '<main id="conteudo">\n' + corpo + '\n' + fim, encoding="utf-8")
 
 

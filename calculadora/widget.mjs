@@ -4,7 +4,7 @@
  * #calcAcoes e #calcWa (o link de WhatsApp existe no HTML para a medição de cliques do script.js).
  * Opções: data-modo="rapido" (perguntas de afinação fechadas) ou "completo".
  */
-import { lerPrecos, calcular, minimoObra } from '/calculadora/motor.mjs?v=20261126-1';
+import { lerPrecos, calcular, minimoObra } from '/calculadora/motor.mjs?v=20261206-2';
 
 const WA = 'https://wa.me/351930446198?text=';
 const ROTULOS = {
@@ -17,15 +17,12 @@ const ROTULOS = {
   suporte: ['Estado da superfície', ''],
   remocao: ['Há sistema antigo a remover?', ''],
   acesso: ['Acesso', ''],
-  ralos: ['Número de ralos', ''],
   remates: ['Remates', 'Muretes, soleiras, tubos, claraboias.'],
-  isolamento: ['Isolamento térmico', ''],
-  acabamento: ['Acabamento final', ''],
   urgencia: ['Prazo', ''],
 };
 const RAPIDAS = ['cliente', 'superficie', 'area', 'localizacao', 'suporte', 'remocao', 'fornecimento'];
-const AFINAR = ['material', 'acesso', 'remates', 'ralos', 'isolamento', 'acabamento', 'urgencia'];
-const DEFEITOS = { fornecimento: 'nos', material: 'nao_sei', acesso: 'facil', remates: 'normais', ralos: '0', isolamento: 'nao', acabamento: 'sem', urgencia: 'normal' };
+const AFINAR = ['material', 'acesso', 'remates', 'urgencia'];
+const DEFEITOS = { fornecimento: 'nos', material: 'nao_sei', acesso: 'facil', remates: 'normais', urgencia: 'normal' };
 
 const el = (tag, attrs = {}, ...filhos) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k in e) e[k] = v; else e.setAttribute(k, v); } e.append(...filhos.filter((f) => f !== null && f !== undefined)); return e; };
 const eur = (v) => v.toLocaleString('pt-PT', { maximumFractionDigits: 0 }) + ' €';
@@ -40,7 +37,7 @@ export async function montarCalculadora(raiz) {
   const modo = raiz.dataset.modo || 'rapido';
   let t;
   try {
-    const r = await fetch('/calculadora/precos.csv?v=20261126-1', { cache: 'no-cache' });
+    const r = await fetch('/calculadora/precos.csv?v=20261206-3', { cache: 'no-cache' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     t = lerPrecos(await r.text());
   } catch (e) {
@@ -50,8 +47,8 @@ export async function montarCalculadora(raiz) {
   const campo = (g) => {
     const [rot, ajuda] = ROTULOS[g];
     let input;
-    if (g === 'area' || g === 'ralos') {
-      input = el('input', { id: 'c_' + g, name: g, type: 'number', inputMode: g === 'area' ? 'decimal' : 'numeric', min: g === 'area' ? '1' : '0', step: '1', placeholder: g === 'area' ? 'Ex.: 300' : '0' });
+    if (g === 'area') {
+      input = el('input', { id: 'c_' + g, name: g, type: 'number', inputMode: 'decimal', min: '1', step: '1', placeholder: 'Ex.: 300' });
     } else {
       input = el('select', { id: 'c_' + g, name: g }, el('option', { value: '' }, 'Escolha'), ...Object.values(t[g]).map((i) => el('option', { value: i.chave }, i.descricao)));
     }
@@ -80,7 +77,7 @@ export async function montarCalculadora(raiz) {
   const mensagem = (d, r) => ['Olá, fiz a estimativa na calculadora do site Lazar & Souza.', '',
     'Cliente: ' + desc('cliente', d), 'Superfície: ' + desc('superficie', d), 'Área: ' + (d.area || '—') + ' m²', 'Localização: ' + desc('localizacao', d),
     'Material: ' + desc('material', d), 'Fornecimento: ' + desc('fornecimento', d), 'Superfície/suporte: ' + desc('suporte', d), 'Remoção: ' + desc('remocao', d), 'Acesso: ' + desc('acesso', d),
-    'Ralos: ' + (d.ralos || 0), 'Remates: ' + desc('remates', d), 'Isolamento: ' + desc('isolamento', d), 'Acabamento: ' + desc('acabamento', d), 'Prazo: ' + desc('urgencia', d), '',
+    'Remates: ' + desc('remates', d), 'Prazo: ' + desc('urgencia', d), '',
     r ? `Estimativa do site: ${intervalo(r.m2ComIva, '/m²')} · total ${intervalo(r.totalComIva)} ${r.autoliquidacao ? '(sem IVA, autoliquidação)' : 'com IVA'}.` : '',
     'Posso enviar fotografias e a planta/medições.'].join('\n');
   const mostrarAcoes = (d, r) => {

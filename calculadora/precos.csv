@@ -9,7 +9,6 @@ config;minimo_obra_m2;Mínimo de obra;100;100;m²;;Decisão comercial (pedido de
 config;minimo_obra_eur;Valor mínimo por obra (sem IVA);2000;2000;€;;Decisão da Valeria (2026-11-18): menos de 2.000 € de faturação por obra não compensa. Abaixo disto a calculadora não mostra preço
 config;iva_percentagem;IVA;23;23;%;;Taxa normal do Continente (CIVA art. 18.º). A taxa de 6% (verba 2.27) só se aplica em certas reparações em habitação com materiais ≤ 20% — por isso não é usada por defeito
 config;area_maxima_m2;Área máxima com preço automático;3000;3000;m²;;HIPÓTESE: acima disto orçamento sempre à medida
-config;ralos_maximo;Ralos máximos com preço automático;20;20;un;;HIPÓTESE
 config;fator_preco_entrada;Fator de preço (aplicado a tudo);1;1;fator;;Decisão (2026-11-13): preço médio de mercado. A margem real depende dos custos e do volume mensal, ainda por confirmar pelo Vinícius (verificação interna de 2026-11-24 no Drive; não publicar custos)
 config;autoliquidacao_ativa;Autoliquidação do IVA para empresas (1 = sim, 0 = não);0;0;sim/não;;Desde 1-7-2026 só com alvará ou certificado IMPIC válido (DL 97/2026; Ofício-Circulado 25117/2026). Pôr 1 quando houver habilitação IMPIC
 config;margem_base_percentagem;Margem do intervalo (±, à volta do melhor e do pior caso);5;5;%;;Decisão de apresentação: intervalo estreito à volta do valor médio
@@ -26,25 +25,20 @@ escala;1000;1000 m² ou mais;0,97;0,97;fator;;Idem: custo maioritariamente vari�
 superficie;cobertura_plana;Cobertura plana (não transitável);1;1;fator;materiais:tela_1|tela_2|membrana_liquida,recomendado:tela_2;Referência base (fator 1)
 superficie;terraco;Terraço transitável;1;1;fator;materiais:tela_1|tela_2|membrana_liquida|cimenticia,recomendado:tela_2;Referência base (fator 1). Acabamento/proteção escolhido à parte
 superficie;varanda;Varanda;1,1;1,25;fator;materiais:membrana_liquida|cimenticia|tela_1,recomendado:membrana_liquida;HIPÓTESE: mais remates e soleiras por m² do que num terraço
-superficie;cave;Cave, garagem ou parede enterrada;1,05;1,2;fator;materiais:tela_1|tela_2|cimenticia|membrana_liquida,recomendado:tela_1;HIPÓTESE. Referência de mercado: parede de cave ~35 €/m² (prummo.app, IVA não indicado)
-superficie;parede_exterior;Parede exterior / fachada (até 1.º piso);0,7;0,9;fator;materiais:cimenticia|membrana_liquida,recomendado:cimenticia;HIPÓTESE. Mercado: fachada elastomérica 10–18 €/m² s/IVA (impermeabilizar.pt), 50–90 €/m² (habitissimo.pt)
+superficie;cave;Cave, garagem ou parede enterrada;1,15;1,2;fator;materiais:tela_1|tela_2|cimenticia|membrana_liquida,recomendado:tela_1;Decisão comercial (2026-12-06, Vinícius): parede enterrada com 1 camada de tela reforçada, a partir dos custos internos confirmados (não publicados)
+superficie;parede_exterior;Parede exterior / fachada (até 1.º piso);1,85;2;fator;materiais:cimenticia|membrana_liquida,recomendado:cimenticia;HIPÓTESE. Decisão comercial (2026-12-06, Vinícius): depende da altura e do andaime, no mínimo o dobro de uma parede enterrada
 superficie;casa_banho;Casa de banho ou zona interior (serviço à parte);0;0;fator;servico_a_parte;Decisão do negócio (2026-11-13): serviço à parte, orçamentado após avaliação; o mínimo de m² não se aplica
-superficie;telhado_inclinado;Telhado de telha ou inclinado;0;0;fator;excluido;Regra do negócio (AGENTS.md): não fazemos telhados de telha/inclinados
-material;tela_1;Tela asfáltica, 1 camada;22;32;€/m²;;impermeabilizar.pt 22–38 €/m² s/IVA (terraço em betão); pom-lda.pt 25–35 €/m² (suporte bom); bluepeak.pt 15–25 €/m² — consultado 2026-11-13 via pesquisa. Confirmado 2026-11-24: APP 15–25, SBS 30–45 €/m² em Lisboa (impermeabilizar.pt); trabalho completo sobretudo 25–45 €/m² (impermeabilizaportugal.pt, visualupworks.com)
-material;tela_2;Tela asfáltica, 2 camadas (sistema multicamada);30;42;€/m²;;impermeabilizar.pt 28–42 €/m² s/IVA (multicamada SOPREMA) — consultado 2026-11-13 via pesquisa
+material;tela_1;Tela asfáltica, 1 camada;19;19;€/m²;;Decisão comercial (2026-12-06, Vinícius): preço definido a partir dos custos internos confirmados (Drive, «Custos e margem»; valores não publicados), e não a partir de preços de concorrentes
+material;tela_2;Tela asfáltica, 2 camadas (sistema multicamada);34;34;€/m²;;Decisão comercial (2026-12-06, Vinícius): preço definido a partir dos custos internos confirmados (Drive, «Custos e margem»; valores não publicados), e não a partir de preços de concorrentes
 material;membrana_liquida;Membrana líquida (poliuretano);25;40;€/m²;;visualupworks.com 25–40 €/m²; bluepeak.pt 25–40 €/m² instalado — IVA não indicado nas fontes. Confirmado 2026-11-24: 25–55 €/m² aplicada (prummo.app, impermeabilizaportugal.pt)
 material;cimenticia;Membrana cimentícia flexível;18;30;€/m²;;HIPÓTESE. Única referência: casadosasfaltos.com tabela de concursos 2021 (argamassa semiflexível ~18 €/m², desatualizada)
 material;nao_sei;Não sei — recomendem a melhor solução;0;0;€/m²;nao_sei;Usa o intervalo de todos os materiais aceites na superfície escolhida
-suporte;bom;Bom estado, sem fissuras;0;0;€/m²;;Referência base
-suporte;fissuras;Fissuras ou pequenas reparações;3;6;€/m²;;HIPÓTESE
-suporte;degradado;Degradado, precisa de regularização;10;20;€/m²;;visualupworks.com: regularização +10–20 €/m²
-suporte;pendentes;Água acumula — corrigir pendentes;15;25;€/m²;;pom-lda.pt: tela com correção de pendentes 45–65 €/m² vs 25–35 €/m² com suporte bom
-suporte;nao_sei;Não sei;0;20;€/m²;nota,nao_sei;Intervalo alargado até à regularização; confirmar com fotografias
+suporte;bom;Bom estado;0;0;€/m²;;Referência base
+suporte;renovacao;Já tem impermeabilização (renovação);0;0;€/m²;;Decisão comercial (2026-12-06, Vinícius): sem acréscimo de preço
+suporte;nao_sei;Não sei;0;0;€/m²;nota,nao_sei;Decisão comercial (2026-12-06, Vinícius): sem acréscimo de preço; confirmar com fotografias
 remocao;nenhuma;Não há sistema antigo a remover;0;0;€/m²;;Referência base
-remocao;tela_antiga;Remover tela ou membrana antiga;8;15;€/m²;;visualupworks.com +8–15 €/m²; pom-lda.pt +10–20 €/m²; impermeabilizaportugal.pt +5–15 €/m² (2026-11-24)
-remocao;sobre_ceramico;Aplicar sobre o pavimento cerâmico existente;8;14;€/m²;;impermeabilizar.pt: terraço com cerâmica sem levantar 35–52 vs betão 22–38 €/m² s/IVA
-remocao;levantar_ceramico;Levantar pavimento cerâmico;15;25;€/m²;nota;HIPÓTESE com base em impermeabilizar.pt (levantar e recolocar 48–68 €/m²). Não inclui pavimento novo
-remocao;nao_sei;Não sei;0;15;€/m²;nota,nao_sei;Intervalo até à remoção de tela antiga
+remocao;tela_antiga;Remover tela ou membrana antiga (orçamento à parte);0;0;€/m²;nota;Decisão comercial (2026-12-06, Vinícius): a remoção depende da quantidade, contentor e meios; é sempre orçamentada à parte, depois de ver a obra
+remocao;nao_sei;Não sei;0;0;€/m²;nota,nao_sei;Decisão comercial (2026-12-06, Vinícius): remoção orçamentada à parte
 acesso;facil;Acesso fácil (rés-do-chão, elevador ou acesso direto);0;0;€/m²;;Referência base
 acesso;escadas;Só por escadas, sem elevador;5;10;€/m²;;pom-lda.pt: prédio sem elevador +5–10 €/m²
 acesso;andaime;Precisa de andaime ou plataforma;0;0;%;avaliacao;Regra do negócio: avaliar segurança e meios antes de qualquer preço
@@ -52,17 +46,11 @@ acesso;grande_altura;Grande altura (acima do 2.º piso pelo exterior);0;0;%;excl
 remates;poucos;Poucos (área aberta);0;0;€/m²;;Referência base
 remates;normais;Normais (muretes e uma soleira);2;4;€/m²;;HIPÓTESE
 remates;muitos;Muitos (tubos, claraboias, várias soleiras);5;9;€/m²;;HIPÓTESE
-extra;ralo;Tratamento de ralo;40;90;€/un;;HIPÓTESE (por ralo: limpeza, peça de ligação e reforço)
-isolamento;nao;Sem isolamento térmico;0;0;€/m²;;Referência base
-isolamento;xps;Com isolamento térmico (placas XPS);12;20;€/m²;;HIPÓTESE
-acabamento;sem;Sem acabamento (tela autoprotegida ou mineral);0;0;€/m²;;Referência base
-acabamento;pintura;Pintura de proteção UV;4;8;€/m²;;HIPÓTESE
-acabamento;protecao_pesada;Proteção pesada (betonilha ou godo);12;20;€/m²;;HIPÓTESE
-acabamento;ceramico_novo;Pavimento cerâmico novo;0;0;€/m²;nota;Fora da estimativa: o pavimento novo é orçamentado à parte
 urgencia;normal;Sem pressa (próximos meses);0;0;%;;Referência base
 urgencia;semanas;Nas próximas semanas;0;5;%;;HIPÓTESE
 urgencia;urgente;Urgente — está a entrar água;5;15;%;nota;HIPÓTESE. Infiltração ativa pode precisar de diagnóstico antes
-localizacao;zona_base;Perto de Sobral de Monte Agraço (Oeste: Sobral, Arruda, Alenquer, Torres Vedras, Mafra, Loures);0;0;%;;Referência base (zona de trabalho habitual, ver página inicial)
-localizacao;lisboa;Lisboa cidade e restante distrito de Lisboa;0;5;%;;HIPÓTESE (deslocação). impermeabilizar.pt aplica +10–15% em Lisboa face ao preço nacional
-localizacao;outros_distritos;Distritos de Santarém, Setúbal ou Leiria;5;12;%;;HIPÓTESE (deslocação). Zonas indicadas no rodapé do site
+localizacao;lisboa;Distrito de Lisboa;0;0;%;;Decisão comercial (2026-12-06, Vinícius): referência base; deslocação já incluída no preço
+localizacao;margem_sul;Margem Sul;0;5;%;;HIPÓTESE (deslocação)
+localizacao;santarem;Distrito de Santarém;5;12;%;;HIPÓTESE (deslocação)
+localizacao;leiria;Distrito de Leiria;5;12;%;;HIPÓTESE (deslocação)
 localizacao;fora;Outra zona do país;0;0;%;avaliacao;Fora da zona habitual: confirmar deslocação
