@@ -57,7 +57,7 @@
 - [Terraço sobre garagem em Vila Nova de Gaia](https://lazarsouza.pt/obras/gaia-terraco-garagem-440m2/): Local: Vila Nova de Gaia; Área: 440 m²; Tipo: Terraço sobre garagem; Sistema: Duas camadas de tela asfáltica; Acabamento: Mineral em xisto
 - [Terraço de cobertura na Ericeira](https://lazarsouza.pt/obras/ericeira-terraco-cobertura-200m2/): Local: Ericeira (Mafra); Área: Cerca de 200 m²; Tipo: Terraço de cobertura; Sistema: Tela com armadura em fibra de vidro; Acabamento: Mineral em xisto
 - [Terraço em Queijas](https://lazarsouza.pt/obras/queijas-terraco-15m2/): Local: Queijas (Oeiras); Área: 15 m²; Tipo: Terraço; Sistema: Tela asfáltica aplicada a maçarico; Acabamento: Mineral
-- [Cobertura plana em Boeiro](https://lazarsouza.pt/obras/cobertura-plana-35m2/): Local: Boeiro; Área: 35 m²; Tipo: Cobertura plana; Sistema: Tela asfáltica aplicada a maçarico
+- [Cobertura plana em Sesimbra](https://lazarsouza.pt/obras/sesimbra-cobertura-plana-25m2/): Local: Sesimbra; Área: 25 m²; Tipo: Cobertura plana; Sistema: Tela asfáltica aplicada a maçarico
 
 ## Guias
 - [Tela asfáltica ou membrana líquida: qual escolher?](https://lazarsouza.pt/guias/tela-asfaltica-ou-membrana-liquida/): Em coberturas planas e terraços grandes, a tela asfáltica em duas camadas é normalmente a opção mais económica e robusta. A membrana líquida compensa quando há muitos remates, equipamentos ou formas irregulares.
