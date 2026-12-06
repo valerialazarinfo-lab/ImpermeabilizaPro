@@ -36,7 +36,7 @@ Não há forma honesta de garantir o 1.º lugar: depende da concorrência, das a
 - https://businessconnect.apple.com → mesmo nome, telefone, site e área que no Google.
 
 ### 5. Diretórios e perfis gratuitos (1 a 2 horas, uma vez)
-Usar **sempre** o mesmo nome, telefone e site: `ImpermeabilizaPro · 930 446 198 · https://lazarsouza.pt`.
+Usar **sempre** o mesmo nome, telefone e site: `Lazar & Souza · 930 446 198 · https://lazarsouza.pt`.
 - Facebook (página de negócio) e Instagram: fotografias das obras.
 - LinkedIn (página): importante para construtoras.
 - Diretórios portugueses citados em guias de SEO local: Cylex Portugal, Empresas.pt, Zipleo ([Ranktracker](https://www.ranktracker.com/blog/a-complete-guide-for-doing-local-seo-in-portugal)). Verificar que o registo é gratuito antes de submeter; ignorar ofertas pagas de «citações».
@@ -44,7 +44,7 @@ Usar **sempre** o mesmo nome, telefone e site: `ImpermeabilizaPro · 930 446 198
 - Fornecedores: perguntar à Imperalum e ao distribuidor de material se têm lista de aplicadores no site.
 
 ### 6. Pedir ligações (o que mais faz subir no Google)
-- Construtoras e administrações de condomínio com quem trabalharem: pedir para incluir a ImpermeabilizaPro como parceiro/fornecedor no site delas.
+- Construtoras e administrações de condomínio com quem trabalharem: pedir para incluir a Lazar & Souza como parceiro/fornecedor no site delas.
 - Associações locais e câmaras (diretórios de empresas do concelho de Sobral de Monte Agraço, Arruda, Alenquer).
 
 ### 7. Rotina mensal (30 min)

@@ -16,7 +16,7 @@ O projeto está no GitHub Pages, que não executa código de backend. Estes fich
 5. Instalar rota e DNS HTTPS. Testar com pedidos fictícios e verificar D1 + email.
 6. **Só após testes**, inserir antes de `lead-delivery.js` no HTML:
 ```html
-<script>window.IMPERMEABILIZAPRO_LEADS={endpoint:"https://leads.lazarsouza.pt/api/leads",sitekey:"CHAVE_PUBLICA_REAL"};</script>
+<script>window.LAZARSOUZA_LEADS={endpoint:"https://leads.lazarsouza.pt/api/leads",sitekey:"CHAVE_PUBLICA_REAL"};</script>
 ```
 7. Testar telemóvel, desktop, indisponibilidade de rede, spam e duplicados.
 8. Rever política de privacidade, prazo de retenção, eliminação e acesso seguro aos pedidos. Implementar reenvio de emails falhados e limpeza periódica dos registos antes do lançamento.

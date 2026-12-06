@@ -22,7 +22,7 @@ Regras confirmadas nas páginas de ajuda da Google (ver Fontes). Não inventar f
 
 | Campo | Valor |
 |---|---|
-| Nome | **ImpermeabilizaPro** (só o nome real; não juntar palavras como «Impermeabilização Lisboa»: a Google pode suspender o perfil) |
+| Nome | **Lazar & Souza** (só o nome real; não juntar palavras como «Impermeabilização Lisboa»: a Google pode suspender o perfil) |
 | Categoria principal | Procurar «impermeabiliza» e escolher a categoria de serviço de impermeabilização que aparecer |
 | Categorias extra | Empreiteiro de coberturas (se existir «coberturas planas»), Empreiteiro geral — só se corresponderem ao que fazem |
 | Telefone | 930 446 198 |
@@ -34,7 +34,7 @@ Regras confirmadas nas páginas de ajuda da Google (ver Fontes). Não inventar f
 
 ## 2. Descrição (pronta a colar, 750 caracteres no máximo)
 
-> ImpermeabilizaPro é o serviço de impermeabilização de Vinícius Nascimento, com base em Sobral de Monte Agraço e 5 anos de experiência. Impermeabilizamos coberturas planas, terraços, varandas, caves, garagens e paredes enterradas, com tela asfáltica, membranas líquidas e cimentícias. Trabalhamos num raio de 150 km de Sobral de Monte Agraço, em coberturas e áreas planas a partir de 100 m². Não fazemos pequenas reparações nem telhados de telha. Casas de banho são um serviço à parte, orçamentado após avaliação. Também trabalhamos com empreiteiros. Envie fotografias pelo WhatsApp para uma primeira avaliação ou calcule um preço indicativo, com IVA, no nosso site.
+> Lazar & Souza é o serviço de impermeabilização de Vinícius Nascimento, com base em Sobral de Monte Agraço e 5 anos de experiência. Impermeabilizamos coberturas planas, terraços, varandas, caves, garagens e paredes enterradas, com tela asfáltica, membranas líquidas e cimentícias. Trabalhamos num raio de 150 km de Sobral de Monte Agraço, em coberturas e áreas planas a partir de 100 m². Não fazemos pequenas reparações nem telhados de telha. Casas de banho são um serviço à parte, orçamentado após avaliação. Também trabalhamos com empreiteiros. Envie fotografias pelo WhatsApp para uma primeira avaliação ou calcule um preço indicativo, com IVA, no nosso site.
 
 ## 3. Serviços (um por linha, com a descrição curta)
 
