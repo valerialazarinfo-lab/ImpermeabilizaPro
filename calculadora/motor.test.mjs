@@ -5,7 +5,7 @@ import { lerPrecos, calcular, minimoObra, fatorEscala } from './motor.mjs';
 
 const csv = readFileSync(new URL('./precos.csv', import.meta.url), 'utf8');
 const t = lerPrecos(csv);
-const base = { cliente: 'condominio', superficie: 'cobertura_plana', area: 150, material: 'tela_2', fornecimento: 'nos', suporte: 'bom', remocao: 'nenhuma', acesso: 'facil', remates: 'normais', urgencia: 'normal', localizacao: 'zona_base' };
+const base = { cliente: 'condominio', superficie: 'cobertura_plana', area: 150, material: 'tela_2', fornecimento: 'nos', suporte: 'bom', remocao: 'nenhuma', acesso: 'facil', remates: 'normais', urgencia: 'normal', localizacao: 'lisboa' };
 
 test('mínimo de obra lido do CSV', () => assert.equal(minimoObra(t), 100));
 
@@ -35,14 +35,18 @@ test('empresa com autoliquidação ativa: preço sem IVA', () => {
   assert.equal(calcular(base, t1).iva, 23, 'condomínio continua com IVA');
 });
 
-test('«Não sei»: mínimo = tudo bom, máximo = pior caso', () => {
+test('«Não sei» em suporte e remoção não muda o preço (remoção é orçamentada à parte)', () => {
   const ns = calcular({ ...base, suporte: 'nao_sei', remocao: 'nao_sei' }, t);
   const bom = calcular({ ...base, suporte: 'bom', remocao: 'nenhuma' }, t);
-  const pior = calcular({ ...base, suporte: 'fissuras', remocao: 'nenhuma' }, t);
-  assert.equal(ns.naoSei, 2);
-  assert.equal(ns.totalSemIva.min, bom.totalSemIva.min);
-  // regularização, pendentes e remoção de tela antiga não entram no pior caso automático (orçamento à parte, com fotografias)
-  assert.ok(ns.totalSemIva.max >= pior.totalSemIva.max, 'o máximo cobre fissuras e pequenas reparações');
+  assert.equal(ns.naoSei, 0);
+  assert.deepEqual(ns.totalSemIva, bom.totalSemIva);
+  assert.ok(ns.notas.some((n) => /combinado à parte/.test(n)));
+});
+
+test('remover tela antiga: sem acréscimo de preço e com aviso de orçamento à parte', () => {
+  const r = calcular({ ...base, remocao: 'tela_antiga' }, t);
+  assert.deepEqual(r.totalSemIva, calcular(base, t).totalSemIva);
+  assert.ok(r.notas.some((n) => /a combinar à parte/.test(n)));
 });
 
 test('economia de escala: €/m² desce com a área', () => {
@@ -79,8 +83,7 @@ test('falta o tipo de cliente: indica a pergunta', () => {
   assert.equal(r.falta, 'cliente');
 });
 
-test('telhado inclinado e grande altura: excluídos', () => {
-  assert.equal(calcular({ ...base, superficie: 'telhado_inclinado' }, t).estado, 'excluido');
+test('grande altura: excluído', () => {
   assert.equal(calcular({ ...base, acesso: 'grande_altura' }, t).estado, 'excluido');
 });
 
@@ -101,7 +104,7 @@ test('casa de banho: serviço à parte, sem preço e sem mínimo', () => {
 
 test('cada agravamento sobe o preço', () => {
   const ref = calcular(base, t).totalComIva.max;
-  for (const [k, v] of [['suporte', 'fissuras'], ['remocao', 'tela_antiga'], ['acesso', 'escadas'], ['remates', 'muitos'], ['urgencia', 'urgente'], ['localizacao', 'outros_distritos']]) {
+  for (const [k, v] of [['acesso', 'escadas'], ['remates', 'muitos'], ['urgencia', 'urgente'], ['localizacao', 'santarem']]) {
     assert.ok(calcular({ ...base, [k]: v }, t).totalComIva.max > ref, `${k}=${v}`);
   }
 });

@@ -103,7 +103,7 @@ export function calcular(entrada, t) {
     const fator = extras.filter((i) => i.unidade === '%').reduce((f, i) => f * (1 + valor(i, lado) / 100), 1);
     return (porM2 * area * escala) * fator * fatorPreco;
   };
-  const naoSei = PERGUNTAS.filter((g) => esc[g].regras.includes('nao_sei')).length;
+  const naoSei = PERGUNTAS.filter((g) => esc[g].regras.includes('nao_sei') && (g === 'material' || esc[g].min !== esc[g].max)).length;
   const base = cfg(t, 'margem_base_percentagem') / 100;
   const baixo = semIvaLado('baixo') * (1 - base);
   const alto = semIvaLado('alto') * (1 + base);
@@ -132,7 +132,8 @@ export function calcular(entrada, t) {
 }
 
 function notaDe(i) {
-  if (i.chave === 'nao_sei') return `${i.grupo === 'suporte' ? 'Estado do suporte' : 'Remoção do sistema antigo'} por confirmar: com fotografias o intervalo fica mais estreito.`;
+  if (i.chave === 'nao_sei') return i.grupo === 'suporte' ? 'Estado da superfície por confirmar: com fotografias confirmamos o valor.' : 'Se houver tela antiga a remover, o orçamento dessa remoção é combinado à parte.';
+  if (i.chave === 'tela_antiga') return 'Remoção da tela antiga: orçamento a combinar à parte, não incluído neste valor.';
   if (i.grupo === 'fornecimento') return 'Só mão de obra: o material é fornecido e entregue na obra pelo cliente, segundo a lista que enviamos.';
   if (i.chave === 'urgente') return 'Com água a entrar, pode ser preciso localizar a origem antes de impermeabilizar.';
   return i.descricao;

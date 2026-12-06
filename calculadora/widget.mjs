@@ -4,7 +4,7 @@
  * #calcAcoes e #calcWa (o link de WhatsApp existe no HTML para a medição de cliques do script.js).
  * Opções: data-modo="rapido" (perguntas de afinação fechadas) ou "completo".
  */
-import { lerPrecos, calcular, minimoObra } from '/calculadora/motor.mjs?v=20261206-1';
+import { lerPrecos, calcular, minimoObra } from '/calculadora/motor.mjs?v=20261206-2';
 
 const WA = 'https://wa.me/351930446198?text=';
 const ROTULOS = {
@@ -37,7 +37,7 @@ export async function montarCalculadora(raiz) {
   const modo = raiz.dataset.modo || 'rapido';
   let t;
   try {
-    const r = await fetch('/calculadora/precos.csv?v=20261206-2', { cache: 'no-cache' });
+    const r = await fetch('/calculadora/precos.csv?v=20261206-3', { cache: 'no-cache' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     t = lerPrecos(await r.text());
   } catch (e) {
