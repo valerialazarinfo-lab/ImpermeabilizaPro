@@ -318,7 +318,7 @@ PAGINAS = {
         sup=None, fotos=["gaia_largo", "aroeira", "ericeira"], precos_topo=True,
         inclui=[("Preço base", "Material e mão de obra por m²."), ("Acréscimos", "Somam-se quando se aplicam."),
                 ("Escala", "Acima de 200 m² o preço por m² desce ligeiramente."), ("IVA", IVA_CURTO)],
-        texto=[f"Os preços são indicativos para obras a partir de {MIN} m², com acesso fácil, na zona de Lisboa e Oeste. Os preços estão na média do mercado e são iguais aos da calculadora."],
+        texto=[f"Os preços são indicativos para obras a partir de {MIN} m², com acesso fácil, na zona de Lisboa e Oeste. Os preços são iguais aos da calculadora."],
         precos=PRECOS_TODOS, faq=[FAQ_IVA, FAQ_MIN, ("O preço inclui deslocação?", "Na zona de Sobral de Monte Agraço e Oeste, sim. Para o resto do raio de 150 km pode haver um pequeno acréscimo, que a calculadora já inclui.")],
         servico="Impermeabilização", oferta=("material", "tela_1")),
 }
@@ -429,7 +429,7 @@ def pagina(slug, p):
         local = fr
     precos = ""
     if com_fonte(p["precos"]):
-        precos = (f'<section class="h-sec soft" id="precos"><div class="wrap"><h2>Preços de referência por m²</h2><p class="h-lead">Material e mão de obra, para obras a partir de <span data-minimo-obra>{MIN}</span> m² com acesso fácil. Preço médio de mercado, claro desde o primeiro contacto.</p>'
+        precos = (f'<section class="h-sec soft" id="precos"><div class="wrap"><h2>Preços de referência por m²</h2><p class="h-lead">Material e mão de obra, para obras a partir de <span data-minimo-obra>{MIN}</span> m² com acesso fácil. Preços claros desde o primeiro contacto.</p>'
                   f'{tabela_precos(p["precos"])}<p class="calc-legal">Valores indicativos, não são orçamento. A calculadora junta os acréscimos e o desconto por área. Atualizado em {HOJE}.</p></div></section>')
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{minimo_span(a)}</p></details>" for q, a in p["faq"])
     links = "".join(f'<a href="{u}">{e(t)}</a>' for u, t in LINKS_SERV if u != f"/{slug}/")
@@ -501,7 +501,7 @@ def tabela_home():
     p = RAIZ / "index.html"
     s = p.read_text(encoding="utf-8")
     bloco = (f'<!-- precos-referencia:inicio -->\n<section class="h-sec soft" id="precos"><div class="wrap"><h2>Preços de referência por m²</h2>'
-             f'<p class="h-lead">Material e mão de obra, para obras a partir de <span data-minimo-obra>{MIN}</span> m² com acesso fácil. Preço médio de mercado, claro desde o primeiro contacto.</p>'
+             f'<p class="h-lead">Material e mão de obra, para obras a partir de <span data-minimo-obra>{MIN}</span> m² com acesso fácil. Preços claros desde o primeiro contacto.</p>'
              f'{tabela_precos(PRECOS_TERRACO[:3] + [("remocao", "tela_antiga"), ("suporte", "degradado"), ("acesso", "escadas")])}'
              f'<p style="margin-top:14px"><a class="btn whatsapp big" href="/precos-impermeabilizacao/">Ver todos os preços</a></p></div></section>\n<!-- precos-referencia:fim -->')
     s = re.sub(r"<!-- precos-referencia:inicio -->.*?<!-- precos-referencia:fim -->", bloco, s, flags=re.S)
@@ -887,7 +887,7 @@ h2{{font-size:24px;margin:0 0 4px;color:#0a2340}}.lead{{color:#4a5e6f;margin:0 0
 <div class="para"><div><b>Construtoras e empreiteiros</b>Subempreitada com material e mão de obra, ou só execução.</div><div><b>Condomínios e administrações</b>Proposta com preço por m² e total para a assembleia.</div><div><b>Empresas e armazéns</b>Coberturas planas de grande área.</div><div><b>Moradias com grandes áreas</b>Coberturas e terraços a partir de {MIN} m².</div></div>
 <p class="nao">Não fazemos pequenas reparações, telhados de telha nem trabalhos em grande altura.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
 <section class="pg"><h2>Obras reais</h2><p class="lead">Fotografias das nossas obras.</p>{obras}<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
-<section class="pg"><h2>Preços de referência por m²</h2><p class="lead">Material e mão de obra, obras a partir de {MIN} m² com acesso fácil. Preço médio de mercado, claro desde o primeiro contacto. Áreas maiores têm preço por m² ligeiramente mais baixo.</p>
+<section class="pg"><h2>Preços de referência por m²</h2><p class="lead">Material e mão de obra, obras a partir de {MIN} m² com acesso fácil. Preços claros desde o primeiro contacto. Áreas maiores têm preço por m² ligeiramente mais baixo.</p>
 {tabela_precos(PRECOS_TERRACO)}
 <p class="nota">Valores indicativos ({HOJE}); não são orçamento. {e(IVA_LONGO)} O valor final é confirmado depois de vermos a obra.</p>
 <h2 style="margin-top:14px">Como trabalhamos</h2><div class="passos"><div><b>1. Medições e fotografias</b>Planta, mapa de quantidades ou caderno de encargos.</div><div><b>2. Proposta</b>Solução, preço por m², total e o que está incluído.</div><div><b>3. Execução</b>Datas combinadas com o planeamento da obra.</div></div>

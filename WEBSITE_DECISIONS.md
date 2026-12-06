@@ -181,3 +181,9 @@ Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (n
 - Zona de atuação: até 150 km de Sobral de Monte Agraço (substitui os distritos de Lisboa, Santarém, Setúbal e Leiria). Perfil Google: 20 localidades dentro do raio, morada de casa escondida.
 - Foco: coberturas e paredes em obra nova ou em construção; substituição de impermeabilização só em obras maiores.
 - Não queremos: pequenos trabalhos, pequenas reparações, nem obras com muitos remates e pouca margem. Casas de banho só em obras maiores (vários apartamentos ou remodelações completas), nunca uma isolada.
+
+## Preços da calculadora — 6 dezembro 2026 (pedido do Vinícius, a aprovar)
+- Os preços das telas (1 e 2 camadas), da parede enterrada e da parede exterior deixam de seguir preços de concorrentes e passam a ser definidos a partir dos custos internos confirmados (Drive, «Custos e margem»; não publicados aqui, o repositório é público). Mantêm-se os preços de mercado só onde ainda não há custo confirmado (membrana líquida, cimentícia).
+- Respostas «Não sei» em suporte e remoção deixam de somar valores de trabalhos que não fazemos (regularização, pendentes): o pior caso automático é mais baixo e a remoção de tela antiga é orçamentada à parte, depois de ver fotografias.
+- Texto «preço médio de mercado» retirado das páginas.
+- Por decidir (Vinícius/Valeria): retirar da calculadora e das tabelas o que não fazemos (regularização, pendentes, ralos, XPS, pintura UV, proteção pesada, levantar cerâmico); preço mínimo de 1 camada; preço da membrana líquida e cimentícia.

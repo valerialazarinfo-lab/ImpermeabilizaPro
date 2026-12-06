@@ -12,11 +12,11 @@ test('mínimo de obra lido do CSV', () => assert.equal(minimoObra(t), 100));
 test('caso base: intervalo estreito (±5%) com IVA para condomínio', () => {
   const r = calcular(base, t);
   assert.equal(r.estado, 'preco');
-  // médio: ((36 + 3) €/m² × 150 + 2 × 65) × 1 = 5980 € s/IVA
+  // médio: ((34 + 3) €/m² × 150 + 2 × 65) × 1 = 5680 € s/IVA
   assert.equal(r.margem, 5);
-  assert.deepEqual(r.totalSemIva, { min: 5700, max: 6300 });
+  assert.deepEqual(r.totalSemIva, { min: 5400, max: 5950 });
   assert.equal(r.iva, 23);
-  assert.deepEqual(r.m2ComIva, { min: 47, max: 51 });
+  assert.deepEqual(r.m2ComIva, { min: 44, max: 49 });
   assert.ok(r.m2ComIva.max - r.m2ComIva.min <= 5, 'intervalo por m² estreito');
 });
 
@@ -38,10 +38,11 @@ test('empresa com autoliquidação ativa: preço sem IVA', () => {
 test('«Não sei»: mínimo = tudo bom, máximo = pior caso', () => {
   const ns = calcular({ ...base, suporte: 'nao_sei', remocao: 'nao_sei' }, t);
   const bom = calcular({ ...base, suporte: 'bom', remocao: 'nenhuma' }, t);
-  const pior = calcular({ ...base, suporte: 'degradado', remocao: 'tela_antiga' }, t);
+  const pior = calcular({ ...base, suporte: 'fissuras', remocao: 'nenhuma' }, t);
   assert.equal(ns.naoSei, 2);
   assert.equal(ns.totalSemIva.min, bom.totalSemIva.min);
-  assert.ok(ns.totalSemIva.max >= pior.totalSemIva.max, 'o máximo cobre o pior caso');
+  // regularização, pendentes e remoção de tela antiga não entram no pior caso automático (orçamento à parte, com fotografias)
+  assert.ok(ns.totalSemIva.max >= pior.totalSemIva.max, 'o máximo cobre fissuras e pequenas reparações');
 });
 
 test('economia de escala: €/m² desce com a área', () => {
@@ -131,7 +132,7 @@ test('só mão de obra: preço do sistema × 0,53, extras iguais', () => {
 });
 
 test('CSV com valores errados falha de forma clara', () => {
-  assert.throws(() => lerPrecos(csv.replace('tela_1;Tela asfáltica, 1 camada;22;32', 'tela_1;Tela asfáltica, 1 camada;40;32')), /inválidos/);
+  assert.throws(() => lerPrecos(csv.replace('tela_1;Tela asfáltica, 1 camada;19;19', 'tela_1;Tela asfáltica, 1 camada;40;19')), /inválidos/);
 });
 
 test('valor mínimo por obra (2.000 € sem IVA): abaixo disso não há preço', () => {
