@@ -9,7 +9,6 @@ config;minimo_obra_m2;Mínimo de obra;100;100;m²;;Decisão comercial (pedido de
 config;minimo_obra_eur;Valor mínimo por obra (sem IVA);2000;2000;€;;Decisão da Valeria (2026-11-18): menos de 2.000 € de faturação por obra não compensa. Abaixo disto a calculadora não mostra preço
 config;iva_percentagem;IVA;23;23;%;;Taxa normal do Continente (CIVA art. 18.º). A taxa de 6% (verba 2.27) só se aplica em certas reparações em habitação com materiais ≤ 20% — por isso não é usada por defeito
 config;area_maxima_m2;Área máxima com preço automático;3000;3000;m²;;HIPÓTESE: acima disto orçamento sempre à medida
-config;ralos_maximo;Ralos máximos com preço automático;20;20;un;;HIPÓTESE
 config;fator_preco_entrada;Fator de preço (aplicado a tudo);1;1;fator;;Decisão (2026-11-13): preço médio de mercado. A margem real depende dos custos e do volume mensal, ainda por confirmar pelo Vinícius (verificação interna de 2026-11-24 no Drive; não publicar custos)
 config;autoliquidacao_ativa;Autoliquidação do IVA para empresas (1 = sim, 0 = não);0;0;sim/não;;Desde 1-7-2026 só com alvará ou certificado IMPIC válido (DL 97/2026; Ofício-Circulado 25117/2026). Pôr 1 quando houver habilitação IMPIC
 config;margem_base_percentagem;Margem do intervalo (±, à volta do melhor e do pior caso);5;5;%;;Decisão de apresentação: intervalo estreito à volta do valor médio
@@ -37,13 +36,10 @@ material;cimenticia;Membrana cimentícia flexível;18;30;€/m²;;HIPÓTESE. Ún
 material;nao_sei;Não sei — recomendem a melhor solução;0;0;€/m²;nao_sei;Usa o intervalo de todos os materiais aceites na superfície escolhida
 suporte;bom;Bom estado, sem fissuras;0;0;€/m²;;Referência base
 suporte;fissuras;Fissuras ou pequenas reparações;3;6;€/m²;;HIPÓTESE
-suporte;degradado;Degradado, precisa de regularização;10;20;€/m²;;visualupworks.com: regularização +10–20 €/m²
-suporte;pendentes;Água acumula — corrigir pendentes;15;25;€/m²;;pom-lda.pt: tela com correção de pendentes 45–65 €/m² vs 25–35 €/m² com suporte bom
 suporte;nao_sei;Não sei;0;6;€/m²;nota,nao_sei;HIPÓTESE (2026-12-06): pior caso limitado a fissuras e pequenas reparações, o que fazemos; regularização e pendentes não são feitas. Confirmar com fotografias
 remocao;nenhuma;Não há sistema antigo a remover;0;0;€/m²;;Referência base
 remocao;tela_antiga;Remover tela ou membrana antiga;8;15;€/m²;;visualupworks.com +8–15 €/m²; pom-lda.pt +10–20 €/m²; impermeabilizaportugal.pt +5–15 €/m² (2026-11-24)
 remocao;sobre_ceramico;Aplicar sobre o pavimento cerâmico existente;8;14;€/m²;;impermeabilizar.pt: terraço com cerâmica sem levantar 35–52 vs betão 22–38 €/m² s/IVA
-remocao;levantar_ceramico;Levantar pavimento cerâmico;15;25;€/m²;nota;HIPÓTESE com base em impermeabilizar.pt (levantar e recolocar 48–68 €/m²). Não inclui pavimento novo
 remocao;nao_sei;Não sei;0;8;€/m²;nota,nao_sei;HIPÓTESE (2026-12-06): pior caso limitado para não afastar pedidos; a remoção de tela antiga é orçamentada à parte, depois de ver fotografias
 acesso;facil;Acesso fácil (rés-do-chão, elevador ou acesso direto);0;0;€/m²;;Referência base
 acesso;escadas;Só por escadas, sem elevador;5;10;€/m²;;pom-lda.pt: prédio sem elevador +5–10 €/m²
@@ -52,13 +48,6 @@ acesso;grande_altura;Grande altura (acima do 2.º piso pelo exterior);0;0;%;excl
 remates;poucos;Poucos (área aberta);0;0;€/m²;;Referência base
 remates;normais;Normais (muretes e uma soleira);2;4;€/m²;;HIPÓTESE
 remates;muitos;Muitos (tubos, claraboias, várias soleiras);5;9;€/m²;;HIPÓTESE
-extra;ralo;Tratamento de ralo;40;90;€/un;;HIPÓTESE (por ralo: limpeza, peça de ligação e reforço)
-isolamento;nao;Sem isolamento térmico;0;0;€/m²;;Referência base
-isolamento;xps;Com isolamento térmico (placas XPS);12;20;€/m²;;HIPÓTESE
-acabamento;sem;Sem acabamento (tela autoprotegida ou mineral);0;0;€/m²;;Referência base
-acabamento;pintura;Pintura de proteção UV;4;8;€/m²;;HIPÓTESE
-acabamento;protecao_pesada;Proteção pesada (betonilha ou godo);12;20;€/m²;;HIPÓTESE
-acabamento;ceramico_novo;Pavimento cerâmico novo;0;0;€/m²;nota;Fora da estimativa: o pavimento novo é orçamentado à parte
 urgencia;normal;Sem pressa (próximos meses);0;0;%;;Referência base
 urgencia;semanas;Nas próximas semanas;0;5;%;;HIPÓTESE
 urgencia;urgente;Urgente — está a entrar água;5;15;%;nota;HIPÓTESE. Infiltração ativa pode precisar de diagnóstico antes
