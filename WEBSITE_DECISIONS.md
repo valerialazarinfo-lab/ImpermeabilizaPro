@@ -109,7 +109,7 @@ Decisões da responsável (2026-11-13), aplicadas no PR «Calculadora com IVA, m
 - Calculadora no topo de todas as páginas, com intervalo estreito (±10%, +4% por «Não sei», máx. ±20%) e desconto por área.
 - Páginas de serviço, preço e zona geradas por `scripts/gerar_paginas.py`; cabeçalho e rodapé por `scripts/partials/` + `scripts/harmonizar_layout.py`; verificação em `scripts/verificar_site.py` (também no GitHub Actions).
 - Novas páginas: condomínios, preços por m², Sobral de Monte Agraço, Alenquer, Arruda dos Vinhos, Vila Franca de Xira. `/simulador/` passou a `noindex` (foco em particulares e pequenas infiltrações).
-- Apresentação como empresa (decisão da responsável, 13-11-2026): ImpermeabilizaPro é o nome comercial de uma sociedade por quotas em constituição. Denominação, NIF e sede só depois do registo; alvará IMPIC (classe 2 previsto) e seguro só depois de emitidos.
+- Apresentação como empresa (decisão da responsável, 13-11-2026): Lazar & Souza é o nome comercial de uma sociedade por quotas em constituição. Denominação, NIF e sede só depois do registo; alvará IMPIC (classe 2 previsto) e seguro só depois de emitidos.
 - Sem avaliações, garantias, alvará ou seguro no site até existirem. Plano de visibilidade gratuita em `docs/plano-visibilidade.md`; perfil Google em `docs/google-perfil-empresa.md`.
 
 ## Ficha Google e zonas — 13 November 2026 (tarde)
@@ -121,7 +121,7 @@ Decisões da responsável (2026-11-13), aplicadas no PR «Calculadora com IVA, m
 
 ## Firma da sociedade e Sobre nós — 24 November 2026
 
-- Decisão da responsável (24-11-2026): publicar já a firma. ImpermeabilizaPro é a marca da Lazar & Souza, Lda. (NIPC 519771311, segundo o pacto assinado), «sociedade por quotas em constituição». Substitui a regra de 13-11 de só publicar a denominação depois do registo.
+- Decisão da responsável (24-11-2026): publicar já a firma. Lazar & Souza é a marca da Lazar & Souza, Lda. (NIPC 519771311, segundo o pacto assinado), «sociedade por quotas em constituição». Substitui a regra de 13-11 de só publicar a denominação depois do registo.
 - Fonte única: `EMPRESA` em `scripts/gerar_paginas.py` (Sobre nós, informações legais, privacidade, llms.txt, dados estruturados) + rodapé em `scripts/partials/footer.html` + JSON-LD de `index.html`.
 - Sede: não publicada (sede provisória e mudança prevista). Quando houver certidão: `registada=True` e `sede`.
 - Página `/sobre-nos/` e modelo de obra (`MODELO_OBRA`, `docs/modelo-obra.md`) publicados a 24-11-2026.
@@ -156,7 +156,7 @@ Decisões da responsável (2026-11-13), aplicadas no PR «Calculadora com IVA, m
 ## Marca única Lazar & Souza — 30 novembro 2026
 
 Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (nome comercial da LAZAR & SOUZA, LDA), com «Impermeabilização» à frente dos títulos e na etiqueta do cabeçalho para manter as palavras-chave.
-- Passo A (feito no código): nome, títulos, dados estruturados, textos legais, apresentação PDF, mensagem da calculadora e assinaturas. O logótipo antigo (traz «ImpermeabilizaPro» escrito) saiu do cabeçalho, rodapé e apresentação até haver o logótipo novo; o ícone do separador ainda é o antigo.
+- Passo A (feito no código): nome, títulos, dados estruturados, textos legais, apresentação PDF, mensagem da calculadora e assinaturas. O logótipo antigo (traz «Lazar & Souza» escrito) saiu do cabeçalho, rodapé e apresentação até haver o logótipo novo; o ícone do separador ainda é o antigo.
 - Passo B (por fazer): mudar o domínio para lazarsouza.pt com `scripts/mudar_dominio.py`. Só com o DNS apontado e o 301 de lazarsouza.pt ativo (Cloudflare; o GitHub Pages não faz redirecionamentos entre domínios e o `_redirects` não tem efeito aí). Atualizar no mesmo dia Search Console (mudança de endereço), GA4, Google Ads, ficha do Google e Bing.
 - Os nomes dos ficheiros em /assets (logo-impermeabilizapro.webp, apresentacao-impermeabilizapro.pdf) mantêm-se para não partir ligações; renomear com o logótipo novo.
 

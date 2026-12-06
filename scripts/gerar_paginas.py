@@ -439,7 +439,7 @@ def pagina(slug, p):
              f'<div class="wrap h-hero-in"><div><p class="h-crumbs"><a href="/">Início</a> › {e(p["h1"])}</p><p class="h-eyebrow">{e(p["eyebrow"])}</p><h1>{e(p["h1"])}</h1><p class="h-sub">{minimo_span(p["sub"])}</p>'
              f'<ul class="h-chips"><li>Obras a partir de <span data-minimo-obra>{MIN}</span> m²</li><li>Preço claro por m²</li><li>Fotografias reais</li></ul>'
              f'<p>Prefere falar? <a class="h-tel" href="tel:+351930446198" data-track="phone_hero">930 446 198</a> · Vinícius Nascimento</p>'
-             + ('<p><a class="h-tel" href="/assets/apresentacao-impermeabilizapro.pdf" download>Descarregar apresentação (PDF, 4 páginas)</a></p>' if slug in ("empresas", "impermeabilizacao-condominios") else "")
+             + ('<p><a class="h-tel" href="/assets/apresentacao-lazar-souza.pdf" download>Descarregar apresentação (PDF, 4 páginas)</a></p>' if slug in ("empresas", "impermeabilizacao-condominios") else "")
              + f'</div>{calc}</div></section>\n')
     corpo += (precos if ordem_precos_topo else sec_fotos)
     corpo += f'<section class="h-sec{" soft" if not ordem_precos_topo else ""}"><div class="wrap"><h2>{"O que inclui" if not p.get("local") else "Em " + e(p["local"]["nome"])}</h2><ul class="h-inclui">{inclui}</ul>'
@@ -571,7 +571,7 @@ OBRAS = {
         titulo="Obra: Terraço em Queijas, 15 m² | Lazar & Souza",
         desc="Impermeabilização de um terraço de 15 m² em Queijas (Oeiras): tela asfáltica aplicada a maçarico, com acabamento mineral. Obra pequena, mostrada como exemplo do nosso trabalho.",
         h1="Terraço em Queijas", img="caso-queijas-15m2.webp",
-        ficha=[("Local", "Queijas (Oeiras)"), ("Área", "15 m²"), ("Tipo", "Terraço"), ("Sistema", "Tela asfáltica aplicada a maçarico"), ("Acabamento", "Mineral")],
+        ficha=[("Local", "Queijas (Oeiras)"), ("Área", "15 m²"), ("Tipo", "Terraço"), ("Sistema", "Tela asfáltica Soprema aplicada a maçarico"), ("Acabamento", "Mineral")],
         data="dezembro de 2026",
         texto=["Esta é uma obra pequena, abaixo do mínimo que aceitamos hoje. Mostramo-la como exemplo do método: preparação da superfície e tela soldada a maçarico.",
                "As fotografias mostram o antes, a aplicação da tela e o terraço terminado, com acabamento mineral."],
@@ -581,7 +581,7 @@ OBRAS = {
         titulo="Obra: Cobertura Plana em Sesimbra, 25 m² | Lazar & Souza",
         desc="Impermeabilização de uma cobertura plana de 25 m² em Sesimbra com tela asfáltica aplicada a maçarico, em faixas, com remates nas platibandas. Obra pequena, mostrada como exemplo.",
         h1="Cobertura plana em Sesimbra", img="caso-cobertura-25m2.webp",
-        ficha=[("Local", "Sesimbra"), ("Área", "25 m²"), ("Tipo", "Cobertura plana"), ("Sistema", "Tela asfáltica aplicada a maçarico")],
+        ficha=[("Local", "Sesimbra"), ("Área", "25 m²"), ("Tipo", "Cobertura plana"), ("Sistema", "Tela asfáltica Soprema aplicada a maçarico")],
         data="dezembro de 2026",
         texto=["Cobertura plana com platibandas à volta, impermeabilizada com tela asfáltica aplicada a maçarico, em faixas sobrepostas.",
                "Numa cobertura com platibandas, a tela sobe pelos muretes e os remates laterais são a parte mais importante: é por aí que a água entra mais vezes. Esta obra é pequena e serve de exemplo do nosso trabalho."],

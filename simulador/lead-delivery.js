@@ -1,7 +1,7 @@
 // The automatic submit button is DISABLED until a verified backend is configured.
 // Public config contains no secrets. Enable by setting endpoint + Turnstile public sitekey.
 (()=>{'use strict';
-const config=window.IMPERMEABILIZAPRO_LEADS||{};
+const config=window.LAZARSOUZA_LEADS||{};
 if(!config.endpoint||!config.sitekey)return;
 const endpoint=new URL(config.endpoint,location.href);
 if(endpoint.protocol!=='https:'||!/^https:\/\/[a-z0-9.-]+\/api\/leads$/i.test(endpoint.href))return;
