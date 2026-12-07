@@ -854,7 +854,7 @@ def pagina_indice(tipo):
     return cabeca(f"{h1} | Lazar & Souza", desc, url, [crumbs]) + f"<main id=\"conteudo\">\n{corpo}\n</main>\n<footer></footer>\n</body>\n</html>\n"
 
 
-def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large", extra_head="", imagem=None):
+def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large", extra_head="", imagem=None, com_canonical=True):
     return f'''<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -864,7 +864,7 @@ def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large"
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="{robots}">
-<link rel="canonical" href="{url}">{extra_head}
+{('<link rel="canonical" href="' + url + '">') if com_canonical else ''}{extra_head}
 <meta property="og:type" content="article"><meta property="og:locale" content="pt_PT"><meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{imagem or og_img(None)}"><meta name="twitter:card" content="summary_large_image">
@@ -1065,7 +1065,7 @@ def pagina_avaliar():
              f'<p><a class="btn whatsapp big" href="{REVIEW_URL}" rel="noopener">Abrir o Google para avaliar</a></p></div></section>')
     extra = (f'<meta http-equiv="refresh" content="0;url={REVIEW_URL}">'
              f'<script>location.replace({json.dumps(REVIEW_URL)})</script>')
-    head = cabeca("Avaliar no Google | Lazar & Souza", "Deixe a sua avaliação da Lazar & Souza no Google.", SITE + "/", [], robots="noindex,nofollow", extra_head=extra)
+    head = cabeca("Avaliar no Google | Lazar & Souza", "Deixe a sua avaliação da Lazar & Souza no Google.", SITE + "/avaliar/", [], robots="noindex,nofollow", extra_head=extra)
     return head + f"<main id=\"conteudo\">\n{corpo}\n</main>\n<footer></footer>\n</body>\n</html>\n"
 
 
@@ -1084,7 +1084,7 @@ def pagina_404():
              '<div class="calc-acoes" id="calcAcoes" hidden><a class="btn whatsapp big" id="calcWa" data-placement="calculadora_404" href="https://wa.me/351930446198" target="_blank" rel="noopener noreferrer">Pedir proposta pelo WhatsApp</a>'
              '<a class="btn outline big" href="tel:+351930446198" data-track="phone_calculadora">Ligar</a><a class="btn outline big calc-email" id="calcEmail" href="mailto:geral@lazarsouza.pt">Enviar por email (com plantas)</a></div></div>'
              f'<h2 style="margin-top:28px;font-size:1.2rem">Serviços</h2><div class="h-links">{servicos}</div></div></section>')
-    head = cabeca("Página não encontrada | Lazar & Souza", "Esta página não existe. Veja o preço por m² da sua obra ou escolha o serviço.", SITE + "/", [], robots="noindex,follow")
+    head = cabeca("Página não encontrada | Lazar & Souza", "Esta página não existe. Veja o preço por m² da sua obra ou escolha o serviço.", SITE + "/", [], robots="noindex,follow", com_canonical=False)
     fim = '</main>\n<footer></footer>\n<script type="module" src="/calculadora/widget.mjs?v=20261207-4campos"></script>\n</body>\n</html>\n'
     (RAIZ / "404.html").write_text(head + '<main id="conteudo">\n' + corpo + '\n' + fim, encoding="utf-8")
 
@@ -1099,7 +1099,7 @@ def gerar_legais():
                                  "Não fazemos telhados de telha ou inclinados. Fazemos impermeabilização de coberturas planas, terraços e caves.", "Telhados de telha: não fazemos",
                                  [("O que fazemos", ['Impermeabilização de <a href="/coberturas-planas/">coberturas planas</a>, <a href="/terracos/">terraços</a> e <a href="/paredes/">caves e paredes enterradas</a>, a partir de ' + f"{MIN} m²."]),
                                   ("O que não fazemos", ["Telhados de telha ou inclinados, trabalhos em grande altura e pequenas reparações."])],
-                                 canonical=f"{SITE}/coberturas-planas/", extra_head='<meta http-equiv="refresh" content="4;url=/coberturas-planas/">',
+                                 extra_head='<meta http-equiv="refresh" content="4;url=/coberturas-planas/">',
                                  aviso='<p class="h-resumo">Esta página antiga mudou. Vai ser encaminhado para <a href="/coberturas-planas/">coberturas planas</a> em poucos segundos.</p>'),
     }
     for slug, html_ in paginas.items():
