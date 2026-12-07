@@ -2137,3 +2137,6 @@ body .footer-legal{border-top-color:#ffffff24}
 
 body .footer-main nav[aria-label="Zonas"]{column-count:2;column-gap:20px}body .footer-main nav[aria-label="Zonas"] h2{column-span:all}body .footer-main nav[aria-label="Zonas"] a{break-inside:avoid}
 @media(max-width:620px){body .footer-main nav[aria-label="Zonas"]{column-count:1}}
+
+@media(min-width:981px){body .footer-main{grid-template-columns:1fr 1.1fr .9fr 1.5fr}}
+body .footer-main nav[aria-label="Zonas"] a{white-space:nowrap}

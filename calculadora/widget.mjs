@@ -78,7 +78,7 @@ export async function montarCalculadora(raiz) {
     'Cliente: ' + desc('cliente', d), 'Superfície: ' + desc('superficie', d), 'Área: ' + (d.area || '—') + ' m²', 'Localização: ' + desc('localizacao', d),
     'Material: ' + desc('material', d), 'Fornecimento: ' + desc('fornecimento', d), 'Superfície/suporte: ' + desc('suporte', d), 'Remoção: ' + desc('remocao', d), 'Acesso: ' + desc('acesso', d),
     'Remates: ' + desc('remates', d), 'Prazo: ' + desc('urgencia', d), '',
-    r ? `Estimativa do site: ${intervalo(r.m2ComIva, '/m²')} · total ${intervalo(r.totalComIva)} ${r.autoliquidacao ? '(sem IVA, autoliquidação)' : 'com IVA'}.` : '',
+    r ? `Estimativa do site, sem IVA: ${intervalo(r.m2SemIva, '/m²')} · total ${intervalo(r.totalSemIva)}${r.autoliquidacao ? ' (autoliquidação)' : `. Com IVA (${r.iva}%): ${intervalo(r.m2ComIva, '/m²')} · total ${intervalo(r.totalComIva)}`}.` : '',
     'Posso enviar fotografias e a planta/medições.'].join('\n');
   const mostrarAcoes = (d, r) => {
     wa.href = WA + encodeURIComponent(mensagem(d, r));
@@ -120,14 +120,15 @@ export async function montarCalculadora(raiz) {
       res.replaceChildren(el('p', { class: 'calc-aviso' }, r.motivo), el('p', { class: 'calc-nota' }, 'Envie fotografias e medidas pelo WhatsApp: respondemos em 8 a 24 horas com a solução e o valor.'));
       mostrarAcoes(d, null); return;
     }
-    const ivaTxt = r.autoliquidacao ? 'sem IVA · autoliquidação (empresa com IVA dedutível)' : `com IVA (${r.iva}%)` + (d.cliente === 'empresa' ? ' · dedutível para empresas' : '');
+    const ivaTxt = r.autoliquidacao ? 'sem IVA · autoliquidação (empresa com IVA dedutível)' : d.cliente === 'empresa' ? 'sem IVA · o IVA é dedutível para empresas' : 'sem IVA';
     res.replaceChildren(
       el('p', { class: 'calc-rotulo' }, 'Preço estimado por m²'),
-      el('p', { class: 'calc-m2' }, intervalo(r.m2ComIva, '/m²')),
+      el('p', { class: 'calc-m2' }, intervalo(r.m2SemIva, '/m²')),
       el('p', { class: 'calc-iva' }, ivaTxt),
       el('div', { class: 'calc-linhas' },
-        el('p', {}, el('span', {}, `Total para ${r.area.toLocaleString('pt-PT')} m²`), el('b', {}, intervalo(r.totalComIva))),
-        r.autoliquidacao ? null : el('p', {}, el('span', {}, d.cliente === 'empresa' ? 'Sem IVA (o que conta para empresas)' : 'Sem IVA'), el('b', {}, intervalo(r.m2SemIva, '/m²')))),
+        el('p', {}, el('span', {}, `Total para ${r.area.toLocaleString('pt-PT')} m², sem IVA`), el('b', {}, intervalo(r.totalSemIva))),
+        r.autoliquidacao ? null : el('p', {}, el('span', {}, `Por m², com IVA (${r.iva}%)`), el('b', {}, intervalo(r.m2ComIva, '/m²'))),
+        r.autoliquidacao ? null : el('p', {}, el('span', {}, `Total com IVA (${r.iva}%)`), el('b', {}, intervalo(r.totalComIva)))),
       el('p', { class: 'calc-nota' }, r.naoSei ? `Com ${r.naoSei} resposta(s) «Não sei»: o mínimo é o preço se estiver tudo em bom estado e o máximo o pior caso. Responda para estreitar.` : `Intervalo de ±${r.margem}%. Valor final confirmado depois de vermos a obra.`),
       ...r.notas.map((n) => el('p', { class: 'calc-nota' }, n)),
       el('p', { class: 'calc-nota' }, 'Depois de nos contactar, respondemos em 8 a 24 horas.'));
