@@ -2061,3 +2061,69 @@ body:has(.photo-dialog[open]) { overflow:hidden; }
 
 
 /* Local base and Google Maps */
+
+/* ===== Estética premium (07/12/2026): marfim, azul-marinho profundo e dourado do logótipo ===== */
+:root {
+  --navy: #0b1f33;
+  --navy2: #07141f;
+  --gold: #b8923a;
+  --gold2: #e3c46a;
+  --gold-ink: #8a6a1f;
+  --ivory: #faf7f0;
+  --soft: #f6f2e9;
+  --line: #e4dccb;
+  --blue: #0b1f33;
+  --blue2: #07141f;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+body { background: #fff; }
+h1, h2, .section-head h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.015em; }
+.hero h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; line-height: 1.04; }
+.eyebrow, .eyebrow.light { color: var(--gold-ink); font-weight: 750; letter-spacing: 0.2em; }
+.eyebrow.light, .hero .eyebrow { color: var(--gold2); }
+.section { padding-block: clamp(64px, 8vw, 104px); }
+.section.soft { background: var(--ivory); }
+.header { background: rgba(255, 255, 255, 0.97); border-bottom: 1px solid var(--line); box-shadow: 0 1px 0 rgba(184, 146, 58, 0.25); }
+.brand b { font-family: var(--serif); font-size: 19px; letter-spacing: 0.01em; color: var(--navy); }
+.brand small { letter-spacing: 0.08em; text-transform: uppercase; font-size: 10.5px; color: var(--gold-ink); }
+.header nav a { color: #2a3b4d; }
+.header nav a:hover { color: var(--gold-ink); }
+.header nav a[aria-current="page"] { color: var(--gold-ink); text-decoration-color: var(--gold); }
+.btn { border-radius: 8px; letter-spacing: 0.01em; }
+.btn.primary { background: var(--navy); color: #fff; box-shadow: 0 10px 26px rgba(11, 31, 51, 0.22); }
+.btn.primary:hover { background: var(--navy2); }
+.btn.whatsapp, .btn.wa-dark { background: linear-gradient(135deg, #f1d98a 0%, #d3a94a 52%, #b8923a 100%); color: #1a1405; border-color: rgba(138, 106, 31, 0.5); box-shadow: 0 10px 26px rgba(184, 146, 58, 0.28); }
+.btn.whatsapp:hover, .btn.wa-dark:hover { filter: brightness(1.05); }
+.btn.outline { border-color: #cfc3a8; color: var(--navy); }
+.btn.outline:hover { border-color: var(--gold); }
+.hero:before { background: radial-gradient(circle, rgba(227, 196, 106, 0.16), transparent 67%); }
+.hero-photo img, .hero-visual img { border-radius: 10px; }
+.proofbar { background: var(--navy); border-top: 1px solid rgba(227, 196, 106, 0.35); border-bottom: 1px solid rgba(227, 196, 106, 0.35); }
+.proof-grid b { color: var(--gold2); font-family: var(--serif); }
+.proof-grid span { color: #d9e1ea; }
+a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.cookie { left: 50%; right: auto; transform: translateX(-50%); bottom: 14px; width: min(760px, calc(100% - 24px)); max-width: none; display: none; padding: 12px 16px; border-color: var(--line); border-radius: 12px; }
+.cookie.show { display: flex; align-items: center; gap: 16px; }
+.cookie p { margin: 0; flex: 1; font-size: 12.5px; }
+.cookie div { flex: none; }
+.cookie #accept { background: var(--navy); border-color: var(--navy); }
+@media (max-width: 640px) { .cookie.show { flex-direction: column; align-items: stretch; gap: 10px; } }
+:root { --green: #8a6a1f; }
+.hero .eyebrow, .hero p.eyebrow { color: var(--gold2) !important; }
+.h-caso b, .calc-afinar summary { color: var(--gold-ink) !important; }
+.h-para div { border-left-color: var(--gold) !important; }
+.h-caso-link:hover .h-caso { border-color: var(--gold) !important; }
+.mobile-header-cta { background: linear-gradient(135deg, #f1d98a, #d3a94a 55%, #b8923a) !important; color: #1a1405 !important; }
+.cookie button { white-space: nowrap; }
+.chips span, .hero-chips span, .hero .chip { border-color: rgba(227, 196, 106, 0.45); }
+.mobile-contact a:first-child { background: linear-gradient(135deg, #f1d98a, #d3a94a 55%, #b8923a); color: #1a1405; }
+
+/* Cookies discretos (07/12/2026) */
+.cookie{font-size:.82rem;line-height:1.35;padding:10px 14px;max-width:640px;gap:10px;border-radius:10px}
+.cookie p{margin:0}
+.cookie button{min-height:36px;padding:6px 12px;font-size:.84rem}
+@media(max-width:620px){.cookie{left:8px;right:8px;bottom:8px;transform:none;max-width:none;padding:8px 10px;font-size:.78rem;gap:8px}.cookie button{min-height:34px;padding:5px 10px;font-size:.8rem}}
+@media(min-width:621px){.cookie{left:0;right:0;bottom:0;transform:none;max-width:none;border-radius:0;justify-content:center;padding:8px 20px;border-left:0;border-right:0;border-bottom:0}.cookie p{max-width:620px}}
+.cookie{width:auto}
+@media(min-width:621px){.cookie{width:auto}.cookie.show{justify-content:center}}
+@media(max-width:620px){.cookie.show{flex-direction:row;align-items:center;width:auto}.cookie p{font-size:.74rem}.cookie div{display:flex;flex-direction:column;gap:6px}}

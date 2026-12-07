@@ -135,7 +135,7 @@ F = {
 FAQ_MIN = ("Qual é o mínimo de obra?", f"Trabalhamos em coberturas, terraços e outras áreas planas a partir de {MIN} m². Não fazemos pequenas reparações. Várias zonas da mesma morada somam-se.")
 FAQ_IVA = ("Os preços têm IVA?", IVA_LONGO)
 FAQ_ZONA = ("Em que zonas trabalham?", "A partir de Sobral de Monte Agraço, num raio de 150 km de Sobral de Monte Agraço. Mais longe, só mediante confirmação.")
-LINKS_SERV = [("/coberturas-planas/", "Coberturas planas"), ("/terracos/", "Terraços"), ("/impermeabilizacao-terraco-garagem/", "Terraços sobre garagens"), ("/paredes/", "Caves e paredes enterradas"), ("/tela-asfaltica/", "Tela asfáltica"),
+LINKS_SERV = [("/coberturas-planas/", "Coberturas planas"), ("/terracos/", "Terraços"), ("/impermeabilizacao-terraco-garagem/", "Terraços sobre garagens"), ("/paredes/", "Caves e paredes enterradas"), ("/tela-asfaltica/", "Tela asfáltica"), ("/impermeabilizacao-lajes/", "Lajes"), ("/impermeabilizacao-armazens-pavilhoes/", "Armazéns e pavilhões"),
               ("/impermeabilizacao-condominios/", "Condomínios"), ("/empresas/", "Construtoras"), ("/precos-impermeabilizacao/", "Preços por m²"), ("/obras/", "Obras reais"), ("/guias/", "Guias")]
 PRECOS_TELA = [("material", "tela_1"), ("material", "tela_2"), ("acesso", "escadas")]
 PRECOS_TERRACO = [("material", "tela_1"), ("material", "tela_2"), ("material", "membrana_liquida"), ("acesso", "escadas")]
@@ -232,6 +232,31 @@ PAGINAS = {
         texto=[f"Os valores são indicativos, para obras a partir de {MIN} m². O valor final é confirmado depois de vermos a obra."],
         precos=PRECOS_TELA, faq=[("A tela antiga tem de ser retirada?", "Se estiver descolada, com bolhas ou várias camadas sobrepostas, sim. Se estiver aderente, pode servir de base."), FAQ_IVA, FAQ_MIN],
         servico="Aplicação de tela asfáltica", oferta=("material", "tela_2")),
+    "impermeabilizacao-lajes": dict(
+        titulo="Impermeabilização de Lajes: Preço por m² | Lazar & Souza",
+        desc=f"Impermeabilização de lajes de cobertura e de terraços com tela asfáltica ou membrana líquida, em obra nova e renovação. A partir de {MIN} m². Preço por m².",
+        eyebrow="LAJES", h1="Impermeabilização de lajes",
+        sub="Lajes de cobertura e de terraços, em obra nova e em renovação. Tela asfáltica de uma ou duas camadas, ou membrana líquida.",
+        sup="cobertura_plana", fotos=["gaia_largo", "gaia_rolo", "cobertura_mineral", "gaia_juntas", "cobertura_remates"],
+        inclui=[("Preparação da laje", "Limpeza, primário e verificação das pendentes para os ralos."), ("Tela ou membrana", "Uma ou duas camadas, conforme a exposição."),
+                ("Juntas, ralos e remates", "Encontros com platibandas, muretes e passagens de tubos."), ("Acabamento", "Tela com acabamento mineral quando fica à vista.")],
+        texto=["Uma laje bem impermeabilizada depende de duas coisas: a água ter por onde sair (pendentes e ralos) e os pontos singulares estarem bem resolvidos. É aí que a água entra quase sempre, por isso o preço por m² inclui os remates.",
+               "Em obra nova, a impermeabilização entra depois das lajes e das pendentes e antes dos pavimentos finais. Em renovação, vemos primeiro fotografias do estado da tela antiga e dos ralos."],
+        precos=PRECOS_TELA, faq=[("Qual é a diferença entre impermeabilizar a laje e o terraço?", "É a mesma superfície vista de dois lados: a laje é a base estrutural e o terraço é a área transitável que fica por cima. O sistema depende de a área ficar à vista ou protegida por pavimento."), ("Que sistema usam numa laje de cobertura?", "Normalmente tela asfáltica em duas camadas, com acabamento mineral quando fica à vista. Membrana líquida em zonas com muitos remates."), FAQ_MIN, FAQ_IVA],
+        servico="Impermeabilização de lajes", oferta=("material", "tela_2")),
+    "impermeabilizacao-armazens-pavilhoes": dict(
+        titulo="Impermeabilização de Cobertura de Armazém e Pavilhão | Lazar & Souza",
+        desc=f"Impermeabilização de coberturas planas de armazéns e pavilhões sem parar a atividade, por fases, com tela asfáltica. A partir de {MIN} m². Preço por m².",
+        eyebrow="ARMAZÉNS E PAVILHÕES", h1="Impermeabilização de cobertura de armazéns e pavilhões",
+        sub="Coberturas planas de grande área, feitas por zonas para a atividade continuar. Não fazemos telhados de telha ou de chapa inclinados.",
+        sup="cobertura_plana", cliente="empresa", fotos=["gaia_largo", "gaia_rolo", "cobertura_mineral", "gaia_remate", "cobertura_ralo"],
+        inclui=[("Escoamento verificado", "Ralos, caleiras e pendentes antes de começar."), ("Obra por zonas", "Cada zona fica protegida ao fim do dia."),
+                ("Tela em duas camadas", "Com acabamento mineral quando fica à vista."), ("Remates e equipamentos", "Platibandas, juntas e zonas com equipamentos.")],
+        texto=["Em coberturas planas de grande área, o que mais conta é o escoamento e fazer a obra por fases, para o armazém continuar a trabalhar. Os trabalhos são marcados para dias secos.",
+               "Acima de 500 m² preparamos a proposta com planeamento por fases. Precisamos de acesso seguro à cobertura (escada fixa ou acesso interior): não fazemos trabalhos em grande altura."],
+        precos=PRECOS_TELA, faq=[("É preciso parar o armazém?", "Não. Trabalhamos por zonas e protegemos cada zona ao fim do dia."), ("Fazem coberturas de chapa?", "Fazemos coberturas planas. Telhados inclinados, de telha ou chapa, não fazemos."), FAQ_MIN, FAQ_IVA],
+        servico="Impermeabilização de coberturas de armazéns e pavilhões", oferta=("material", "tela_2"),
+        wa="Olá, gostaria de uma proposta para impermeabilizar a cobertura plana de um armazém/pavilhão. Tem cerca de [m²] e fica em [localidade]."),
     "reparacao-infiltracoes": dict(
         titulo="Infiltrações em Coberturas e Terraços | Lazar & Souza",
         desc=f"Infiltrações em coberturas planas e terraços de prédios, armazéns e condomínios: renovação completa da impermeabilização a partir de {MIN} m².",
@@ -460,7 +485,7 @@ def pagina(slug, p):
     corpo += (f'<section class="h-sec soft"><div class="wrap"><div class="h-cta"><div><h2>Tem uma obra a partir de <span data-minimo-obra>{MIN}</span> m²?</h2><p>Envie medidas e fotografias. Respondemos com preço por m² e total.</p></div>'
               f'<a class="btn whatsapp big wa-direct" data-placement="cta_final" href="{wa}" target="_blank" rel="noopener noreferrer">Pedir proposta pelo WhatsApp</a></div>'
               f'<h2 style="margin-top:28px;font-size:1.2rem">Outros serviços</h2><div class="h-links">{links}</div><h2 style="margin-top:20px;font-size:1.2rem">Zonas</h2><div class="h-links">{zonas}</div></div></section>')
-    modulo = '<script type="module" src="/calculadora/widget.mjs?v=20261206-filtros2"></script>' if 'data-calc ' in calc or 'data-calc>' in calc else ""
+    modulo = '<script type="module" src="/calculadora/widget.mjs?v=20261207-4campos"></script>' if 'data-calc ' in calc or 'data-calc>' in calc else ""
     return f'''<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -477,9 +502,9 @@ def pagina(slug, p):
 <meta name="theme-color" content="#0a2340">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="/assets/foto-real-20260915-162914-800.webp" imagesrcset="/assets/foto-real-20260915-162914-800.webp 800w, /assets/foto-real-20260915-162914-1600.webp 1600w" imagesizes="100vw">
-<link rel="stylesheet" href="/style.css?v=20261204-logo">
-<link rel="stylesheet" href="/calculadora/calc.css?v=20261113-8">
-<link rel="stylesheet" href="/assets/b2b.css?v=20261113-6">
+<link rel="stylesheet" href="/style.css?v=20261207-premium2">
+<link rel="stylesheet" href="/calculadora/calc.css?v=20261207-4campos">
+<link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium4">
 <script type="application/ld+json">{json.dumps(serv, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
@@ -785,7 +810,7 @@ def pagina_artigo(caminho, a, tipo):
             f'<div class="wrap"><p class="h-crumbs"><a href="/">Início</a> › <a href="{crumbs_url}">{crumbs_nome}</a></p><p class="h-eyebrow">{"OBRA REAL" if tipo == "obra" else "GUIA"}</p><h1>{e(a["h1"])}</h1><p class="h-sub">{e(a["desc"])}</p>'
             f'<p><a class="btn whatsapp big" href="#pedido">Ver preço para a minha obra</a> <a class="h-tel" href="tel:+351930446198" data-track="phone_hero">930 446 198</a></p></div></section>')
     chave_og = a.get("og") or {"caso-aroeira-3000m2.webp": "aroeira", "caso-gaia-440m2.webp": "gaia_caso", "caso-ericeira-200m2.webp": "ericeira"}.get(a.get("img", ""))
-    return cabeca(a["titulo"], a["desc"], url, lds, imagem=og_img(chave_og) if chave_og else None) + f"<main id=\"conteudo\">\n{hero}\n{corpo}\n</main>\n<footer></footer>\n<script type=\"module\" src=\"/calculadora/widget.mjs?v=20261206-filtros2\"></script>\n</body>\n</html>\n"
+    return cabeca(a["titulo"], a["desc"], url, lds, imagem=og_img(chave_og) if chave_og else None) + f"<main id=\"conteudo\">\n{hero}\n{corpo}\n</main>\n<footer></footer>\n<script type=\"module\" src=\"/calculadora/widget.mjs?v=20261207-4campos\"></script>\n</body>\n</html>\n"
 
 
 def pagina_indice(tipo):
@@ -825,9 +850,9 @@ def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large"
 <meta name="theme-color" content="#0a2340">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="/assets/foto-real-20260915-162914-800.webp" imagesrcset="/assets/foto-real-20260915-162914-800.webp 800w, /assets/foto-real-20260915-162914-1600.webp 1600w" imagesizes="100vw">
-<link rel="stylesheet" href="/style.css?v=20261204-logo">
-<link rel="stylesheet" href="/calculadora/calc.css?v=20261113-8">
-<link rel="stylesheet" href="/assets/b2b.css?v=20261113-6">
+<link rel="stylesheet" href="/style.css?v=20261207-premium2">
+<link rel="stylesheet" href="/calculadora/calc.css?v=20261207-4campos">
+<link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium4">
 {"".join(f'<script type="application/ld+json">{json.dumps(l, ensure_ascii=False)}</script>' for l in lds)}
 </head>
 <body class="pagina-b2b">
@@ -1039,7 +1064,7 @@ def pagina_404():
              '<a class="btn outline big" href="tel:+351930446198" data-track="phone_calculadora">Ligar</a><a class="btn outline big calc-email" id="calcEmail" href="mailto:geral@lazarsouza.pt">Enviar por email (com plantas)</a></div></div>'
              f'<h2 style="margin-top:28px;font-size:1.2rem">Serviços</h2><div class="h-links">{servicos}</div></div></section>')
     head = cabeca("Página não encontrada | Lazar & Souza", "Esta página não existe. Veja o preço por m² da sua obra ou escolha o serviço.", SITE + "/", [], robots="noindex,follow")
-    fim = '</main>\n<footer></footer>\n<script type="module" src="/calculadora/widget.mjs?v=20261206-filtros2"></script>\n</body>\n</html>\n'
+    fim = '</main>\n<footer></footer>\n<script type="module" src="/calculadora/widget.mjs?v=20261207-4campos"></script>\n</body>\n</html>\n'
     (RAIZ / "404.html").write_text(head + '<main id="conteudo">\n' + corpo + '\n' + fim, encoding="utf-8")
 
 
