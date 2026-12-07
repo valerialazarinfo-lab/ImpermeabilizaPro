@@ -20,9 +20,9 @@ const ROTULOS = {
   remates: ['Remates', 'Muretes, soleiras, tubos, claraboias.'],
   urgencia: ['Prazo', ''],
 };
-const RAPIDAS = ['cliente', 'superficie', 'area', 'localizacao', 'suporte', 'remocao', 'fornecimento'];
-const AFINAR = ['material', 'acesso', 'remates', 'urgencia'];
-const DEFEITOS = { fornecimento: 'nos', material: 'nao_sei', acesso: 'facil', remates: 'normais', urgencia: 'normal' };
+const RAPIDAS = ['superficie', 'area', 'localizacao', 'cliente'];
+const AFINAR = ['suporte', 'remocao', 'fornecimento', 'material', 'acesso', 'remates', 'urgencia'];
+const DEFEITOS = { suporte: 'nao_sei', remocao: 'nao_sei', fornecimento: 'nos', material: 'nao_sei', acesso: 'facil', remates: 'normais', urgencia: 'normal' };
 
 const el = (tag, attrs = {}, ...filhos) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k in e) e[k] = v; else e.setAttribute(k, v); } e.append(...filhos.filter((f) => f !== null && f !== undefined)); return e; };
 const eur = (v) => v.toLocaleString('pt-PT', { maximumFractionDigits: 0 }) + ' €';
@@ -102,7 +102,7 @@ export async function montarCalculadora(raiz) {
     if (atualizar.interagiu) medir(d, r);
     if (r.estado === 'invalido') {
       const rot = r.falta && ROTULOS[r.falta] ? ROTULOS[r.falta][0] : '';
-      res.replaceChildren(el('p', { class: 'calc-vazio' }, d.area || d.cliente || d.superficie ? (rot ? `Falta: ${rot}` : r.motivo) : 'Responda às 6 perguntas para ver o preço por m².'));
+      res.replaceChildren(el('p', { class: 'calc-vazio' }, d.area || d.cliente || d.superficie ? (rot ? `Falta: ${rot}` : r.motivo) : 'Responda às 4 perguntas para ver o preço por m².'));
       return;
     }
     if (r.estado === 'abaixo_minimo') {
