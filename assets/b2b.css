@@ -145,3 +145,10 @@
 .h-calcbar .calc-grelha{align-items:end}
 .h-calcbar .calc-campo small{display:none}
 @media(max-width:980px){.home-b2b .h-hero::after{background:linear-gradient(180deg,#0e0d0bdb 0%,#0e0d0b99 55%,#0e0d0b40 100%)}}
+
+/* Coerência preto e dourado: tabela de preços e páginas internas (07/12/2026) */
+.price-table thead th{background:#0e0d0b;color:#e3c46a;border-bottom:3px solid #b8923a}
+.price-table tbody tr:nth-child(even){background:#faf7f0}
+.price-table td,.price-table th{border-bottom-color:#e4dccb}
+.h-hero.slim>img{object-position:center 45%}
+.h-hero.slim::after{background:linear-gradient(95deg,#0e0d0bec 0%,#0e0d0bb0 45%,#0e0d0b66 100%)}
