@@ -134,6 +134,7 @@ F = {
 # ---------------------------------------------------------------- conteúdo
 FAQ_MIN = ("Qual é o mínimo de obra?", f"Trabalhamos em coberturas, terraços e outras áreas planas a partir de {MIN} m². Não fazemos pequenas reparações. Várias zonas da mesma morada somam-se.")
 FAQ_IVA = ("Os preços têm IVA?", IVA_LONGO)
+FAQ_GARANTIA = ("Que garantia dão?", "Damos 8 anos de garantia nas obras de impermeabilização que executamos.")
 FAQ_ZONA = ("Em que zonas trabalham?", "A partir de Sobral de Monte Agraço, num raio de 150 km de Sobral de Monte Agraço. Mais longe, só mediante confirmação.")
 LINKS_SERV = [("/coberturas-planas/", "Coberturas planas"), ("/terracos/", "Terraços"), ("/impermeabilizacao-terraco-garagem/", "Terraços sobre garagens"), ("/paredes/", "Caves e paredes enterradas"), ("/tela-asfaltica/", "Tela asfáltica"), ("/impermeabilizacao-lajes/", "Lajes"), ("/impermeabilizacao-armazens-pavilhoes/", "Armazéns e pavilhões"),
               ("/impermeabilizacao-condominios/", "Condomínios"), ("/empresas/", "Construtoras"), ("/precos-impermeabilizacao/", "Preços por m²"), ("/obras/", "Obras reais"), ("/guias/", "Guias")]
@@ -384,6 +385,21 @@ LOCAIS = {
     "cadaval": dict(nome="Cadaval", em="no", nova=True,
         freg=["Alguber", "Cadaval e Pêro Moniz", "Lamas e Cercal", "Painho e Figueiros", "Peral", "Vermelha", "Vilar"],
         fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões agrícolas com grandes áreas."), ("Chuva com vento", "No Oeste a chuva vem batida pelo vento e entra sobretudo por remates, platibandas e soleiras.")]),
+    "setubal": dict(nome="Setúbal", freg=[], fatores=[("Zona industrial e porto", "Armazéns e pavilhões com coberturas planas de grande área na zona industrial e portuária."), ("Perto do mar", "Junto ao mar e ao estuário, a humidade e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as.")]),
+    "almada": dict(nome="Almada", freg=[], fatores=[("Prédios e condomínios", "Terraços de cobertura e garagens de prédios, onde a água entra por ralos, juntas e remates."), ("Perto do rio e do mar", "O vento e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as.")]),
+    "seixal": dict(nome="Seixal", freg=[], fatores=[("Prédios e condomínios", "Terraços de cobertura e garagens de condomínios."), ("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões com grandes áreas.")]),
+    "barreiro": dict(nome="Barreiro", freg=[], fatores=[("Zona industrial", "Armazéns e pavilhões com coberturas planas de grande área."), ("Prédios e condomínios", "Terraços de cobertura e garagens de condomínios.")]),
+    "montijo": dict(nome="Montijo", freg=[], fatores=[("Armazéns e logística", "Coberturas planas de armazéns e pavilhões com grandes áreas."), ("Moradias", "Terraços de moradias onde a área total passa facilmente dos 100 m².")]),
+    "palmela": dict(nome="Palmela", freg=[], fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões industriais e agrícolas com grandes áreas."), ("Moradias", "Terraços e coberturas planas de moradias com grandes áreas.")]),
+    "sesimbra": dict(nome="Sesimbra", freg=[], fatores=[("Obra feita no concelho", "Cobertura plana de 25 m² em Sesimbra, mostrada como exemplo do nosso trabalho. As obras que fazemos começam nos 100 m²."), ("Perto do mar", "O vento e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as.")]),
+    "cascais": dict(nome="Cascais", freg=[], fatores=[("Prédios e condomínios", "Terraços de cobertura e garagens de condomínios."), ("Perto do mar", "O vento e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as.")]),
+    "oeiras": dict(nome="Oeiras", freg=[], fatores=[("Obra feita no concelho", "Terraço de 15 m² em Queijas, mostrado como exemplo do nosso trabalho. As obras que fazemos começam nos 100 m²."), ("Escritórios e condomínios", "Coberturas planas de edifícios de serviços e terraços de condomínios.")]),
+    "azambuja": dict(nome="Azambuja", em="na", freg=[], fatores=[("Armazéns e logística", "Coberturas planas de armazéns e pavilhões com grandes áreas junto à A1."), ("Moradias e quintas", "Terraços e anexos onde a área total passa facilmente dos 100 m².")]),
+    "santarem": dict(nome="Santarém", freg=[], fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões agrícolas e industriais com grandes áreas."), ("Condomínios", "Terraços de cobertura de prédios.")]),
+    "caldas-da-rainha": dict(nome="Caldas da Rainha", em="nas", freg=[], fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões com grandes áreas."), ("Chuva com vento", "No Oeste a chuva vem batida pelo vento e entra sobretudo por remates, platibandas e soleiras.")]),
+    "obidos": dict(nome="Óbidos", em="em", freg=[], fatores=[("Hotelaria e moradias", "Terraços e coberturas planas de unidades hoteleiras e moradias com grandes áreas."), ("Chuva com vento", "No Oeste a chuva vem batida pelo vento e entra sobretudo por remates, platibandas e soleiras.")]),
+    "peniche": dict(nome="Peniche", freg=[], fatores=[("Perto do mar", "O vento e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as."), ("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões com grandes áreas.")]),
+    "leiria": dict(nome="Leiria", freg=[], fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões industriais com grandes áreas."), ("Condomínios", "Terraços de cobertura de prédios.")]),
     "lisboa": dict(nome="Lisboa", freg=[],
         fatores=[("Edifícios antigos", "Terraços de cobertura com várias camadas antigas: muitas vezes é preciso remover antes de impermeabilizar."), ("Logística na cidade", "Acesso, estacionamento e licença de ocupação da via pública quando há contentor ou andaime.")]),
 }
@@ -401,6 +417,10 @@ for i, (slug, d) in enumerate(LOCAIS.items()):
         texto=[], precos=PRECOS_TELA[:3],
         faq=[(f"Fazem obras de impermeabilização {em} {n}?", f"Sim. Trabalhamos a partir de Sobral de Monte Agraço e fazemos obras {em} {n}."), FAQ_MIN, FAQ_IVA],
         servico=f"Impermeabilização {em} {n}", oferta=("material", "tela_2"), area=n)
+
+for _s, _p in PAGINAS.items():
+    if _s != "casas-de-banho" and FAQ_GARANTIA not in _p["faq"]:
+        _p["faq"] = list(_p["faq"]) + [FAQ_GARANTIA]
 
 
 # ---------------------------------------------------------------- HTML
@@ -449,7 +469,7 @@ def pagina(slug, p):
     local = ""
     if p.get("local"):
         d = p["local"]
-        fr = f'<p><strong>Freguesias do concelho:</strong> {e("; ".join(d["freg"]))}.</p>' if d["freg"] else "<p><strong>Toda a cidade de Lisboa</strong>, sujeito às condições de acesso da obra.</p>"
+        fr = f'<p><strong>Freguesias do concelho:</strong> {e("; ".join(d["freg"]))}.</p>' if d["freg"] else (f'<p><strong>Todo o concelho {d.get("de", "de")} {e(d["nome"])}</strong>, sujeito às condições de acesso da obra.</p>' if d["nome"] != "Lisboa" else "<p><strong>Toda a cidade de Lisboa</strong>, sujeito às condições de acesso da obra.</p>")
         local = fr
     precos = ""
     if com_fonte(p["precos"]):
@@ -564,6 +584,7 @@ def llms():
 - Não faz: pequenas reparações, telhados de telha ou inclinados, trabalhos em grande altura.
 - Mínimo de obra: {MIN} m² em coberturas e áreas planas.
 - Obras reais: Aroeira (mais de 3.000 m² de paredes enterradas, tela Imperalum), Vila Nova de Gaia (terraço sobre garagem, 440 m², duas camadas), Ericeira (terraço de cobertura, cerca de 200 m²).
+- Garantia: 8 anos nas obras de impermeabilização executadas.
 - IVA: {IVA_LONGO}
 - Contacto: +351 930 446 198 (telefone e WhatsApp), geral@lazarsouza.pt. Resposta em 8 a 24 horas.
 
@@ -1021,7 +1042,7 @@ def pagina_sobre():
              f'<section class="h-sec"><div class="wrap narrow h-artigo"><h2>Quem somos</h2><p>{quem}</p>{cred}</div></section>'
              f'<section class="h-sec soft"><div class="wrap narrow"><h2>Quem faz a obra</h2>{equipa}</div></section>'
              f'<section class="h-sec"><div class="wrap narrow h-artigo"><h2>O que fazemos</h2>{lista(fazemos)}<h2>O que não fazemos</h2>{lista(nao_fazemos)}'
-             f'<h2>Onde trabalhamos</h2><p>A partir de Sobral de Monte Agraço, num raio de 150 km de Sobral de Monte Agraço. Mais longe, só mediante confirmação.</p></div></section>'
+             f'<h2>Garantia</h2><p>8 anos de garantia nas obras de impermeabilização que executamos.</p><h2>Onde trabalhamos</h2><p>A partir de Sobral de Monte Agraço, num raio de 150 km de Sobral de Monte Agraço. Mais longe, só mediante confirmação.</p></div></section>'
              '<section class="h-sec soft"><div class="wrap"><h2>Como trabalhamos</h2><ol class="h-passos"><li><strong>Envie medidas e fotografias</strong>Pelo WhatsApp ou email: área, localização e, se tiver, planta ou caderno de encargos.</li>'
              '<li><strong>Receba a proposta</strong>Solução, preço por m² e total, e o que está incluído.</li><li><strong>Execução</strong>Combinamos datas com a obra e acompanhamos até ao fim.</li></ol></div></section>'
              + (f'<section class="h-sec"><div class="wrap"><h2>Algumas obras</h2><div class="h-servicos h-servicos-3">{cards}</div><p style="margin-top:16px"><a href="/obras/">Ver todas as obras</a></p></div></section>' if cards else "")
