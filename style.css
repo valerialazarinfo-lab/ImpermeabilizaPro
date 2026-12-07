@@ -2127,3 +2127,13 @@ a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid v
 .cookie{width:auto}
 @media(min-width:621px){.cookie{width:auto}.cookie.show{justify-content:center}}
 @media(max-width:620px){.cookie.show{flex-direction:row;align-items:center;width:auto}.cookie p{font-size:.74rem}.cookie div{display:flex;flex-direction:column;gap:6px}}
+
+/* Rodapé preto quente com linha dourada (07/12/2026) */
+body footer{background:#0e0d0b;border-top:3px solid #b8923a;color:#e9e4d8}
+body .footer-main p,body .footer-main small{color:#cfc8b8}
+body .footer-main h2{color:#e3c46a;font-family:var(--serif,Georgia,serif);font-weight:500}
+body .footer-main a:hover{color:#e3c46a}
+body .footer-legal{border-top-color:#ffffff24}
+
+body .footer-main nav[aria-label="Zonas"]{column-count:2;column-gap:20px}body .footer-main nav[aria-label="Zonas"] h2{column-span:all}body .footer-main nav[aria-label="Zonas"] a{break-inside:avoid}
+@media(max-width:620px){body .footer-main nav[aria-label="Zonas"]{column-count:1}}
