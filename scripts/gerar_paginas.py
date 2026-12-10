@@ -439,7 +439,7 @@ def og_img(chave):
     """Imagem de partilha (1200×630) gerada por scripts/gerar_imagens.py; se faltar, usa a foto geral."""
     if chave and (RAIZ / "assets" / "og" / f"{chave}.jpg").exists():
         return f"{SITE}/assets/og/{chave}.jpg"
-    return f"{SITE}/assets/foto-real-20260915-162914.jpeg"
+    return f"{SITE}/assets/og-lazar-souza.jpg"
 
 
 def pagina(slug, p):
@@ -521,7 +521,7 @@ def pagina(slug, p):
 <meta property="og:image" content="{og_img((p.get('fotos') or [None])[0])}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a2340">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="/assets/foto-real-20260915-162914-800.webp" imagesrcset="/assets/foto-real-20260915-162914-800.webp 800w, /assets/foto-real-20260915-162914-1600.webp 1600w" imagesizes="100vw">
+<link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261207-4campos2">
 <link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium8">
@@ -870,7 +870,7 @@ def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large"
 <meta property="og:image" content="{imagem or og_img(None)}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a2340">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="/assets/foto-real-20260915-162914-800.webp" imagesrcset="/assets/foto-real-20260915-162914-800.webp 800w, /assets/foto-real-20260915-162914-1600.webp 1600w" imagesizes="100vw">
+<link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261207-4campos2">
 <link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium8">
