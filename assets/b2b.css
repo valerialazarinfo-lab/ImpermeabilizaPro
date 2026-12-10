@@ -178,3 +178,23 @@
 .h-sec .h-cta h2,.h-cta h2{color:#fff}
 .h-cta h2::after{display:none}
 .h-cta p{color:#d9d2c0}
+
+/* Avaliações Google em cartões (10/12/2026) */
+.h-gcab{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.h-gcab h2{margin:0 0 6px}
+.h-gnota{margin:0;color:#4d5a66;font-size:1rem}
+.h-gnota b{font-size:1.5rem;color:#0e0d0b}
+.h-gstars{color:#e0a82e;letter-spacing:2px}
+.h-ggrelha{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.h-gcard{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #e4dccb;border-radius:12px;padding:20px;text-decoration:none;color:#1b2430;box-shadow:0 1px 3px rgba(14,13,11,.06);transition:box-shadow .15s,border-color .15s}
+.h-gcard:hover,.h-gcard:focus-visible{border-color:#b8923a;box-shadow:0 6px 18px rgba(14,13,11,.12)}
+.h-gtop{display:flex;align-items:center;gap:12px}
+.h-gtop b{display:block;color:#0e0d0b}
+.h-gtop small{color:#5b6571}
+.h-gav{width:40px;height:40px;border-radius:50%;background:#0e0d0b;color:#e3c46a;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.h-gtxt{line-height:1.55}
+.h-gfonte{margin-top:auto;font-size:.85rem;color:#8a6a1f;font-weight:600}
+.h-gmais{margin:16px 0 0}
+@media(max-width:760px){.h-ggrelha{grid-template-columns:1fr}.h-gcab .btn{width:100%;text-align:center}}
+.h-gcab .btn{display:inline-block;background:#0e0d0b;color:#e3c46a;border:1px solid #b8923a;padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none}
+.h-gcab .btn:hover{background:#1b1710}
