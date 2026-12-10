@@ -691,6 +691,17 @@ GUIAS = {
                 ("O que pesa mais do que o material", ["Preparação da superfície, remoção do sistema antigo e remates. Um bom material mal rematado infiltra.", "A durabilidade depende do produto concreto: peça sempre a ficha técnica do sistema proposto."])],
         precos=[("material", "tela_1"), ("material", "tela_2"), ("material", "membrana_liquida")],
         faq=[("Posso aplicar membrana líquida sobre tela antiga?", "Depende do estado e da compatibilidade dos produtos. Se a tela antiga estiver descolada ou com bolhas, tem de ser removida."), ("Qual dura mais?", "Depende do produto, da espessura e da exposição. Compare as fichas técnicas dos sistemas propostos.")]),
+    "quanto-custa-impermeabilizar-2026": dict(
+        titulo="Quanto Custa Impermeabilizar uma Cobertura ou Terraço em 2026 | Lazar & Souza",
+        desc="Preço por m² para impermeabilizar coberturas planas e terraços em obras a partir de 100 m²: sem e com IVA, e o que faz o preço subir.",
+        h1="Quanto custa impermeabilizar uma cobertura ou terraço em 2026", sup="terraco",
+        resumo="Em obras a partir de 100 m², o preço depende sobretudo do sistema (tela asfáltica em uma ou duas camadas, ou membrana líquida), do acesso e do estado da superfície. Aqui ficam os valores por m², sem e com IVA, e o que os faz mudar.",
+        secoes=[("Como lemos os preços", ["Os valores são por m², com material e mão de obra, para obras a partir de 100 m² com acesso fácil. Mostramos primeiro o preço sem IVA e depois com IVA a 23%.", "São valores de referência, não são orçamento. O valor final confirma-se depois de vermos a obra."]),
+                ("O que faz o preço subir", ["Acesso difícil: um prédio sem elevador obriga a subir o material à mão. Se for preciso andaime ou plataforma, avaliamos a segurança e os meios antes de dar qualquer preço.", "Remoção do sistema antigo: depende da quantidade de tela ou membrana, do contentor e dos meios, por isso é orçamentada à parte.", "Remates: tubos, claraboias, muretes e soleiras dão mais trabalho do que uma área aberta.", "Localização e urgência: fora do distrito de Lisboa pode haver deslocação, e uma infiltração ativa pode pedir diagnóstico antes da obra."]),
+                ("O que faz o preço descer", ["Obras maiores: o desconto por área é pequeno, porque a maior parte do custo é variável (tela e aplicação), mas existe a partir dos 200 m².", "Só mão de obra: se o material for fornecido pela empresa construtora ou pelo cliente, o preço por m² é bastante mais baixo."]),
+                ("Como pedir um valor mais exato", ["Use a calculadora do site, com a superfície, a área, a localização e para quem é a obra. Pode também enviar fotografias e medidas por WhatsApp para uma estimativa mais rápida."])],
+        precos=[("material", "tela_1"), ("material", "tela_2"), ("material", "membrana_liquida"), ("acesso", "escadas")],
+        faq=[("O preço inclui IVA?", "A tabela mostra os dois valores: primeiro sem IVA e depois com IVA a 23%."), ("Há um valor mínimo por obra?", "Trabalhamos obras a partir de 100 m². Abaixo disso, não fazemos orçamento automático.")]),
     "impermeabilizar-terraco-condominio": dict(
         titulo="Impermeabilizar o Terraço do Condomínio: Quem Paga e Como Aprovar",
         desc="O terraço de cobertura é parte comum do prédio. Quem paga a impermeabilização, como aprovar em assembleia e o que pedir nas propostas.",
