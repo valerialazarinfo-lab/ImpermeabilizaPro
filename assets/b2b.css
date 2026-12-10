@@ -198,3 +198,24 @@
 @media(max-width:760px){.h-ggrelha{grid-template-columns:1fr}.h-gcab .btn{width:100%;text-align:center}}
 .h-gcab .btn{display:inline-block;background:#0e0d0b;color:#e3c46a;border:1px solid #b8923a;padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none}
 .h-gcab .btn:hover{background:#1b1710}
+
+/* Estética 10/12: faixa de números, ícones, PDF, avaliações, fotografias */
+.h-faixa{background:#0e0d0b;color:#fff;padding:44px 0;border-top:3px solid #b8923a;border-bottom:3px solid #b8923a}
+.h-faixa ul{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.h-faixa li b{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(1.7rem,3.4vw,2.5rem);color:#e3c46a;line-height:1.15}
+
+.h-faixa .wrap>a.btn{display:table;margin:0 auto}
+@media(max-width:620px){.h-faixa{padding:32px 0}.h-faixa ul{grid-template-columns:1fr;gap:18px}}
+.h-para>div>svg{display:block;width:30px;height:30px;margin-bottom:8px;fill:none;stroke:#b8923a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.h-gcard .h-gfonte{border-top:1px solid #eee6d4;padding-top:12px;margin-top:auto}
+.h-mais a[href$=".pdf"]{background:#0e0d0b;color:#e3c46a;border:1px solid #b8923a;padding:13px 22px;border-radius:8px;font-weight:700;text-decoration:none}
+.h-mais a[href$=".pdf"]::before{content:"\2193";margin-right:8px}
+.h-mais a[href$=".pdf"]:hover{background:#1b1710;color:#f1d98a}
+.h-caso img,.h-servico img,.h-galeria img{filter:contrast(1.06) saturate(1.1) brightness(1.04)}
+.h-hero .h-chips li:nth-child(n+3){display:none}
+.footer-main nav[aria-label="Zonas"] .fz{break-inside:avoid;margin-bottom:14px}
+.footer-main nav[aria-label="Zonas"] .fz h3{margin:0 0 4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#e3c46a;font-weight:700}
+.footer-main nav[aria-label="Zonas"] .fz a{padding:5px 0}
+.h-faixa li>span{display:block;margin-top:6px;color:#d9d2c0;font-size:.95rem}
+.h-faixa li b span{display:inline;margin:0;color:inherit;font-size:inherit}
+.h-faixa .wrap>a.btn{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;margin:0 auto;min-height:52px;padding:0 28px}
