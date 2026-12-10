@@ -524,7 +524,7 @@ def pagina(slug, p):
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261207-4campos2">
-<link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium8">
+<link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium10">
 <script type="application/ld+json">{json.dumps(serv, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
@@ -556,11 +556,18 @@ def avaliacoes_home():
     """Secção «O que dizem os clientes» da página inicial, a partir de scripts/avaliacoes.json (avaliações reais do Google, texto original)."""
     d = json.loads((RAIZ / "scripts" / "avaliacoes.json").read_text(encoding="utf-8"))
     itens = d["avaliacoes"][:6]
-    figs = "".join(
-        f'<figure class="h-resumo" style="margin:0 0 12px"><blockquote style="margin:0"><p style="margin:0">{e(a["texto"])}</p></blockquote>'
-        f'<figcaption style="margin-top:8px"><strong>{e(a["nome"])}</strong>, avaliação de {a["estrelas"]} estrelas no Google, {e(a["data"])}</figcaption></figure>' for a in itens)
-    bloco = ('<!-- avaliacoes:inicio -->\n<section class="h-sec soft" id="avaliacoes"><div class="wrap narrow"><h2>O que dizem os clientes</h2>' + figs +
-             f'<p style="margin-top:12px"><a href="{e(d["perfil_url"])}" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a> · <a href="/avaliar/">Deixar uma avaliação</a></p></div></section>\n<!-- avaliacoes:fim -->')
+    M = e(d["perfil_url"])
+    n = len(itens)
+    cards = "".join(
+        f'<a class="h-gcard" href="{M}" target="_blank" rel="noopener noreferrer" aria-label="Ver a avaliação de {e(a["nome"])} no Google Maps">'
+        f'<span class="h-gtop"><span class="h-gav" aria-hidden="true">{e(a["nome"][0])}</span><span><b>{e(a["nome"])}</b><small>{e(a["data"])}</small></span></span>'
+        f'<span class="h-gstars" role="img" aria-label="{a["estrelas"]} estrelas em 5">{"★" * a["estrelas"]}</span>'
+        f'<span class="h-gtxt">{e(a["texto"])}</span><span class="h-gfonte">Avaliação no Google · Ver no Maps</span></a>' for a in itens)
+    media = f'{sum(a["estrelas"] for a in itens) / n:.1f}'.replace(".", ",")
+    bloco = ('<!-- avaliacoes:inicio -->\n<section class="h-sec soft" id="avaliacoes"><div class="wrap"><div class="h-gcab"><div><h2>O que dizem os clientes</h2>'
+             f'<p class="h-gnota"><b>{media}</b> <span class="h-gstars" aria-hidden="true">★★★★★</span> · {n} avaliações no Google</p></div>'
+             f'<a class="btn" href="{M}" target="_blank" rel="noopener noreferrer">Ver todas no Google Maps</a></div>'
+             f'<div class="h-ggrelha">{cards}</div><p class="h-gmais"><a href="/avaliar/">Deixar uma avaliação</a></p></div></section>\n<!-- avaliacoes:fim -->')
     p = RAIZ / "index.html"
     t = p.read_text(encoding="utf-8")
     t = re.sub(r"<!-- avaliacoes:inicio -->.*?<!-- avaliacoes:fim -->", lambda m: bloco, t, flags=re.S)
@@ -884,7 +891,7 @@ def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large"
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261207-4campos2">
-<link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium8">
+<link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium10">
 {"".join(f'<script type="application/ld+json">{json.dumps(l, ensure_ascii=False)}</script>' for l in lds)}
 </head>
 <body class="pagina-b2b">
