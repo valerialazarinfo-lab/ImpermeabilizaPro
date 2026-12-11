@@ -135,7 +135,7 @@ F = {
 FAQ_MIN = ("Qual é o mínimo de obra?", f"Trabalhamos em coberturas, terraços e outras áreas planas a partir de {MIN} m². Não fazemos pequenas reparações. Várias zonas da mesma morada somam-se.")
 FAQ_IVA = ("Os preços têm IVA?", IVA_LONGO)
 FAQ_GARANTIA = ("Que garantia dão?", "Damos 8 anos de garantia nas obras de impermeabilização que executamos.")
-FAQ_ZONA = ("Em que zonas trabalham?", "A partir de Sobral de Monte Agraço, num raio de 150 km de Sobral de Monte Agraço. Mais longe, só mediante confirmação.")
+FAQ_ZONA = ("Em que zonas trabalham?", "A partir de Sobral de Monte Agraço, num raio de 150 km de Sobral de Monte Agraço e em todo o Algarve. Mais longe, só mediante confirmação.")
 LINKS_SERV = [("/coberturas-planas/", "Coberturas planas"), ("/terracos/", "Terraços"), ("/impermeabilizacao-terraco-garagem/", "Terraços sobre garagens"), ("/paredes/", "Caves e paredes enterradas"), ("/tela-asfaltica/", "Tela asfáltica"), ("/impermeabilizacao-lajes/", "Lajes"), ("/impermeabilizacao-armazens-pavilhoes/", "Armazéns e pavilhões"),
               ("/impermeabilizacao-condominios/", "Condomínios"), ("/empresas/", "Construtoras"), ("/precos-impermeabilizacao/", "Preços por m²"), ("/obras/", "Obras reais"), ("/guias/", "Guias")]
 PRECOS_TELA = [("material", "tela_1"), ("material", "tela_2"), ("acesso", "escadas")]
@@ -344,7 +344,7 @@ PAGINAS = {
         inclui=[("Preço base", "Material e mão de obra por m²."), ("Acréscimos", "Somam-se quando se aplicam."),
                 ("Escala", "Acima de 200 m² o preço por m² desce ligeiramente."), ("IVA", IVA_CURTO)],
         texto=[f"Os preços são indicativos para obras a partir de {MIN} m², com acesso fácil, na zona de Lisboa e Oeste. Os preços são iguais aos da calculadora."],
-        precos=PRECOS_TODOS, faq=[FAQ_IVA, FAQ_MIN, ("O preço inclui deslocação?", "Na zona de Sobral de Monte Agraço e Oeste, sim. Para o resto do raio de 150 km pode haver um pequeno acréscimo, que a calculadora já inclui.")],
+        precos=PRECOS_TODOS, faq=[FAQ_IVA, FAQ_MIN, ("O preço inclui deslocação?", "Na zona de Sobral de Monte Agraço e Oeste, sim. Para o resto do raio de 150 km pode haver um pequeno acréscimo, que a calculadora já inclui. No Algarve, a deslocação é confirmada no orçamento.")],
         servico="Impermeabilização", oferta=("material", "tela_1")),
 }
 
@@ -584,7 +584,7 @@ def llms():
     linhas = [f"- {linha(g, k)['descricao']}: {n0(faixa(g, k)[0])}–{n0(faixa(g, k)[1])} €/m² sem IVA" + (" (material e mão de obra)" if g == "material" else (" (sem material)" if g == "mo" else " (acréscimo)")) for g, k in com_fonte(PRECOS_TODOS)]
     txt = f"""# Lazar & Souza
 
-> Marca da {EMPRESA['denominacao']} (NIPC {EMPRESA['nipc']}, sede em {EMPRESA['localidade']}). Impermeabilização de coberturas planas, terraços, caves e paredes enterradas para construtoras, condomínios e empresas, em Portugal (até 150 km de Sobral de Monte Agraço). Base em Sobral de Monte Agraço. Responsável: Vinícius Nascimento (5 anos de experiência). Obras a partir de {MIN} m².
+> Marca da {EMPRESA['denominacao']} (NIPC {EMPRESA['nipc']}, sede em {EMPRESA['localidade']}). Impermeabilização de coberturas planas, terraços, caves e paredes enterradas para construtoras, condomínios e empresas, em Portugal (até 150 km de Sobral de Monte Agraço e em todo o Algarve). Base em Sobral de Monte Agraço. Responsável: Vinícius Nascimento (5 anos de experiência). Obras a partir de {MIN} m².
 
 ## Factos
 - Serviços: coberturas planas, terraços, caves e paredes enterradas, aplicação de tela asfáltica (uma ou duas camadas), membranas líquidas e cimentícias, subempreitada para construtoras. Casas de banho: serviço à parte.
@@ -943,7 +943,7 @@ h2{{font-size:24px;margin:0 0 4px;color:#0a2340}}.lead{{color:#4a5e6f;margin:0 0
 <section class="pg capa"><img src="/assets/foto-real-20260915-162914-1600.webp" alt=""><div class="in">
 <div class="logo">Lazar &amp; Souza</div>
 <h1>Impermeabilização de coberturas, terraços e caves para obras</h1>
-<p>Para construtoras, condomínios e empresas num raio de 150 km de Sobral de Monte Agraço.</p>
+<p>Para construtoras, condomínios e empresas num raio de 150 km de Sobral de Monte Agraço e em todo o Algarve.</p>
 <div class="chips"><span>Obras a partir de {MIN} m²</span><span>De {MIN} a mais de 3.000 m²</span><span>Com material ou só execução</span><span>Preço claro por m²</span></div>
 <div class="ct">Vinícius Nascimento · 5 anos de experiência<br><b>930 446 198</b> (telefone e WhatsApp)<br>geral@lazarsouza.pt · lazarsouza.pt</div></div></section>
 <section class="pg"><h2>O que fazemos</h2><p class="lead">Coberturas e áreas planas a partir de {MIN} m². Subempreitada ou obra completa.</p><div class="svs">{servh}</div>
@@ -1060,7 +1060,7 @@ def pagina_sobre():
              f'<section class="h-sec"><div class="wrap narrow h-artigo"><h2>Quem somos</h2><p>{quem}</p>{cred}</div></section>'
              f'<section class="h-sec soft"><div class="wrap narrow"><h2>Quem faz a obra</h2>{equipa}</div></section>'
              f'<section class="h-sec"><div class="wrap narrow h-artigo"><h2>O que fazemos</h2>{lista(fazemos)}<h2>O que não fazemos</h2>{lista(nao_fazemos)}'
-             f'<h2>Garantia</h2><p>8 anos de garantia nas obras de impermeabilização que executamos.</p><h2>Onde trabalhamos</h2><p>A partir de Sobral de Monte Agraço, num raio de 150 km de Sobral de Monte Agraço. Mais longe, só mediante confirmação.</p></div></section>'
+             f'<h2>Garantia</h2><p>8 anos de garantia nas obras de impermeabilização que executamos.</p><h2>Onde trabalhamos</h2><p>A partir de Sobral de Monte Agraço, num raio de 150 km de Sobral de Monte Agraço e em todo o Algarve. Mais longe, só mediante confirmação.</p></div></section>'
              '<section class="h-sec soft"><div class="wrap"><h2>Como trabalhamos</h2><ol class="h-passos"><li><strong>Envie medidas e fotografias</strong>Pelo WhatsApp ou email: área, localização e, se tiver, planta ou caderno de encargos.</li>'
              '<li><strong>Receba a proposta</strong>Solução, preço por m² e total, e o que está incluído.</li><li><strong>Execução</strong>Combinamos datas com a obra e acompanhamos até ao fim.</li></ol></div></section>'
              + (f'<section class="h-sec"><div class="wrap"><h2>Algumas obras</h2><div class="h-servicos h-servicos-3">{cards}</div><p style="margin-top:16px"><a href="/obras/">Ver todas as obras</a></p></div></section>' if cards else "")
