@@ -479,7 +479,7 @@ def pagina(slug, p):
     links = "".join(f'<a href="{u}">{e(t)}</a>' for u, t in LINKS_SERV if u != f"/{slug}/")
     zonas = "".join(f'<a href="/impermeabilizacao-{s}/">{e(d["nome"])}</a>' for s, d in LOCAIS.items() if f"impermeabilizacao-{s}" != slug)
     ordem_precos_topo = p.get("precos_topo")
-    corpo = (f'<section class="h-hero slim" id="pedido"><img src="/assets/hero-obra-terraco-1600.webp" srcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="high">'
+    corpo = (f'<section class="h-hero slim" id="pedido"><img src="/assets/hero-obra-terraco-1600.webp" srcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" sizes="100vw" alt="Terraço com tela asfáltica aplicada numa obra" width="1600" height="1200" fetchpriority="high">'
              f'<div class="wrap h-hero-in"><div><p class="h-crumbs"><a href="/">Início</a> › {e(p["h1"])}</p><p class="h-eyebrow">{e(p["eyebrow"])}</p><h1>{e(p["h1"])}</h1><p class="h-sub">{minimo_span(p["sub"])}</p>'
              f'<ul class="h-chips"><li>Obras a partir de <span data-minimo-obra>{MIN}</span> m²</li><li>Preço claro por m²</li><li>Fotografias reais</li></ul>'
              f'<p>Prefere falar? <a class="h-tel" href="tel:+351930446198" data-track="phone_hero">930 446 198</a> · Vinícius Nascimento</p>'
@@ -673,6 +673,16 @@ MODELO_OBRA = dict(
 )
 
 
+# Texto alternativo das fotos de capa das obras: só o que a fotografia mostra (nada inventado).
+ALT_OBRA = {
+    "aroeira-paredes-enterradas": "Paredes enterradas impermeabilizadas com tela Imperalum, em obra na Aroeira",
+    "gaia-terraco-garagem-440m2": "Terraço sobre garagem com tela asfáltica e acabamento mineral, com o rio ao fundo, em Vila Nova de Gaia",
+    "ericeira-terraco-cobertura-200m2": "Terraço de cobertura com tela e acabamento mineral em xisto, na Ericeira",
+    "queijas-terraco-15m2": "Terraço de 15 m² com tela asfáltica e acabamento mineral, em Queijas",
+    "sesimbra-cobertura-plana-25m2": "Cobertura plana com tela asfáltica aplicada em faixas e remates nas platibandas, em Sesimbra",
+}
+
+
 def obras_publicadas():
     """Obras antigas (sem o campo publicar) e obras novas com publicar=True e autorização do cliente."""
     out = {}
@@ -846,7 +856,7 @@ def pagina_artigo(caminho, a, tipo):
     links = "".join(f'<a href="/{"obras" if tipo == "obra" else "guias"}/{s}/">{e(o["h1"])}</a>' for s, o in outros.items() if f"/{s}" not in caminho)
     servicos = "".join(f'<a href="{u}">{e(t)}</a>' for u, t in LINKS_SERV)
     corpo += calc + f'<section class="h-sec soft"><div class="wrap"><h2 style="font-size:1.2rem">{"Outras obras" if tipo == "obra" else "Outros guias"}</h2><div class="h-links">{links}</div><h2 style="margin-top:20px;font-size:1.2rem">Serviços</h2><div class="h-links">{servicos}</div></div></section>'
-    hero = (f'<section class="h-hero slim"><img src="/assets/hero-obra-terraco-1600.webp" srcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="high">'
+    hero = (f'<section class="h-hero slim"><img src="/assets/hero-obra-terraco-1600.webp" srcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" sizes="100vw" alt="Terraço com tela asfáltica aplicada numa obra" width="1600" height="1200" fetchpriority="high">'
             f'<div class="wrap"><p class="h-crumbs"><a href="/">Início</a> › <a href="{crumbs_url}">{crumbs_nome}</a></p><p class="h-eyebrow">{"OBRA REAL" if tipo == "obra" else "GUIA"}</p><h1>{e(a["h1"])}</h1><p class="h-sub">{e(a["desc"])}</p>'
             f'<p><a class="btn whatsapp big" href="#pedido">Ver preço para a minha obra</a> <a class="h-tel" href="tel:+351930446198" data-track="phone_hero">930 446 198</a></p></div></section>')
     chave_og = a.get("og") or {"caso-aroeira-3000m2.webp": "aroeira", "caso-gaia-440m2.webp": "gaia_caso", "caso-ericeira-200m2.webp": "ericeira"}.get(a.get("img", ""))
@@ -865,9 +875,10 @@ def pagina_indice(tipo):
         img = a.get("img") or "g-foto-real-20260915-162859.webp"
         w, h = (1200, 675) if img.startswith("caso-") else (600, 450)
         ss = f' srcset="/assets/{img.replace(".webp", "-600.webp")} 600w, /assets/{img} 1200w" sizes="(max-width: 620px) 100vw, 33vw"' if img.startswith("caso-") else ""
-        cards += f'<a class="h-servico" href="/{base}/{s}/"><img src="/assets/{img}"{ss} alt="" width="{w}" height="{h}" loading="lazy"><div><strong>{e(a["h1"])}</strong><span>{e(a["desc"])}</span></div></a>'
+        alt_img = ALT_OBRA.get(s, "") if tipo == "obra" else ""
+        cards += f'<a class="h-servico" href="/{base}/{s}/"><img src="/assets/{img}"{ss} alt="{e(alt_img)}" width="{w}" height="{h}" loading="lazy"><div><strong>{e(a["h1"])}</strong><span>{e(a["desc"])}</span></div></a>'
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": h1, "item": url}]}
-    corpo = (f'<section class="h-hero slim"><img src="/assets/hero-obra-terraco-1600.webp" srcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="high">'
+    corpo = (f'<section class="h-hero slim"><img src="/assets/hero-obra-terraco-1600.webp" srcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" sizes="100vw" alt="Terraço com tela asfáltica aplicada numa obra" width="1600" height="1200" fetchpriority="high">'
              f'<div class="wrap"><p class="h-crumbs"><a href="/">Início</a> › {h1}</p><h1>{h1}</h1><p class="h-sub">{e(desc)}</p></div></section>'
              f'<section class="h-sec"><div class="wrap"><div class="h-servicos h-servicos-3">{cards}</div><p style="margin-top:24px"><a class="btn whatsapp big" href="/calculadora/">Calcular o preço da minha obra</a></p></div></section>')
     return cabeca(f"{h1} | Lazar & Souza", desc, url, [crumbs]) + f"<main id=\"conteudo\">\n{corpo}\n</main>\n<footer></footer>\n</body>\n</html>\n"
@@ -1080,10 +1091,10 @@ def pagina_sobre():
     nao_fazemos = ["Telhados de telha ou inclinados.", "Trabalhos em grande altura.", "Pequenas reparações."]
     lista = lambda xs: "<ul>" + "".join(f"<li>{minimo_span(x)}</li>" for x in xs) + "</ul>"
     obras = obras_publicadas()
-    cards = "".join(f'<a class="h-servico" href="/obras/{s_}/"><img src="/assets/{a["img"]}" srcset="/assets/{a["img"].replace(".webp", "-600.webp")} 600w, /assets/{a["img"]} 1200w" sizes="(max-width: 620px) 100vw, 33vw" alt="" width="1200" height="675" loading="lazy"><div><strong>{e(a["h1"])}</strong><span>{e(a["desc"])}</span></div></a>' for s_, a in obras.items())
+    cards = "".join(f'<a class="h-servico" href="/obras/{s_}/"><img src="/assets/{a["img"]}" srcset="/assets/{a["img"].replace(".webp", "-600.webp")} 600w, /assets/{a["img"]} 1200w" sizes="(max-width: 620px) 100vw, 33vw" alt="{e(ALT_OBRA.get(s_, a["h1"]))}" width="1200" height="675" loading="lazy"><div><strong>{e(a["h1"])}</strong><span>{e(a["desc"])}</span></div></a>' for s_, a in obras.items())
     cred = ("<h2>Documentos da empresa</h2><table class=\"price-table h-ficha\"><tbody>" + "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in SOBRE["credenciais"]) + "</tbody></table>") if SOBRE["credenciais"] else ""
     wa = WA_BASE + urllib.parse.quote("Olá, gostaria de pedir uma proposta de impermeabilização. A obra tem cerca de [m²] e fica em [localidade].")
-    corpo = (f'<section class="h-hero slim"><img src="/assets/hero-obra-terraco-1600.webp" srcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="high">'
+    corpo = (f'<section class="h-hero slim"><img src="/assets/hero-obra-terraco-1600.webp" srcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" sizes="100vw" alt="Terraço com tela asfáltica aplicada numa obra" width="1600" height="1200" fetchpriority="high">'
              f'<div class="wrap"><p class="h-crumbs"><a href="/">Início</a> › Sobre nós</p><h1>Sobre nós</h1><p class="h-sub">Impermeabilização de coberturas planas, terraços e caves para construtoras, condomínios e empresas, a partir de Sobral de Monte Agraço.</p></div></section>'
              f'<section class="h-sec"><div class="wrap narrow h-artigo"><h2>Quem somos</h2><p>{quem}</p>{cred}</div></section>'
              f'<section class="h-sec soft"><div class="wrap narrow"><h2>Quem faz a obra</h2>{equipa}</div></section>'
