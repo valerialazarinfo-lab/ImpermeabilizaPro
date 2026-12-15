@@ -504,7 +504,7 @@ def pagina(slug, p):
     corpo += f'<section class="h-sec h-faq" id="faq"><div class="wrap narrow"><h2>Perguntas frequentes</h2>{faq}</div></section>\n'
     corpo += (f'<section class="h-sec soft"><div class="wrap"><div class="h-cta"><div><h2>Tem uma obra a partir de <span data-minimo-obra>{MIN}</span> m²?</h2><p>Envie medidas e fotografias. Respondemos com preço por m² e total.</p></div>'
               f'<a class="btn whatsapp big wa-direct" data-placement="cta_final" href="{wa}" target="_blank" rel="noopener noreferrer">Pedir proposta pelo WhatsApp</a></div>'
-              f'<h2 style="margin-top:28px;font-size:1.2rem">Outros serviços</h2><div class="h-links">{links}</div><h2 style="margin-top:20px;font-size:1.2rem">Zonas</h2><div class="h-links">{zonas}</div></div></section>')
+              f'<h2 style="margin-top:28px;font-size:1.2rem">Outros serviços</h2><div class="h-links">{links}</div><h2 style="margin-top:20px;font-size:1.2rem">Zonas</h2><div class="h-links">{zonas}</div>{guias_obras()}</div></section>')
     modulo = '<script type="module" src="/calculadora/widget.mjs?v=20261207-semiva"></script>' if 'data-calc ' in calc or 'data-calc>' in calc else ""
     return f'''<!doctype html>
 <html lang="pt-PT">
@@ -524,7 +524,7 @@ def pagina(slug, p):
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261207-4campos2">
-<link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium13">
+<link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium14">
 <script type="application/ld+json">{json.dumps(serv, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
@@ -706,6 +706,7 @@ GUIAS = {
         secoes=[("Como lemos os preços", ["Os valores são por m², com material e mão de obra, para obras a partir de 100 m² com acesso fácil. Mostramos primeiro o preço sem IVA e depois com IVA a 23%.", "São valores de referência, não são orçamento. O valor final confirma-se depois de vermos a obra."]),
                 ("O que faz o preço subir", ["Acesso difícil: um prédio sem elevador obriga a subir o material à mão. Se for preciso andaime ou plataforma, avaliamos a segurança e os meios antes de dar qualquer preço.", "Remoção do sistema antigo: depende da quantidade de tela ou membrana, do contentor e dos meios, por isso é orçamentada à parte.", "Remates: tubos, claraboias, muretes e soleiras dão mais trabalho do que uma área aberta.", "Localização e urgência: fora do distrito de Lisboa pode haver deslocação, e uma infiltração ativa pode pedir diagnóstico antes da obra."]),
                 ("O que faz o preço descer", ["Obras maiores: o desconto por área é pequeno, porque a maior parte do custo é variável (tela e aplicação), mas existe a partir dos 200 m².", "Só mão de obra: se o material for fornecido pela empresa construtora ou pelo cliente, o preço por m² é bastante mais baixo."]),
+                ("Referência de mercado", ["Para ter um termo de comparação: o portal habitissimo.pt indica, para impermeabilização de terraços, uma média de cerca de 52,5 € por m², com valores entre 45 e 60 € por m² (consultado em 15/12/2026).", "É uma média geral de pedidos de orçamento. Ao comparar propostas, confirme sempre o sistema (uma ou duas camadas de tela), o que está incluído (remates, remoção do sistema antigo) e se o preço é com ou sem IVA."]),
                 ("Como pedir um valor mais exato", ["Use a calculadora do site, com a superfície, a área, a localização e para quem é a obra. Pode também enviar fotografias e medidas por WhatsApp para uma estimativa mais rápida."])],
         precos=[("material", "tela_1"), ("material", "tela_2"), ("material", "membrana_liquida"), ("acesso", "escadas")],
         faq=[("O preço inclui IVA?", "A tabela mostra os dois valores: primeiro sem IVA e depois com IVA a 23%."), ("Há um valor mínimo por obra?", "Trabalhamos obras a partir de 100 m². Abaixo disso, não fazemos orçamento automático.")]),
@@ -882,6 +883,17 @@ def avaliacoes_llms():
             f"Ficha no Google Maps: {d['perfil_url']}")
 
 
+def guias_obras():
+    """Ligações internas das páginas de serviço e de zona para os guias e as obras mais úteis."""
+    g = ["quanto-custa-impermeabilizar-2026", "tela-asfaltica-ou-membrana-liquida", "comparar-orcamentos-impermeabilizacao", "planear-impermeabilizacao-obra-nova"]
+    o = ["gaia-terraco-garagem-440m2", "ericeira-terraco-cobertura-200m2", "aroeira-paredes-enterradas"]
+    pub = obras_publicadas()
+    lg = "".join(f'<a href="/guias/{x}/">{e(GUIAS[x]["h1"])}</a>' for x in g if x in GUIAS)
+    lo = "".join(f'<a href="/obras/{x}/">{e(pub[x]["h1"])}</a>' for x in o if x in pub)
+    return (f'<h2 style="margin-top:20px;font-size:1.2rem">Guias</h2><div class="h-links">{lg}</div>'
+            f'<h2 style="margin-top:20px;font-size:1.2rem">Obras reais</h2><div class="h-links">{lo}</div>')
+
+
 def curto(t, limite=62):
     """Títulos longos perdem a marca no fim (o Google corta por volta de 60 caracteres)."""
     suf = " | Lazar & Souza"
@@ -907,7 +919,7 @@ def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large"
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261207-4campos2">
-<link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium13">
+<link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium14">
 {"".join(f'<script type="application/ld+json">{json.dumps(l, ensure_ascii=False)}</script>' for l in lds)}
 </head>
 <body class="pagina-b2b">
