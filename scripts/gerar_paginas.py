@@ -523,7 +523,7 @@ def pagina(slug, p):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
-<link rel="stylesheet" href="/calculadora/calc.css?v=20261207-4campos2">
+<link rel="stylesheet" href="/calculadora/calc.css?v=20261215-calc3">
 <link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium14">
 <script type="application/ld+json">{json.dumps(serv, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>
@@ -918,7 +918,7 @@ def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large"
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
-<link rel="stylesheet" href="/calculadora/calc.css?v=20261207-4campos2">
+<link rel="stylesheet" href="/calculadora/calc.css?v=20261215-calc3">
 <link rel="stylesheet" href="/assets/b2b.css?v=20261207-premium14">
 {"".join(f'<script type="application/ld+json">{json.dumps(l, ensure_ascii=False)}</script>' for l in lds)}
 </head>
