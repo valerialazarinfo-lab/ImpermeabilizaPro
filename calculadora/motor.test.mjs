@@ -7,7 +7,7 @@ const csv = readFileSync(new URL('./precos.csv', import.meta.url), 'utf8');
 const t = lerPrecos(csv);
 const base = { cliente: 'condominio', superficie: 'cobertura_plana', area: 150, material: 'tela_2', fornecimento: 'nos', suporte: 'bom', remocao: 'nenhuma', acesso: 'facil', remates: 'normais', urgencia: 'normal', localizacao: 'lisboa' };
 
-test('mínimo de obra lido do CSV', () => assert.equal(minimoObra(t), 100));
+test('mínimo de obra lido do CSV', () => assert.equal(minimoObra(t), 1));
 
 test('caso base: intervalo estreito (±5%) com IVA para condomínio', () => {
   const r = calcular(base, t);
@@ -58,15 +58,15 @@ test('economia de escala: €/m² desce com a área', () => {
 });
 
 test('abaixo do mínimo não dá preço', () => {
-  const r = calcular({ ...base, area: 99 }, t);
+  const r = calcular({ ...base, area: 0.5 }, t);
   assert.equal(r.estado, 'abaixo_minimo');
   assert.equal(r.totalComIva, undefined);
 });
 
-test('exatamente no mínimo dá preço', () => assert.equal(calcular({ ...base, area: 100 }, t).estado, 'preco'));
+test('exatamente no mínimo dá preço (obra com 100 m² e sem mínimo de área)', () => assert.equal(calcular({ ...base, area: 100 }, t).estado, 'preco'));
 
 test('mínimo de 200 m² (alteração no CSV) bloqueia 150 m²', () => {
-  const t200 = lerPrecos(csv.replace(/config;minimo_obra_m2;([^;]*);100;100/, 'config;minimo_obra_m2;$1;200;200'));
+  const t200 = lerPrecos(csv.replace(/config;minimo_obra_m2;([^;]*);1;1/, 'config;minimo_obra_m2;$1;200;200'));
   assert.equal(calcular(base, t200).estado, 'abaixo_minimo');
   assert.equal(calcular({ ...base, area: 200 }, t200).estado, 'preco');
 });
@@ -141,4 +141,9 @@ test('valor mínimo por obra (2.000 € sem IVA): abaixo disso não há preço',
   assert.ok(ok.totalSemIva.max >= 2000);
   const semRegra = lerPrecos(csv.replace(/^config;minimo_obra_eur;.*\n/m, ''));
   assert.equal(calcular({ ...base, area: 100, material: 'tela_1', fornecimento: 'cliente', remates: 'poucos' }, semRegra).estado, 'preco');
+});
+
+test('sem mínimo de área: 40 m² com preço, se passar do valor mínimo por obra', () => {
+  const r = calcular({ ...base, area: 150 }, t);
+  assert.equal(r.estado, 'preco');
 });

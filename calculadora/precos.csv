@@ -5,7 +5,7 @@
 # origem: de onde vem o valor. «HIPÓTESE» = estimativa interna a confirmar pelo Vinícius com obras reais.
 # Para mudar o mínimo de obra use: python3 scripts/definir_minimo_obra.py 200  (atualiza este ficheiro e todas as páginas)
 grupo;chave;descricao;min;max;unidade;regra;origem
-config;minimo_obra_m2;Mínimo de obra;100;100;m²;;Decisão comercial (pedido de 2026-11-13). Alterar com scripts/definir_minimo_obra.py
+config;minimo_obra_m2;Mínimo de obra;1;1;m²;;Sem mínimo por enquanto (Valeria, 2026-12-16; antes 100 m², decisão de 2026-11-13). O mínimo real passa a ser o valor mínimo por obra. Alterar com scripts/definir_minimo_obra.py
 config;minimo_obra_eur;Valor mínimo por obra (sem IVA);2000;2000;€;;Decisão da Valeria (2026-11-18): menos de 2.000 € de faturação por obra não compensa. Abaixo disto a calculadora não mostra preço
 config;iva_percentagem;IVA;23;23;%;;Taxa normal do Continente (CIVA art. 18.º). A taxa de 6% (verba 2.27) só se aplica em certas reparações em habitação com materiais ≤ 20% — por isso não é usada por defeito
 config;area_maxima_m2;Área máxima com preço automático;3000;3000;m²;;HIPÓTESE: acima disto orçamento sempre à medida
@@ -18,7 +18,7 @@ cliente;particular;Particular (moradia ou prédio próprio);0;0;iva;;IVA à taxa
 cliente;outra;Outra entidade (pública, IPSS, associação);0;0;iva;;IVA à taxa legal; confirmar regime no orçamento
 fornecimento;nos;Nós (com material);1;1;fator;;Referência base
 fornecimento;cliente;O cliente (só mão de obra);0,53;0,53;fator;nota;Rácio de uma obra real (2026): preço com material do cliente ÷ preço com material. Confirmar com o Vinícius (pergunta 24)
-escala;100;De 100 a 199 m²;1;1;fator;;Referência base
+escala;1;Até 199 m²;1;1;fator;;Referência base
 escala;200;De 200 a 499 m²;0,99;0,99;fator;;Decisão (2026-11-13): cerca de 90% do custo é variável (tela e aplicação), por isso o desconto por área é pequeno
 escala;500;De 500 a 999 m²;0,98;0,98;fator;;Idem: custo maioritariamente variável
 escala;1000;1000 m² ou mais;0,97;0,97;fator;;Idem: custo maioritariamente variável
