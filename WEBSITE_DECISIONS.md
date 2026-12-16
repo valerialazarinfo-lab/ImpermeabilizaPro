@@ -187,3 +187,8 @@ Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (n
 - Respostas «Não sei» em suporte e remoção deixam de somar valores de trabalhos que não fazemos (regularização, pendentes): o pior caso automático é mais baixo e a remoção de tela antiga é orçamentada à parte, depois de ver fotografias.
 - Texto «preço médio de mercado» retirado das páginas.
 - Por decidir (Vinícius/Valeria): retirar da calculadora e das tabelas o que não fazemos (regularização, pendentes, ralos, XPS, pintura UV, proteção pesada, levantar cerâmico); preço mínimo de 1 camada; preço da membrana líquida e cimentícia.
+
+## 2026-12-16: sem área mínima por enquanto
+- A responsável pediu para tirar o mínimo de 100 m² «por enquanto». `minimo_obra_m2` passa a 1 em `calculadora/precos.csv` (mecanismo mantido, fácil de repor com `scripts/definir_minimo_obra.py <m²>`) e os textos do site deixam de falar em 100 m².
+- Mantém-se o valor mínimo por obra de 2.000 € sem IVA (a calculadora não dá preço abaixo disso, ou seja, em obras abaixo de cerca de 80 m²) e o «não fazemos pequenas reparações pontuais».
+- Atenção: a tabela de preços por m² foi calculada para obras de 100 m² ou mais. Em obras pequenas o custo real por m² é mais alto; confirmar com a conversa de custos antes de baixar o valor mínimo de 2.000 €.

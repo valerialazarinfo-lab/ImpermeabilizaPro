@@ -132,7 +132,7 @@ F = {
 }
 
 # ---------------------------------------------------------------- conteúdo
-FAQ_MIN = ("Qual é o mínimo de obra?", f"Trabalhamos em coberturas, terraços e outras áreas planas a partir de {MIN} m². Não fazemos pequenas reparações. Várias zonas da mesma morada somam-se.")
+FAQ_MIN = ("Qual é o mínimo de obra?", "Por enquanto não temos área mínima. O valor mínimo por obra é de 2.000 € sem IVA. Não fazemos pequenas reparações, telhados de telha ou inclinados. Várias zonas da mesma morada somam-se.")
 FAQ_IVA = ("Os preços têm IVA?", IVA_LONGO)
 FAQ_GARANTIA = ("Que garantia dão?", "Damos 8 anos de garantia nas obras de impermeabilização que executamos.")
 FAQ_ZONA = ("Em que zonas trabalham?", "A partir de Sobral de Monte Agraço, num raio de 150 km de Sobral de Monte Agraço e em todo o Algarve. Mais longe, só mediante confirmação.")
@@ -146,7 +146,7 @@ PRECOS_TODOS = PRECOS_TERRACO[:3] + PRECOS_MO + [("material", "cimenticia")] + P
 PAGINAS = {
     "coberturas-planas": dict(
         titulo="Impermeabilização de Coberturas Planas | Preço por m²",
-        desc=f"Impermeabilização de coberturas planas de edifícios, armazéns e pavilhões com tela asfáltica ou membrana líquida. A partir de {MIN} m². Veja o preço por m².",
+        desc=f"Impermeabilização de coberturas planas de edifícios, armazéns e pavilhões com tela asfáltica ou membrana líquida. Sem área mínima. Veja o preço por m².",
         eyebrow="COBERTURAS PLANAS", h1="Impermeabilização de coberturas planas",
         sub="Edifícios, armazéns, pavilhões e moradias com grandes áreas. Tela asfáltica de uma ou duas camadas, ou membrana líquida.",
         sup="cobertura_plana", fotos=["gaia_largo", "gaia_rolo", "cobertura_mineral", "gaia_juntas", "cobertura_remates", "gaia_remate"],
@@ -158,7 +158,7 @@ PAGINAS = {
         servico="Impermeabilização de coberturas planas", oferta=("material", "tela_2")),
     "terracos": dict(
         titulo="Impermeabilização de Terraços: Preço por m² | Lazar & Souza",
-        desc=f"Impermeabilização de terraços de cobertura, sobre garagens e de condomínios. Tela asfáltica ou membrana líquida, a partir de {MIN} m². Preço por m² na hora.",
+        desc=f"Impermeabilização de terraços de cobertura, sobre garagens e de condomínios. Tela asfáltica ou membrana líquida, sem área mínima. Preço por m² na hora.",
         eyebrow="TERRAÇOS", h1="Impermeabilização de terraços",
         sub="Terraços de cobertura, sobre garagens e de condomínios. Com ou sem remoção do sistema antigo.",
         sup="terraco", fotos=["gaia_caso", "ericeira", "terraco_grua", "terraco_claraboia", "terraco_passadico", "murete"],
@@ -169,7 +169,7 @@ PAGINAS = {
         servico="Impermeabilização de terraços", oferta=("material", "tela_2")),
     "impermeabilizacao-terraco-garagem": dict(
         titulo="Impermeabilização de Terraço sobre Garagem: Preço por m² | Lazar & Souza",
-        desc=f"Infiltrações no teto da garagem? Impermeabilização de terraços sobre garagens de prédios e condomínios, com tela asfáltica. A partir de {MIN} m².",
+        desc=f"Infiltrações no teto da garagem? Impermeabilização de terraços sobre garagens de prédios e condomínios, com tela asfáltica. Sem área mínima.",
         eyebrow="TERRAÇOS SOBRE GARAGENS", h1="Impermeabilização de terraço sobre garagem",
         sub="Para infiltrações no teto da garagem: impermeabilização do terraço ou da laje por cima, em prédios, condomínios e obra nova. Já fizemos um terraço sobre garagem com 440 m².",
         sup="terraco", fotos=["gaia_caso", "gaia_obra", "gaia_juntas", "gaia_remate", "gaia_largo"],
@@ -188,7 +188,7 @@ PAGINAS = {
         wa="Olá, temos infiltrações no teto da garagem e queria uma proposta para impermeabilizar o terraço por cima. Tem cerca de [m²] e fica em [localidade]."),
     "paredes": dict(
         titulo="Impermeabilização de Caves e Paredes Enterradas | Lazar & Souza",
-        desc=f"Impermeabilização de caves, fundações e paredes enterradas com tela asfáltica, em obra nova e reabilitação. A partir de {MIN} m². Preço por m².",
+        desc=f"Impermeabilização de caves, fundações e paredes enterradas com tela asfáltica, em obra nova e reabilitação. Sem área mínima. Preço por m².",
         eyebrow="CAVES E PAREDES ENTERRADAS", h1="Impermeabilização de caves e paredes enterradas",
         sub="Fundações, muros e paredes em contacto com o terreno, em obra nova e reabilitação. Já executámos mais de 3.000 m² numa só obra.",
         sup="cave", fotos=["aroeira", "parede_maquina", "parede_imperalum", "parede_fundacao"],
@@ -201,7 +201,7 @@ PAGINAS = {
         servico="Impermeabilização de caves e paredes enterradas", oferta=("material", "tela_1")),
     "tela-asfaltica": dict(
         titulo="Aplicação de Tela Asfáltica em Coberturas e Terraços | Lazar & Souza",
-        desc=f"Aplicação de tela asfáltica de uma ou duas camadas em coberturas, terraços e paredes enterradas. A partir de {MIN} m². Veja o preço por m².",
+        desc=f"Aplicação de tela asfáltica de uma ou duas camadas em coberturas, terraços e paredes enterradas. Sem área mínima. Veja o preço por m².",
         eyebrow="TELA ASFÁLTICA", h1="Aplicação de tela asfáltica",
         sub="Uma ou duas camadas, soldadas a maçarico, com ou sem acabamento mineral. Coberturas, terraços e paredes enterradas.",
         sup="cobertura_plana", fotos=["gaia_rolo", "gaia_obra", "gaia_juntas", "parede_imperalum"],
@@ -213,29 +213,29 @@ PAGINAS = {
         servico="Aplicação de tela asfáltica", oferta=("material", "tela_2")),
     "impermeabilizacao-terraco-preco": dict(
         titulo="Preço de Impermeabilização de Terraço por m² (2026)",
-        desc=f"Quanto custa impermeabilizar um terraço em 2026: preços por m² com e sem IVA, acréscimos e calculadora. Obras a partir de {MIN} m².",
+        desc=f"Quanto custa impermeabilizar um terraço em 2026: preços por m² com e sem IVA, acréscimos e calculadora. Sem área mínima.",
         eyebrow="PREÇO · TERRAÇOS", h1="Quanto custa impermeabilizar um terraço?",
         sub="Preços por m² com e sem IVA, e o que faz o preço subir. Calcule o valor para a sua obra.",
         sup="terraco", fotos=["gaia_caso", "terraco_claraboia", "ericeira"], precos_topo=True,
         inclui=[("Material e mão de obra", "Os preços da tabela incluem os dois."), ("O que faz subir", "Remoção do sistema antigo e acessos."),
                 ("O que faz descer", "Áreas grandes e superfícies em bom estado."), ("IVA", IVA_CURTO)],
-        texto=[f"Os valores são indicativos, para obras a partir de {MIN} m² com acesso fácil. O valor final é confirmado depois de vermos fotografias ou a obra."],
+        texto=[f"Os valores são indicativos, para obras com acesso fácil. O valor final é confirmado depois de vermos fotografias ou a obra."],
         precos=PRECOS_TERRACO, faq=[("Porque é que o preço por m² desce em áreas grandes?", "Os custos de montagem, deslocação e remates pesam menos quando a área é maior."), FAQ_IVA, FAQ_MIN],
         servico="Impermeabilização de terraços", oferta=("material", "tela_2")),
     "tela-asfaltica-preco": dict(
         titulo="Preço da Tela Asfáltica Aplicada por m² (2026)",
-        desc=f"Preço da tela asfáltica aplicada por m² em 2026, com e sem IVA: uma camada, duas camadas e acréscimos. Obras a partir de {MIN} m².",
+        desc=f"Preço da tela asfáltica aplicada por m² em 2026, com e sem IVA: uma camada, duas camadas e acréscimos. Sem área mínima.",
         eyebrow="PREÇO · TELA ASFÁLTICA", h1="Quanto custa aplicar tela asfáltica?",
         sub="Preço por m² da tela aplicada, com material e mão de obra. Com e sem IVA.",
         sup="cobertura_plana", fotos=["gaia_rolo", "gaia_juntas", "gaia_largo"], precos_topo=True,
         inclui=[("Uma camada", "Paredes enterradas e superfícies protegidas."), ("Duas camadas", "Coberturas e terraços expostos."),
                 ("Remoção da tela antiga", "Quando a antiga já não adere."), ("Acessos", "Prédios sem elevador custam mais.")],
-        texto=[f"Os valores são indicativos, para obras a partir de {MIN} m². O valor final é confirmado depois de vermos a obra."],
+        texto=[f"Os valores são indicativos, para obras. O valor final é confirmado depois de vermos a obra."],
         precos=PRECOS_TELA, faq=[("A tela antiga tem de ser retirada?", "Se estiver descolada, com bolhas ou várias camadas sobrepostas, sim. Se estiver aderente, pode servir de base."), FAQ_IVA, FAQ_MIN],
         servico="Aplicação de tela asfáltica", oferta=("material", "tela_2")),
     "impermeabilizacao-lajes": dict(
         titulo="Impermeabilização de Lajes: Preço por m² | Lazar & Souza",
-        desc=f"Impermeabilização de lajes de cobertura e de terraços com tela asfáltica ou membrana líquida, em obra nova e renovação. A partir de {MIN} m². Preço por m².",
+        desc=f"Impermeabilização de lajes de cobertura e de terraços com tela asfáltica ou membrana líquida, em obra nova e renovação. Sem área mínima. Preço por m².",
         eyebrow="LAJES", h1="Impermeabilização de lajes",
         sub="Lajes de cobertura e de terraços, em obra nova e em renovação. Tela asfáltica de uma ou duas camadas, ou membrana líquida.",
         sup="cobertura_plana", fotos=["gaia_largo", "gaia_rolo", "cobertura_mineral", "gaia_juntas", "cobertura_remates"],
@@ -247,7 +247,7 @@ PAGINAS = {
         servico="Impermeabilização de lajes", oferta=("material", "tela_2")),
     "impermeabilizacao-armazens-pavilhoes": dict(
         titulo="Impermeabilização de Cobertura de Armazém e Pavilhão | Lazar & Souza",
-        desc=f"Impermeabilização de coberturas planas de armazéns e pavilhões sem parar a atividade, por fases, com tela asfáltica. A partir de {MIN} m². Preço por m².",
+        desc=f"Impermeabilização de coberturas planas de armazéns e pavilhões sem parar a atividade, por fases, com tela asfáltica. Sem área mínima. Preço por m².",
         eyebrow="ARMAZÉNS E PAVILHÕES", h1="Impermeabilização de cobertura de armazéns e pavilhões",
         sub="Coberturas planas de grande área, feitas por zonas para a atividade continuar. Não fazemos telhados de telha ou de chapa inclinados.",
         sup="cobertura_plana", cliente="empresa", fotos=["gaia_largo", "gaia_rolo", "cobertura_mineral", "gaia_remate", "cobertura_ralo"],
@@ -260,18 +260,18 @@ PAGINAS = {
         wa="Olá, gostaria de uma proposta para impermeabilizar a cobertura plana de um armazém/pavilhão. Tem cerca de [m²] e fica em [localidade]."),
     "reparacao-infiltracoes": dict(
         titulo="Infiltrações em Coberturas e Terraços | Lazar & Souza",
-        desc=f"Infiltrações em coberturas planas e terraços de prédios, armazéns e condomínios: renovação completa da impermeabilização a partir de {MIN} m².",
+        desc=f"Infiltrações em coberturas planas e terraços de prédios, armazéns e condomínios: renovação completa da impermeabilização, sem área mínima.",
         eyebrow="INFILTRAÇÕES", h1="Infiltrações em coberturas e terraços",
-        sub=f"Quando a impermeabilização já não protege, renovamos o sistema inteiro. Não fazemos pequenas reparações pontuais: trabalhamos a partir de {MIN} m².",
+        sub=f"Quando a impermeabilização já não protege, renovamos o sistema inteiro. Não fazemos pequenas reparações pontuais: trabalhamos, sem área mínima.",
         sup="cobertura_plana", fotos=["terraco_passadico", "gaia_remate", "cobertura_ralo"],
         inclui=[("Diagnóstico por fotografias", "Ralos, juntas, remates e estado da tela."), ("Remoção do sistema antigo", "Quando já não adere ou tem várias camadas."),
                 ("Nova impermeabilização", "Tela ou membrana em toda a área."), ("Remates", "Onde a água entra mais vezes.")],
         texto=["Uma mancha no teto raramente está por baixo do ponto onde a água entra. Por isso, em coberturas com vários anos, remendar costuma adiar o problema: renovar a impermeabilização em toda a área resolve-o."],
-        precos=PRECOS_TELA[:4], faq=[("Fazem reparações pequenas?", f"Não. Fazemos a renovação da impermeabilização em coberturas e áreas planas a partir de {MIN} m²."), FAQ_IVA, FAQ_ZONA],
+        precos=PRECOS_TELA[:4], faq=[("Fazem reparações pequenas?", f"Não. Fazemos a renovação da impermeabilização em coberturas e áreas planas, sem área mínima."), FAQ_IVA, FAQ_ZONA],
         servico="Renovação de impermeabilização com infiltrações", oferta=("material", "tela_2")),
     "humidade-parede-exterior": dict(
         titulo="Humidade em Paredes Exteriores e Enterradas | Lazar & Souza",
-        desc=f"Impermeabilização de paredes exteriores até ao 1.º piso e paredes enterradas com humidade. Obras a partir de {MIN} m². Preço por m².",
+        desc=f"Impermeabilização de paredes exteriores até ao 1.º piso e paredes enterradas com humidade. Sem área mínima. Preço por m².",
         eyebrow="PAREDES", h1="Humidade em paredes exteriores e enterradas",
         sub="Paredes encostadas ao terreno, muros e paredes exteriores até ao 1.º piso. Não fazemos trabalhos em grande altura.",
         sup="cave", fotos=["parede_imperalum", "parede_fundacao", "parede_maquina"],
@@ -289,13 +289,13 @@ PAGINAS = {
         sup=None, fotos=[],
         inclui=[("Antes do revestimento", "Em remodelações e obra nova."), ("Membrana líquida ou cimentícia", "Compatível com a cola e o azulejo."),
                 ("Cantos e tubagens", "Com bandas de reforço."), ("Para empreiteiros", "Integrado no planeamento da remodelação.")],
-        texto=["O mínimo de 100 m² aplica-se a coberturas e áreas planas. Nas casas de banho só aceitamos obras maiores, como vários apartamentos ou remodelações completas. Não fazemos uma casa de banho isolada, com muitos remates. Envie fotografias, a fase da obra e a localidade."],
+        texto=["Nas coberturas e áreas planas não há área mínima por enquanto. Nas casas de banho só aceitamos obras maiores, como vários apartamentos ou remodelações completas. Não fazemos uma casa de banho isolada, com muitos remates. Envie fotografias, a fase da obra e a localidade."],
         precos=[], faq=[("Conseguem dar preço por m²?", "Nas casas de banho o preço depende sobretudo dos cantos, tubagens e bases de duche, por isso orçamentamos depois de ver fotografias."), FAQ_IVA, FAQ_ZONA],
         servico="Impermeabilização de casas de banho", oferta=None,
         wa="Olá, preciso de impermeabilizar uma casa de banho. A obra fica em [localidade]. Posso enviar fotografias."),
     "empresas": dict(
         titulo="Subempreitada de Impermeabilização para Construtoras | Lazar & Souza",
-        desc=f"Subempreitada de impermeabilização para construtoras: coberturas, terraços e paredes enterradas. Com material ou só mão de obra. A partir de {MIN} m².",
+        desc=f"Subempreitada de impermeabilização para construtoras: coberturas, terraços e paredes enterradas. Com material ou só mão de obra. Sem área mínima.",
         eyebrow="CONSTRUTORAS E EMPREITEIROS", h1="Subempreitada de impermeabilização para construtoras",
         sub="Coberturas, terraços e paredes enterradas, com material e mão de obra ou só a execução. Integrados no planeamento da sua obra.",
         sup="terraco", cliente="empresa", fotos=["aroeira", "parede_maquina", "gaia_obra", "terraco_grua"],
@@ -317,7 +317,7 @@ PAGINAS = {
                    "Olá,\n\nEmpresa: \nObra (localidade): \nÁrea aproximada (m²): \nTipo: cobertura / terraço / paredes enterradas\nCom material ou só mão de obra: \nData prevista: \n\nSeguem em anexo as medições e as plantas.\n"))),
     "impermeabilizacao-condominios": dict(
         titulo="Impermeabilização de Terraços de Condomínios | Preço por m²",
-        desc=f"Impermeabilização de terraços de cobertura e coberturas planas de condomínios. Proposta clara com preço por m² e total para a assembleia. A partir de {MIN} m².",
+        desc=f"Impermeabilização de terraços de cobertura e coberturas planas de condomínios. Proposta clara com preço por m² e total para a assembleia. Sem área mínima.",
         eyebrow="CONDOMÍNIOS E ADMINISTRAÇÕES", h1="Impermeabilização de terraços de condomínios",
         sub="Terraços de cobertura e coberturas planas de prédios. Proposta com preço por m² e total, pronta para a assembleia.",
         sup="terraco", cliente="condominio", fotos=["gaia_caso", "cobertura_mineral", "terraco_passadico"],
@@ -337,13 +337,13 @@ PAGINAS = {
                    "Olá,\n\nCondomínio (localidade): \nÁrea aproximada do terraço (m²): \nAcesso à cobertura: \n\nSeguem em anexo as fotografias do terraço.\n"))),
     "precos-impermeabilizacao": dict(
         titulo="Preços de Impermeabilização por m² em 2026 | Lazar & Souza",
-        desc=f"Tabela de preços de impermeabilização por m² em 2026: tela asfáltica, membrana líquida e cimentícia, com e sem IVA, e acréscimos. Obras a partir de {MIN} m².",
+        desc=f"Tabela de preços de impermeabilização por m² em 2026: tela asfáltica, membrana líquida e cimentícia, com e sem IVA, e acréscimos. Sem área mínima.",
         eyebrow="PREÇOS 2026", h1="Preços de impermeabilização por m²",
-        sub="Tabela de preços com e sem IVA, para obras a partir de 100 m². Para o valor da sua obra, use a calculadora.",
+        sub="Tabela de preços com e sem IVA, para obras. Para o valor da sua obra, use a calculadora.",
         sup=None, fotos=["gaia_largo", "aroeira", "ericeira"], precos_topo=True,
         inclui=[("Preço base", "Material e mão de obra por m²."), ("Acréscimos", "Somam-se quando se aplicam."),
                 ("Escala", "Acima de 200 m² o preço por m² desce ligeiramente."), ("IVA", IVA_CURTO)],
-        texto=[f"Os preços são indicativos para obras a partir de {MIN} m², com acesso fácil, na zona de Lisboa e Oeste. Os preços são iguais aos da calculadora."],
+        texto=[f"Os preços são indicativos para obras, com acesso fácil, na zona de Lisboa e Oeste. Os preços são iguais aos da calculadora."],
         precos=PRECOS_TODOS, faq=[FAQ_IVA, FAQ_MIN, ("O preço inclui deslocação?", "Na zona de Sobral de Monte Agraço e Oeste, sim. Para o resto do raio de 150 km pode haver um pequeno acréscimo, que a calculadora já inclui. No Algarve, a deslocação é confirmada no orçamento.")],
         servico="Impermeabilização", oferta=("material", "tela_1")),
 }
@@ -354,7 +354,7 @@ LOCAIS = {
         fatores=[("A nossa base", "Trabalhamos a partir de Sobral de Monte Agraço: sem custos extra de deslocação no concelho."), ("Moradias e armazéns", "Coberturas planas de armazéns, pavilhões agrícolas e moradias com terraços grandes.")]),
     "alenquer": dict(nome="Alenquer", nova=True,
         freg=["Abrigada e Cabanas de Torres", "Aldeia Galega da Merceana e Aldeia Gavinha", "Alenquer (Santo Estêvão e Triana)", "Carnota", "Carregado e Cadafais", "Meca", "Olhalvo", "Ota", "Ribafria e Pereiro de Palhacana", "Ventosa", "Vila Verde dos Francos"],
-        fatores=[("Armazéns e logística", "No Carregado e junto à A1 há muitos armazéns com coberturas planas de grande área."), ("Moradias no interior", "Terraços e anexos em moradias, onde a área total passa facilmente dos 100 m².")]),
+        fatores=[("Armazéns e logística", "No Carregado e junto à A1 há muitos armazéns com coberturas planas de grande área."), ("Moradias no interior", "Terraços e anexos em moradias, onde a área total pode ser grande.")]),
     "arruda-dos-vinhos": dict(nome="Arruda dos Vinhos", nova=True,
         freg=["Arranhó", "Arruda dos Vinhos", "Cardosas", "Santiago dos Velhos"],
         fatores=[("Perto da nossa base", "Concelho vizinho de Sobral de Monte Agraço: sem custos extra de deslocação."), ("Moradias e adegas", "Terraços de moradias e coberturas de armazéns agrícolas.")]),
@@ -389,12 +389,12 @@ LOCAIS = {
     "almada": dict(nome="Almada", freg=[], fatores=[("Prédios e condomínios", "Terraços de cobertura e garagens de prédios, onde a água entra por ralos, juntas e remates."), ("Perto do rio e do mar", "O vento e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as.")]),
     "seixal": dict(nome="Seixal", freg=[], fatores=[("Prédios e condomínios", "Terraços de cobertura e garagens de condomínios."), ("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões com grandes áreas.")]),
     "barreiro": dict(nome="Barreiro", freg=[], fatores=[("Zona industrial", "Armazéns e pavilhões com coberturas planas de grande área."), ("Prédios e condomínios", "Terraços de cobertura e garagens de condomínios.")]),
-    "montijo": dict(nome="Montijo", freg=[], fatores=[("Armazéns e logística", "Coberturas planas de armazéns e pavilhões com grandes áreas."), ("Moradias", "Terraços de moradias onde a área total passa facilmente dos 100 m².")]),
+    "montijo": dict(nome="Montijo", freg=[], fatores=[("Armazéns e logística", "Coberturas planas de armazéns e pavilhões com grandes áreas."), ("Moradias", "Terraços de moradias onde a área total pode ser grande.")]),
     "palmela": dict(nome="Palmela", freg=[], fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões industriais e agrícolas com grandes áreas."), ("Moradias", "Terraços e coberturas planas de moradias com grandes áreas.")]),
-    "sesimbra": dict(nome="Sesimbra", freg=[], fatores=[("Obra feita no concelho", "Cobertura plana de 25 m² em Sesimbra, mostrada como exemplo do nosso trabalho. As obras que fazemos começam nos 100 m²."), ("Perto do mar", "O vento e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as.")]),
+    "sesimbra": dict(nome="Sesimbra", freg=[], fatores=[("Obra feita no concelho", "Cobertura plana de 25 m² em Sesimbra, mostrada como exemplo do nosso trabalho. O valor mínimo por obra é de 2.000 € sem IVA."), ("Perto do mar", "O vento e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as.")]),
     "cascais": dict(nome="Cascais", freg=[], fatores=[("Prédios e condomínios", "Terraços de cobertura e garagens de condomínios."), ("Perto do mar", "O vento e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as.")]),
-    "oeiras": dict(nome="Oeiras", freg=[], fatores=[("Obra feita no concelho", "Terraço de 15 m² em Queijas, mostrado como exemplo do nosso trabalho. As obras que fazemos começam nos 100 m²."), ("Escritórios e condomínios", "Coberturas planas de edifícios de serviços e terraços de condomínios.")]),
-    "azambuja": dict(nome="Azambuja", em="na", freg=[], fatores=[("Armazéns e logística", "Coberturas planas de armazéns e pavilhões com grandes áreas junto à A1."), ("Moradias e quintas", "Terraços e anexos onde a área total passa facilmente dos 100 m².")]),
+    "oeiras": dict(nome="Oeiras", freg=[], fatores=[("Obra feita no concelho", "Terraço de 15 m² em Queijas, mostrado como exemplo do nosso trabalho. O valor mínimo por obra é de 2.000 € sem IVA."), ("Escritórios e condomínios", "Coberturas planas de edifícios de serviços e terraços de condomínios.")]),
+    "azambuja": dict(nome="Azambuja", em="na", freg=[], fatores=[("Armazéns e logística", "Coberturas planas de armazéns e pavilhões com grandes áreas junto à A1."), ("Moradias e quintas", "Terraços e anexos onde a área total pode ser grande.")]),
     "santarem": dict(nome="Santarém", freg=[], fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões agrícolas e industriais com grandes áreas."), ("Condomínios", "Terraços de cobertura de prédios.")]),
     "caldas-da-rainha": dict(nome="Caldas da Rainha", em="nas", freg=[], fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões com grandes áreas."), ("Chuva com vento", "No Oeste a chuva vem batida pelo vento e entra sobretudo por remates, platibandas e soleiras.")]),
     "obidos": dict(nome="Óbidos", em="em", freg=[], fatores=[("Hotelaria e moradias", "Terraços e coberturas planas de unidades hoteleiras e moradias com grandes áreas."), ("Chuva com vento", "No Oeste a chuva vem batida pelo vento e entra sobretudo por remates, platibandas e soleiras.")]),
@@ -409,9 +409,9 @@ for i, (slug, d) in enumerate(LOCAIS.items()):
     em = d.get("em", "em")  # "na Amadora", "no Cadaval"
     PAGINAS["impermeabilizacao-" + slug] = dict(
         titulo=f"Impermeabilização {em} {n}: Terraços e Coberturas | Lazar & Souza",
-        desc=f"Impermeabilização de coberturas planas, terraços e caves {em} {n} para construtoras, condomínios e empresas. Obras a partir de {MIN} m².",
+        desc=f"Impermeabilização de coberturas planas, terraços e caves {em} {n} para construtoras, condomínios e empresas. Sem área mínima.",
         eyebrow=f"IMPERMEABILIZAÇÃO · {n.upper()}", h1=f"Impermeabilização {em} {n}",
-        sub=f"Coberturas planas, terraços e caves {em} {n}, para construtoras, condomínios e empresas. Obras a partir de {MIN} m².",
+        sub=f"Coberturas planas, terraços e caves {em} {n}, para construtoras, condomínios e empresas. Sem área mínima.",
         sup=None, fotos=d.get("fotos", FOTOS_LOCAL[i % 3]), local=d,
         inclui=[(t, x) for t, x in d["fatores"]] + [("Preço por m² na hora", "Use a calculadora ou envie fotografias pelo WhatsApp.")],
         texto=[], precos=PRECOS_TELA[:3],
@@ -432,7 +432,7 @@ def figura(k):
 
 
 def minimo_span(t):
-    return e(t).replace(f"{MIN} m²", f'<span data-minimo-obra>{MIN}</span> m²')
+    return e(t)
 
 
 def og_img(chave):
@@ -473,7 +473,7 @@ def pagina(slug, p):
         local = fr
     precos = ""
     if com_fonte(p["precos"]):
-        precos = (f'<section class="h-sec soft" id="precos"><div class="wrap"><h2>Preços de referência por m²</h2><p class="h-lead">Material e mão de obra, para obras a partir de <span data-minimo-obra>{MIN}</span> m² com acesso fácil. Preços claros desde o primeiro contacto.</p>'
+        precos = (f'<section class="h-sec soft" id="precos"><div class="wrap"><h2>Preços de referência por m²</h2><p class="h-lead">Material e mão de obra, para obras com acesso fácil. Preços claros desde o primeiro contacto.</p>'
                   f'{tabela_precos(p["precos"])}<p class="calc-legal">Valores indicativos, não são orçamento. A calculadora junta os acréscimos e o desconto por área. Atualizado em {HOJE}.</p></div></section>')
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{minimo_span(a)}</p></details>" for q, a in p["faq"])
     links = "".join(f'<a href="{u}">{e(t)}</a>' for u, t in LINKS_SERV if u != f"/{slug}/")
@@ -481,7 +481,7 @@ def pagina(slug, p):
     ordem_precos_topo = p.get("precos_topo")
     corpo = (f'<section class="h-hero slim" id="pedido"><img src="/assets/hero-obra-terraco-1600.webp" srcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" sizes="100vw" alt="Terraço com tela asfáltica aplicada numa obra" width="1600" height="1200" fetchpriority="high">'
              f'<div class="wrap h-hero-in"><div><p class="h-crumbs"><a href="/">Início</a> › {e(p["h1"])}</p><p class="h-eyebrow">{e(p["eyebrow"])}</p><h1>{e(p["h1"])}</h1><p class="h-sub">{minimo_span(p["sub"])}</p>'
-             f'<ul class="h-chips"><li>Obras a partir de <span data-minimo-obra>{MIN}</span> m²</li><li>Preço claro por m²</li><li>Fotografias reais</li></ul>'
+             f'<ul class="h-chips"><li>Sem área mínima</li><li>Preço claro por m²</li><li>Fotografias reais</li></ul>'
              f'<p>Prefere falar? <a class="h-tel" href="tel:+351930446198" data-track="phone_hero">930 446 198</a> · Vinícius Nascimento</p>'
              + ('<p><a class="h-tel" href="/assets/apresentacao-lazar-souza.pdf" download>Descarregar apresentação (PDF, 4 páginas)</a></p>' if slug in ("empresas", "impermeabilizacao-condominios") else "")
              + f'</div>{calc}</div></section>\n')
@@ -502,7 +502,7 @@ def pagina(slug, p):
                   f'<p><a class="btn outline big" href="{e(mail)}" data-track="email_proposta_{slug}">Enviar por email com anexos</a></p>'
                   f'<h3>O que recebe</h3>{ul(d["recebe"])}<h3>Em obra</h3>{ul(d["obra"])}<p><a href="{d["guia"][0]}">{e(d["guia"][1])}</a></p>{dados}</div></section>\n')
     corpo += f'<section class="h-sec h-faq" id="faq"><div class="wrap narrow"><h2>Perguntas frequentes</h2>{faq}</div></section>\n'
-    corpo += (f'<section class="h-sec soft"><div class="wrap"><div class="h-cta"><div><h2>Tem uma obra a partir de <span data-minimo-obra>{MIN}</span> m²?</h2><p>Envie medidas e fotografias. Respondemos com preço por m² e total.</p></div>'
+    corpo += (f'<section class="h-sec soft"><div class="wrap"><div class="h-cta"><div><h2>Tem uma obra para orçamentar?</h2><p>Envie medidas e fotografias. Respondemos com preço por m² e total.</p></div>'
               f'<a class="btn whatsapp big wa-direct" data-placement="cta_final" href="{wa}" target="_blank" rel="noopener noreferrer">Pedir proposta pelo WhatsApp</a></div>'
               f'<h2 style="margin-top:28px;font-size:1.2rem">Outros serviços</h2><div class="h-links">{links}</div><h2 style="margin-top:20px;font-size:1.2rem">Zonas</h2><div class="h-links">{zonas}</div>{guias_obras()}</div></section>')
     modulo = '<script type="module" src="/calculadora/widget.mjs?v=20261207-semiva"></script>' if 'data-calc ' in calc or 'data-calc>' in calc else ""
@@ -545,7 +545,7 @@ def tabela_home():
     p = RAIZ / "index.html"
     s = p.read_text(encoding="utf-8")
     bloco = (f'<!-- precos-referencia:inicio -->\n<section class="h-sec soft" id="precos"><div class="wrap"><h2>Preços de referência por m²</h2>'
-             f'<p class="h-lead">Material e mão de obra, para obras a partir de <span data-minimo-obra>{MIN}</span> m² com acesso fácil. Preços claros desde o primeiro contacto.</p>'
+             f'<p class="h-lead">Material e mão de obra, para obras com acesso fácil. Preços claros desde o primeiro contacto.</p>'
              f'{tabela_precos(PRECOS_TERRACO[:3] + [("acesso", "escadas")])}'
              f'<p style="margin-top:14px"><a class="btn whatsapp big" href="/precos-impermeabilizacao/">Ver todos os preços</a></p></div></section>\n<!-- precos-referencia:fim -->')
     s = re.sub(r"<!-- precos-referencia:inicio -->.*?<!-- precos-referencia:fim -->", bloco, s, flags=re.S)
@@ -584,18 +584,18 @@ def llms():
     linhas = [f"- {linha(g, k)['descricao']}: {n0(faixa(g, k)[0])}–{n0(faixa(g, k)[1])} €/m² sem IVA" + (" (material e mão de obra)" if g == "material" else (" (sem material)" if g == "mo" else " (acréscimo)")) for g, k in com_fonte(PRECOS_TODOS)]
     txt = f"""# Lazar & Souza
 
-> Marca da {EMPRESA['denominacao']} (NIPC {EMPRESA['nipc']}, sede em {EMPRESA['localidade']}). Impermeabilização de coberturas planas, terraços, caves e paredes enterradas para construtoras, condomínios e empresas, em Portugal (até 150 km de Sobral de Monte Agraço e em todo o Algarve). Base em Sobral de Monte Agraço. Responsável: Vinícius Nascimento (5 anos de experiência). Obras a partir de {MIN} m².
+> Marca da {EMPRESA['denominacao']} (NIPC {EMPRESA['nipc']}, sede em {EMPRESA['localidade']}). Impermeabilização de coberturas planas, terraços, caves e paredes enterradas para construtoras, condomínios e empresas, em Portugal (até 150 km de Sobral de Monte Agraço e em todo o Algarve). Base em Sobral de Monte Agraço. Responsável: Vinícius Nascimento (5 anos de experiência). Sem área mínima.
 
 ## Factos
 - Serviços: coberturas planas, terraços, caves e paredes enterradas, aplicação de tela asfáltica (uma ou duas camadas), membranas líquidas e cimentícias, subempreitada para construtoras. Casas de banho: serviço à parte.
 - Não faz: pequenas reparações, telhados de telha ou inclinados, trabalhos em grande altura.
-- Mínimo de obra: {MIN} m² em coberturas e áreas planas.
+- Mínimo de obra: sem área mínima por enquanto; valor mínimo por obra de 2.000 € sem IVA.
 - Obras reais: Aroeira (mais de 3.000 m² de paredes enterradas, tela Imperalum), Vila Nova de Gaia (terraço sobre garagem, 440 m², duas camadas), Ericeira (terraço de cobertura, cerca de 200 m²).
 - Garantia: 8 anos nas obras de impermeabilização executadas.
 - IVA: {IVA_LONGO}
 - Contacto: +351 930 446 198 (telefone e WhatsApp), geral@lazarsouza.pt. Resposta em 8 a 24 horas.
 
-## Preços indicativos (atualizado em {HOJE}, obras a partir de {MIN} m², acesso fácil)
+## Preços indicativos (atualizado em {HOJE}, acesso fácil)
 """ + "\n".join(linhas) + f"""
 - Áreas maiores têm preço por m² ligeiramente mais baixo (a partir de 200 m², 500 m² e 1000 m²).
 
@@ -710,16 +710,16 @@ GUIAS = {
         faq=[("Posso aplicar membrana líquida sobre tela antiga?", "Depende do estado e da compatibilidade dos produtos. Se a tela antiga estiver descolada ou com bolhas, tem de ser removida."), ("Qual dura mais?", "Depende do produto, da espessura e da exposição. Compare as fichas técnicas dos sistemas propostos.")]),
     "quanto-custa-impermeabilizar-2026": dict(
         titulo="Quanto Custa Impermeabilizar uma Cobertura ou Terraço em 2026 | Lazar & Souza",
-        desc="Preço por m² para impermeabilizar coberturas planas e terraços em obras a partir de 100 m²: sem e com IVA, e o que faz o preço subir.",
+        desc="Preço por m² para impermeabilizar coberturas planas e terraços em obras: sem e com IVA, e o que faz o preço subir.",
         h1="Quanto custa impermeabilizar uma cobertura ou terraço em 2026", sup="terraco",
-        resumo="Em obras a partir de 100 m², o preço depende sobretudo do sistema (tela asfáltica em uma ou duas camadas, ou membrana líquida), do acesso e do estado da superfície. Aqui ficam os valores por m², sem e com IVA, e o que os faz mudar.",
-        secoes=[("Como lemos os preços", ["Os valores são por m², com material e mão de obra, para obras a partir de 100 m² com acesso fácil. Mostramos primeiro o preço sem IVA e depois com IVA a 23%.", "São valores de referência, não são orçamento. O valor final confirma-se depois de vermos a obra."]),
+        resumo="em obras, o preço depende sobretudo do sistema (tela asfáltica em uma ou duas camadas, ou membrana líquida), do acesso e do estado da superfície. Aqui ficam os valores por m², sem e com IVA, e o que os faz mudar.",
+        secoes=[("Como lemos os preços", ["Os valores são por m², com material e mão de obra, para obras com acesso fácil. Mostramos primeiro o preço sem IVA e depois com IVA a 23%.", "São valores de referência, não são orçamento. O valor final confirma-se depois de vermos a obra."]),
                 ("O que faz o preço subir", ["Acesso difícil: um prédio sem elevador obriga a subir o material à mão. Se for preciso andaime ou plataforma, avaliamos a segurança e os meios antes de dar qualquer preço.", "Remoção do sistema antigo: depende da quantidade de tela ou membrana, do contentor e dos meios, por isso é orçamentada à parte.", "Remates: tubos, claraboias, muretes e soleiras dão mais trabalho do que uma área aberta.", "Localização e urgência: fora do distrito de Lisboa pode haver deslocação, e uma infiltração ativa pode pedir diagnóstico antes da obra."]),
                 ("O que faz o preço descer", ["Obras maiores: o desconto por área é pequeno, porque a maior parte do custo é variável (tela e aplicação), mas existe a partir dos 200 m².", "Só mão de obra: se o material for fornecido pela empresa construtora ou pelo cliente, o preço por m² é bastante mais baixo."]),
                 ("Referência de mercado", ["Para ter um termo de comparação: o portal habitissimo.pt indica, para impermeabilização de terraços, uma média de cerca de 52,5 € por m², com valores entre 45 e 60 € por m² (consultado em 15/12/2026).", "É uma média geral de pedidos de orçamento. Ao comparar propostas, confirme sempre o sistema (uma ou duas camadas de tela), o que está incluído (remates, remoção do sistema antigo) e se o preço é com ou sem IVA."]),
                 ("Como pedir um valor mais exato", ["Use a calculadora do site, com a superfície, a área, a localização e para quem é a obra. Pode também enviar fotografias e medidas por WhatsApp para uma estimativa mais rápida."])],
         precos=[("material", "tela_1"), ("material", "tela_2"), ("material", "membrana_liquida"), ("acesso", "escadas")],
-        faq=[("O preço inclui IVA?", "A tabela mostra os dois valores: primeiro sem IVA e depois com IVA a 23%."), ("Há um valor mínimo por obra?", "Trabalhamos obras a partir de 100 m². Abaixo disso, não fazemos orçamento automático.")]),
+        faq=[("O preço inclui IVA?", "A tabela mostra os dois valores: primeiro sem IVA e depois com IVA a 23%."), ("Há um valor mínimo por obra?", "Sim: 2.000 € sem IVA por obra. Abaixo desse valor não fazemos orçamento automático.")]),
     "impermeabilizar-terraco-condominio": dict(
         titulo="Impermeabilizar o Terraço do Condomínio: Quem Paga e Como Aprovar",
         desc="O terraço de cobertura é parte comum do prédio. Quem paga a impermeabilização, como aprovar em assembleia e o que pedir nas propostas.",
@@ -743,7 +743,7 @@ GUIAS = {
         precos=[("material", "tela_2"), ("acesso", "escadas")],
         faq=[("A mancha pode aparecer longe do ponto onde a água entra?", "Pode. A água pode correr por baixo da impermeabilização ou pela laje antes de aparecer no teto. Por isso pedimos fotografias do teto e do terraço."),
              ("Pintar o teto resolve?", "Não. Se a água vem do terraço, a mancha volta enquanto a entrada de água não for corrigida."),
-             ("Fazem a reparação de só um canto do terraço?", f"Não fazemos pequenas reparações. Trabalhamos em terraços e coberturas a partir de {MIN} m².")]),
+             ("Fazem a reparação de só um canto do terraço?", f"Não fazemos pequenas reparações. Trabalhamos em terraços e coberturas, sem área mínima.")]),
     "rececao-obra-impermeabilizacao": dict(
         titulo="Receção da Obra de Impermeabilização: o que Verificar (Checklist)",
         desc="O que verificar no fim de uma obra de impermeabilização de terraço ou cobertura antes de a dar por concluída: remates, ralos, teste de alagamento e documentos.",
@@ -811,7 +811,7 @@ GUIAS.update({
                 ("Sinais de que é preciso renovar", ["Manchas no teto do último andar depois da chuva, bolhas ou tela descolada em várias zonas, ou reparações repetidas no mesmo sítio."]),
                 ("Cuidados", ["Não furar o terraço para fixar antenas, toldos ou equipamentos sem rematar a impermeabilização.", "Não usar ferramentas cortantes na limpeza."])],
         precos=[("material", "tela_2"), ("acesso", "escadas")],
-        faq=[("A limpeza dos ralos é connosco?", "Não fazemos manutenções pequenas. Fazemos a renovação da impermeabilização a partir de 100 m²."), ("Quem paga a renovação?", "Em regra os condóminos, na proporção da permilagem, porque o terraço de cobertura é parte comum. Veja o guia sobre o terraço do condomínio.")]),
+        faq=[("A limpeza dos ralos é connosco?", "Não fazemos manutenções pequenas. Fazemos a renovação da impermeabilização, sem área mínima."), ("Quem paga a renovação?", "Em regra os condóminos, na proporção da permilagem, porque o terraço de cobertura é parte comum. Veja o guia sobre o terraço do condomínio.")]),
 })
 
 
@@ -983,13 +983,13 @@ h2{{font-size:24px;margin:0 0 4px;color:#0a2340}}.lead{{color:#4a5e6f;margin:0 0
 <div class="logo">Lazar &amp; Souza</div>
 <h1>Impermeabilização de coberturas, terraços e caves para obras</h1>
 <p>Para construtoras, condomínios e empresas num raio de 150 km de Sobral de Monte Agraço e em todo o Algarve.</p>
-<div class="chips"><span>Obras a partir de {MIN} m²</span><span>De {MIN} a mais de 3.000 m²</span><span>Com material ou só execução</span><span>Preço claro por m²</span></div>
+<div class="chips"><span>Sem área mínima</span><span>Até mais de 3.000 m²</span><span>Com material ou só execução</span><span>Preço claro por m²</span></div>
 <div class="ct">Vinícius Nascimento · 5 anos de experiência<br><b>930 446 198</b> (telefone e WhatsApp)<br>geral@lazarsouza.pt · lazarsouza.pt</div></div></section>
-<section class="pg"><h2>O que fazemos</h2><p class="lead">Coberturas e áreas planas a partir de {MIN} m². Subempreitada ou obra completa.</p><div class="svs">{servh}</div>
-<div class="para"><div><b>Construtoras e empreiteiros</b>Subempreitada com material e mão de obra, ou só execução.</div><div><b>Condomínios e administrações</b>Proposta com preço por m² e total para a assembleia.</div><div><b>Empresas e armazéns</b>Coberturas planas de grande área.</div><div><b>Moradias com grandes áreas</b>Coberturas e terraços a partir de {MIN} m².</div></div>
+<section class="pg"><h2>O que fazemos</h2><p class="lead">Coberturas e áreas planas, sem área mínima. Subempreitada ou obra completa.</p><div class="svs">{servh}</div>
+<div class="para"><div><b>Construtoras e empreiteiros</b>Subempreitada com material e mão de obra, ou só execução.</div><div><b>Condomínios e administrações</b>Proposta com preço por m² e total para a assembleia.</div><div><b>Empresas e armazéns</b>Coberturas planas de grande área.</div><div><b>Moradias com grandes áreas</b>Coberturas e terraços, sem área mínima.</div></div>
 <p class="nao">Não fazemos pequenas reparações, telhados de telha nem trabalhos em grande altura.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
 <section class="pg"><h2>Obras reais</h2><p class="lead">Fotografias das nossas obras.</p>{obras}<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
-<section class="pg"><h2>Preços de referência por m²</h2><p class="lead">Material e mão de obra, obras a partir de {MIN} m² com acesso fácil. Preços claros desde o primeiro contacto. Áreas maiores têm preço por m² ligeiramente mais baixo.</p>
+<section class="pg"><h2>Preços de referência por m²</h2><p class="lead">Material e mão de obra, com acesso fácil. Preços claros desde o primeiro contacto. Áreas maiores têm preço por m² ligeiramente mais baixo.</p>
 {tabela_precos(PRECOS_TERRACO)}
 <p class="nota">Valores indicativos ({HOJE}); não são orçamento. {e(IVA_LONGO)} O valor final é confirmado depois de vermos a obra.</p>
 <h2 style="margin-top:14px">Como trabalhamos</h2><div class="passos"><div><b>1. Medições e fotografias</b>Planta, mapa de quantidades ou caderno de encargos.</div><div><b>2. Proposta</b>Solução, preço por m², total e o que está incluído.</div><div><b>3. Execução</b>Datas combinadas com o planeamento da obra.</div></div>
@@ -1036,7 +1036,7 @@ LEGAIS = [
         'Contacto: <a href="tel:+351930446198">930 446 198</a> (chamada para a rede móvel nacional, telefone e WhatsApp) · <a href="mailto:geral@lazarsouza.pt">geral@lazarsouza.pt</a>.']),
     ("Preços, estimativas e propostas", [
         "Os preços do site e da calculadora são estimativas indicativas por m². Não são uma proposta nem um orçamento vinculativo. O valor, os trabalhos incluídos, o prazo, as condições de pagamento e os impostos aplicáveis são definidos na proposta escrita para cada obra, depois de vermos fotografias ou a obra.",
-        f"Trabalhamos em coberturas, terraços e outras áreas planas a partir de {MIN} m². Não fazemos pequenas reparações, telhados de telha ou inclinados, nem trabalhos em grande altura.",
+        f"Trabalhamos em coberturas, terraços e outras áreas planas, sem área mínima. Não fazemos pequenas reparações, telhados de telha ou inclinados, nem trabalhos em grande altura.",
         "IVA: aplicamos a taxa legal (23%, ou 6% nas obras de habitação em que a lei o permite)."]),
     ("Fotografias e informação técnica", [
         "As fotografias mostram obras reais. A solução para cada obra depende da avaliação da superfície, dos remates e do sistema existente; as imagens e os textos não substituem essa avaliação."]),
@@ -1084,7 +1084,7 @@ def pagina_sobre():
         foto = f'<img src="/assets/{img}" alt="{e(nome)}" width="720" height="900" loading="lazy">' if img else ""
         estilo = "" if img else ' style="grid-template-columns:1fr"'
         equipa += f'<div class="h-resp"{estilo}>{foto}<div><h3>{e(nome)}</h3><p class="h-lead"><strong>{e(funcao)}.</strong> {e(txt)}</p></div></div>'
-    fazemos = [f"Coberturas planas, terraços e outras áreas planas a partir de {MIN} m², incluindo terraços sobre garagens e coberturas de armazéns e pavilhões.",
+    fazemos = [f"Coberturas planas, terraços e outras áreas planas, sem área mínima, incluindo terraços sobre garagens e coberturas de armazéns e pavilhões.",
                "Caves e paredes enterradas em obra nova, antes do aterro.",
                "Tela asfáltica (uma ou duas camadas, com acabamento mineral quando fica à vista) e membranas líquidas.",
                "Obra completa (material e mão de obra) ou só execução, em subempreitada para construtoras."]
@@ -1154,7 +1154,7 @@ def gerar_legais():
                                            "Quem somos, como funcionam os preços e as propostas, reclamações e litígios de consumo.", "Informações legais e contactos", LEGAIS),
         "telhados": pagina_texto("telhados", "Telhados de Telha: Não Fazemos | Lazar & Souza",
                                  "Não fazemos telhados de telha ou inclinados. Fazemos impermeabilização de coberturas planas, terraços e caves.", "Telhados de telha: não fazemos",
-                                 [("O que fazemos", ['Impermeabilização de <a href="/coberturas-planas/">coberturas planas</a>, <a href="/terracos/">terraços</a> e <a href="/paredes/">caves e paredes enterradas</a>, a partir de ' + f"{MIN} m²."]),
+                                 [("O que fazemos", ['Impermeabilização de <a href="/coberturas-planas/">coberturas planas</a>, <a href="/terracos/">terraços</a> e <a href="/paredes/">caves e paredes enterradas</a>, sem área mínima.']),
                                   ("O que não fazemos", ["Telhados de telha ou inclinados, trabalhos em grande altura e pequenas reparações."])],
                                  canonical=f"{SITE}/coberturas-planas/", extra_head='<meta http-equiv="refresh" content="4;url=/coberturas-planas/">',
                                  aviso='<p class="h-resumo">Esta página antiga mudou. Vai ser encaminhado para <a href="/coberturas-planas/">coberturas planas</a> em poucos segundos.</p>'),
