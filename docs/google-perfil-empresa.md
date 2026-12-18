@@ -15,7 +15,7 @@ Regras confirmadas nas páginas de ajuda da Google (ver Fontes). Não inventar f
 - 10 fotografias reais carregadas; 3 cópias exatas eliminadas. Falta apagar as 2 versões antigas do terraço com clarabóia quando as novas saírem de «Pending».
 - Link para pedir avaliações: https://g.page/r/CSxqX6SG4QDvEBM/review (já no rodapé do site).
 - (24-11-2026) Endereço curto para pedir avaliações: **https://lazarsouza.pt/avaliar/** (leva ao formulário do Google). Código QR pronto a imprimir em `assets/qr-avaliar.png` (propostas, faturas, cartões). Se o link do Google mudar, muda-se só `REVIEW_URL` em `scripts/gerar_paginas.py`; os QR impressos continuam a funcionar.
-- **Descrição a corrigir:** a descrição colocada de manhã não refere o mínimo de 100 m² nem a falta de pequenas reparações. Substituir pela descrição da secção 2.
+- **Descrição a corrigir:** a descrição do perfil deve seguir a secção 2 (sem mínimo de m², decisão de 16-12-2026; sem pequenas reparações).
 - Ponto de partida (relatório Google de outubro de 2026): 67 visualizações, 1 visita ao site, 0 chamadas.
 
 ## 1. Dados base (copiar exatamente)
@@ -34,13 +34,13 @@ Regras confirmadas nas páginas de ajuda da Google (ver Fontes). Não inventar f
 
 ## 2. Descrição (pronta a colar, 750 caracteres no máximo)
 
-> Lazar & Souza é o serviço de impermeabilização de Vinícius Nascimento, com base em Sobral de Monte Agraço e 5 anos de experiência. Impermeabilizamos coberturas planas, terraços, varandas, caves, garagens e paredes enterradas, com tela asfáltica, membranas líquidas e cimentícias. Trabalhamos num raio de 150 km de Sobral de Monte Agraço, em coberturas e áreas planas a partir de 100 m². Não fazemos pequenas reparações nem telhados de telha. Casas de banho são um serviço à parte, orçamentado após avaliação. Também trabalhamos com empreiteiros. Envie fotografias pelo WhatsApp para uma primeira avaliação ou calcule um preço indicativo, com IVA, no nosso site.
+> Lazar & Souza é o serviço de impermeabilização de Vinícius Nascimento, com base em Sobral de Monte Agraço e 5 anos de experiência. Impermeabilizamos coberturas planas, terraços, varandas, caves, garagens e paredes enterradas, com tela asfáltica, membranas líquidas e cimentícias. Trabalhamos num raio de 150 km de Sobral de Monte Agraço, em coberturas e áreas planas. Não fazemos pequenas reparações nem telhados de telha. Casas de banho são um serviço à parte, orçamentado após avaliação. Também trabalhamos com empreiteiros. Envie fotografias pelo WhatsApp para uma primeira avaliação ou calcule um preço indicativo, com IVA, no nosso site.
 
 ## 3. Serviços (um por linha, com a descrição curta)
 
 | Serviço | Descrição |
 |---|---|
-| Impermeabilização de coberturas planas | Tela asfáltica ou membrana líquida, a partir de 100 m² |
+| Impermeabilização de coberturas planas | Tela asfáltica ou membrana líquida |
 | Impermeabilização de terraços | Com ou sem remoção do sistema antigo, ralos e remates incluídos na avaliação |
 | Impermeabilização de varandas | Áreas planas; várias zonas da mesma morada somam-se para o mínimo |
 | Impermeabilização de caves e paredes enterradas | Avaliação da origem da água antes da solução |
