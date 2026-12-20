@@ -219,3 +219,4 @@
 .h-faixa li>span{display:block;margin-top:6px;color:#d9d2c0;font-size:.95rem}
 .h-faixa li b span{display:inline;margin:0;color:inherit;font-size:inherit}
 .h-faixa .wrap>a.btn{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;margin:0 auto;min-height:52px;padding:0 28px}
+#precos+.h-calcbar{margin-top:0;padding-top:28px}
