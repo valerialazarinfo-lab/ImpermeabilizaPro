@@ -206,3 +206,9 @@ Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (n
 - Desenhos SVG próprios em `scripts/diagramas.py` (cobertura, terraço com pavimento, parede enterrada), com camadas numeradas, tabela «camada / para que serve» e 5 passos com «Porquê».
 - Página nova `/como-e-feita-a-obra/`, bloco na home, blocos nas páginas de coberturas planas, terraços, paredes, tela asfáltica e terraço sobre garagem, e 2 páginas novas no PDF (agora 6 páginas).
 - Só conteúdo que o site já afirma. Esquemas ilustrativos, sem escala. A validar com o Vinícius: remates na parede, pendentes, teste de alagamento («pode fazer-se»).
+
+## 2026-12-20 (tarde): desenhos 3D premium e composição
+- Cortes 3D isométricos próprios (`scripts/diagramas.py`): camadas descascadas, texturas, números e lista «para que serve». Substituem os esquemas 2D, que a Valeria considerou pouco profissionais.
+- Fotografia do Vinícius retirada do site (parecia gerada e a camisola mostrava a marca antiga). Em `/sobre-nos/` e na home passou a cartão de contacto com iniciais. Só voltar a pôr fotografia real.
+- «sem área mínima» retirado dos textos públicos (decisão de 16-12-2026: não anunciar mínimo).
+- Composição: secções mais compactas, conteúdo alinhado, obras e particulares sem vazios.

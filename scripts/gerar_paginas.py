@@ -167,7 +167,7 @@ PAGINAS = {
     "terracos": dict(
         corte="terraco",
         titulo="Impermeabilização de Terraços: Preço por m² | Lazar & Souza",
-        desc=f"Impermeabilização de terraços de cobertura, sobre garagens e de condomínios. Tela asfáltica ou membrana líquida, sem área mínima. Preço por m² na hora.",
+        desc=f"Impermeabilização de terraços de cobertura, sobre garagens e de condomínios. Tela asfáltica ou membrana líquida. Preço por m² na hora.",
         eyebrow="TERRAÇOS", h1="Impermeabilização de terraços",
         sub="Terraços de cobertura, sobre garagens e de condomínios. Com ou sem remoção do sistema antigo.",
         sup="terraco", fotos=["gaia_caso", "ericeira", "terraco_grua", "terraco_claraboia", "terraco_passadico", "murete"],
@@ -272,14 +272,14 @@ PAGINAS = {
         wa="Olá, gostaria de uma proposta para impermeabilizar a cobertura plana de um armazém/pavilhão. Tem cerca de [m²] e fica em [localidade]."),
     "reparacao-infiltracoes": dict(
         titulo="Infiltrações em Coberturas e Terraços | Lazar & Souza",
-        desc=f"Infiltrações em coberturas planas e terraços de prédios, armazéns e condomínios: renovação completa da impermeabilização, sem área mínima.",
+        desc=f"Infiltrações em coberturas planas e terraços de prédios, armazéns e condomínios: renovação completa da impermeabilização.",
         eyebrow="INFILTRAÇÕES", h1="Infiltrações em coberturas e terraços",
-        sub=f"Quando a impermeabilização já não protege, renovamos o sistema inteiro. Não fazemos pequenas reparações pontuais: trabalhamos, sem área mínima.",
+        sub=f"Quando a impermeabilização já não protege, renovamos o sistema inteiro. Não fazemos pequenas reparações pontuais.",
         sup="cobertura_plana", fotos=["terraco_passadico", "gaia_remate", "cobertura_ralo"],
         inclui=[("Diagnóstico por fotografias", "Ralos, juntas, remates e estado da tela."), ("Remoção do sistema antigo", "Quando já não adere ou tem várias camadas."),
                 ("Nova impermeabilização", "Tela ou membrana em toda a área."), ("Remates", "Onde a água entra mais vezes.")],
         texto=["Uma mancha no teto raramente está por baixo do ponto onde a água entra. Por isso, em coberturas com vários anos, remendar costuma adiar o problema: renovar a impermeabilização em toda a área resolve-o."],
-        precos=PRECOS_TELA[:4], faq=[("Fazem reparações pequenas?", f"Não. Fazemos a renovação da impermeabilização em coberturas e áreas planas, sem área mínima."), FAQ_IVA, FAQ_ZONA],
+        precos=PRECOS_TELA[:4], faq=[("Fazem reparações pequenas?", f"Não. Fazemos a renovação da impermeabilização em coberturas e áreas planas."), FAQ_IVA, FAQ_ZONA],
         servico="Renovação de impermeabilização com infiltrações", oferta=("material", "tela_2")),
     "humidade-parede-exterior": dict(
         titulo="Humidade em Paredes Exteriores e Enterradas | Lazar & Souza",
@@ -457,9 +457,9 @@ def og_img(chave):
 
 # ---------------------------------------------------------------- «Como é feita a obra» (desenhos em corte, scripts/diagramas.py)
 COMO_TITULOS = {
-    "cobertura": ("Cobertura plana, em corte", "Do suporte ao acabamento, camada a camada. Os números do desenho são os da tabela."),
-    "terraco": ("Terraço com pavimento, em corte", "Num terraço transitável, a tela fica protegida por pavimento ou proteção pesada."),
-    "parede": ("Parede enterrada, em corte", "A impermeabilização fica do lado do terreno, protegida antes do aterro."),
+    "cobertura": ("Camada a camada", "Do suporte ao acabamento. Os números do desenho são os da lista."),
+    "terraco": ("Camada a camada", "Num terraço transitável, a tela fica protegida por pavimento ou proteção pesada."),
+    "parede": ("Camada a camada", "A impermeabilização fica do lado do terreno, protegida antes do aterro."),
 }
 
 
@@ -596,7 +596,7 @@ def pagina(slug, p):
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261215-calc3">
-<link rel="stylesheet" href="/assets/b2b.css?v=20261220-como3">
+<link rel="stylesheet" href="/assets/b2b.css?v=20261220-premium3d3">
 <script type="application/ld+json">{json.dumps(serv, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
@@ -815,7 +815,7 @@ GUIAS = {
         precos=[("material", "tela_2"), ("acesso", "escadas")],
         faq=[("A mancha pode aparecer longe do ponto onde a água entra?", "Pode. A água pode correr por baixo da impermeabilização ou pela laje antes de aparecer no teto. Por isso pedimos fotografias do teto e do terraço."),
              ("Pintar o teto resolve?", "Não. Se a água vem do terraço, a mancha volta enquanto a entrada de água não for corrigida."),
-             ("Fazem a reparação de só um canto do terraço?", f"Não fazemos pequenas reparações. Trabalhamos em terraços e coberturas, sem área mínima.")]),
+             ("Fazem a reparação de só um canto do terraço?", f"Não fazemos pequenas reparações. Trabalhamos em terraços e coberturas.")]),
     "rececao-obra-impermeabilizacao": dict(
         titulo="Receção da Obra de Impermeabilização: o que Verificar (Checklist)",
         desc="O que verificar no fim de uma obra de impermeabilização de terraço ou cobertura antes de a dar por concluída: remates, ralos, teste de alagamento e documentos.",
@@ -883,7 +883,7 @@ GUIAS.update({
                 ("Sinais de que é preciso renovar", ["Manchas no teto do último andar depois da chuva, bolhas ou tela descolada em várias zonas, ou reparações repetidas no mesmo sítio."]),
                 ("Cuidados", ["Não furar o terraço para fixar antenas, toldos ou equipamentos sem rematar a impermeabilização.", "Não usar ferramentas cortantes na limpeza."])],
         precos=[("material", "tela_2"), ("acesso", "escadas")],
-        faq=[("A limpeza dos ralos é connosco?", "Não fazemos manutenções pequenas. Fazemos a renovação da impermeabilização, sem área mínima."), ("Quem paga a renovação?", "Em regra os condóminos, na proporção da permilagem, porque o terraço de cobertura é parte comum. Veja o guia sobre o terraço do condomínio.")]),
+        faq=[("A limpeza dos ralos é connosco?", "Não fazemos manutenções pequenas. Fazemos a renovação da impermeabilização."), ("Quem paga a renovação?", "Em regra os condóminos, na proporção da permilagem, porque o terraço de cobertura é parte comum. Veja o guia sobre o terraço do condomínio.")]),
 })
 
 
@@ -1002,7 +1002,7 @@ def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large"
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261215-calc3">
-<link rel="stylesheet" href="/assets/b2b.css?v=20261220-como3">
+<link rel="stylesheet" href="/assets/b2b.css?v=20261220-premium3d3">
 {"".join(f'<script type="application/ld+json">{json.dumps(l, ensure_ascii=False)}</script>' for l in lds)}
 </head>
 <body class="pagina-b2b">
@@ -1044,11 +1044,11 @@ h2{{font-size:24px;margin:0 0 4px;color:#0a2340}}.lead{{color:#4a5e6f;margin:0 0
 .svs{{display:grid;grid-template-columns:1fr 1fr;gap:10px}}.sv{{border:1px solid #dce4eb;border-radius:10px;overflow:hidden;font-size:12px}}.sv img{{width:100%;height:38mm;object-fit:cover;display:block}}.sv b{{display:block;padding:7px 9px 0;font-size:14px}}.sv span{{display:block;padding:2px 9px 9px;color:#4a5e6f}}
 .para{{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;font-size:12px}}.para div{{border-left:4px solid #0c7357;background:#f3f6f9;padding:8px 10px}}.para b{{display:block;font-size:13px}}
 .nao{{margin-top:12px;font-size:12px;color:#4a5e6f}}
-.ob{{display:grid;grid-template-columns:78mm 1fr;gap:10px;margin-bottom:10px;border:1px solid #dce4eb;border-radius:10px;overflow:hidden}}.ob img{{width:100%;height:50mm;object-fit:cover;display:block}}.ob h3{{font-size:15px;margin:8px 0 4px}}
+.ob{{display:grid;grid-template-columns:78mm 1fr;gap:10px;margin-bottom:10px;border:1px solid #dce4eb;border-radius:10px;overflow:hidden}}.ob img{{width:100%;height:44mm;object-fit:cover;display:block}}.ob h3{{font-size:15px;margin:8px 0 4px}}
 .ob table{{font-size:11.5px;border-collapse:collapse}}.ob th{{text-align:left;color:#4a5e6f;padding:2px 8px 2px 0;font-weight:600}}.ob td{{padding:2px 0}}
 .price-table{{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}}.price-table th,.price-table td{{padding:7px 8px;border-bottom:1px solid #e1e8ee;text-align:left}}.price-table thead th{{background:#0a2340;color:#fff}}.price-table small{{display:block;color:#5b6d7c;font-weight:400}}.sr-only{{display:none}}
 .passos{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;margin-top:10px}}.passos div{{background:#f3f6f9;border-radius:8px;padding:9px}}.passos b{{display:block;font-size:13px}}
-.corte svg{{width:100%;height:auto;display:block}}.corte{{margin:6px 0 8px}}.h-legenda{{font-size:11px}}.h-legenda td,.h-legenda th{{padding:4px 6px}}.h-num{{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#b8923a;color:#fff;font-weight:800;font-size:11px}}.pas5{{display:grid;gap:6px;font-size:12px}}.pas5 div{{background:#f3f6f9;border-radius:8px;padding:7px 10px}}.pas5 b{{display:block;font-size:13px}}.pas5 em{{display:block;color:#0c7357;font-style:normal;font-size:11.5px;margin-top:2px}}
+.corte svg{{width:100%;height:auto;display:block;border-radius:12px}}.corte{{margin:6px 0 10px}}.corte.peq{{width:74%;margin:4px auto 8px}}.h-leg{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;font-size:11px}}.h-leg li{{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start}}.h-leg b{{display:block;color:#0a2340;font-size:11.5px}}.h-leg span:not(.h-num){{color:#4a5866;line-height:1.35}}.h-num{{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#c49a3c;color:#fff;font-weight:800;font-size:11.5px}}.pas5{{display:grid;gap:6px;font-size:12px}}.pas5 div{{background:#f3f6f9;border-radius:8px;padding:7px 10px}}.pas5 b{{display:block;font-size:13px}}.pas5 em{{display:block;color:#0c7357;font-style:normal;font-size:11.5px;margin-top:2px}}
 .nota{{font-size:10.5px;color:#5b6d7c;line-height:1.45}}
 .rod{{position:absolute;left:15mm;right:15mm;bottom:10mm;display:flex;justify-content:space-between;font-size:10.5px;color:#5b6d7c;border-top:1px solid #e1e8ee;padding-top:6px}}
 .fim{{background:#0a2340;color:#fff;border-radius:12px;padding:14px 16px;margin-top:14px}}.fim b{{font-size:18px}}
@@ -1065,8 +1065,8 @@ h2{{font-size:24px;margin:0 0 4px;color:#0a2340}}.lead{{color:#4a5e6f;margin:0 0
 <section class="pg"><h2>Obras reais</h2><p class="lead">Obras para construtoras, condomínios e particulares.</p>{obras}<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
 <section class="pg"><h2>Como é feita a obra</h2><p class="lead">Cobertura plana em corte: o que se aplica, por que ordem e porquê.</p><div class="corte">{diagramas.svg("cobertura")}</div>{diagramas.legenda(diagramas.LEG_COBERTURA)}
 <p class="nota">Esquema ilustrativo, sem escala: as espessuras estão exageradas para se verem.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
-<section class="pg"><h2>Em cinco passos, e porquê</h2><div class="pas5">{pdf_passos}</div><h2 style="margin-top:14px;font-size:20px">Parede enterrada, em corte</h2><div class="corte">{diagramas.svg("parede")}</div>
-<p class="nota">A impermeabilização fica do lado do terreno, protegida antes do aterro. Em terrenos com água, a drenagem é definida no projeto.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
+<section class="pg"><h2>Em cinco passos, e porquê</h2><div class="pas5">{pdf_passos}</div><h2 style="margin-top:14px;font-size:20px">Parede enterrada, em corte</h2><div class="corte peq">{diagramas.svg("parede")}</div>
+{diagramas.legenda(diagramas.LEG_PAREDE)}<p class="nota">Esquema ilustrativo, sem escala. Em terrenos com água, a drenagem é definida no projeto.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
 <section class="pg"><h2>Preços de referência por m²</h2><p class="lead">Material e mão de obra, com acesso fácil. Preços claros desde o primeiro contacto. Áreas maiores têm preço por m² ligeiramente mais baixo.</p>
 {tabela_precos(PRECOS_TERRACO)}
 <p class="nota">Valores indicativos ({HOJE}); não são orçamento. {e(IVA_LONGO)} O valor final é confirmado depois de vermos a obra.</p>
@@ -1114,7 +1114,7 @@ LEGAIS = [
         'Contacto: <a href="tel:+351930446198">930 446 198</a> (chamada para a rede móvel nacional, telefone e WhatsApp) · <a href="mailto:geral@lazarsouza.pt">geral@lazarsouza.pt</a>.']),
     ("Preços, estimativas e propostas", [
         "Os preços do site e da calculadora são estimativas indicativas por m². Não são uma proposta nem um orçamento vinculativo. O valor, os trabalhos incluídos, o prazo, as condições de pagamento e os impostos aplicáveis são definidos na proposta escrita para cada obra, depois de vermos fotografias ou a obra.",
-        f"Trabalhamos em coberturas, terraços e outras áreas planas, sem área mínima. Não fazemos pequenas reparações, telhados de telha ou inclinados, nem trabalhos em grande altura.",
+        f"Trabalhamos em coberturas, terraços e outras áreas planas. Não fazemos pequenas reparações, telhados de telha ou inclinados, nem trabalhos em grande altura.",
         "IVA: aplicamos a taxa legal (23%, ou 6% nas obras de habitação em que a lei o permite)."]),
     ("Fotografias e informação técnica", [
         "As fotografias mostram obras reais. A solução para cada obra depende da avaliação da superfície, dos remates e do sistema existente; as imagens e os textos não substituem essa avaliação."]),
@@ -1159,10 +1159,11 @@ def pagina_sobre():
                 "5 anos de experiência em impermeabilização. É quem faz a obra e quem fala consigo: pode ligar ou escrever-lhe diretamente.", "vinicius-nascimento-v2.webp")] + list(SOBRE["equipa_extra"])
     equipa = ""
     for nome, funcao, txt, img in pessoas:
-        foto = f'<img src="/assets/{img}" alt="{e(nome)}" width="720" height="900" loading="lazy">' if img else ""
-        estilo = "" if img else ' style="grid-template-columns:1fr"'
-        equipa += f'<div class="h-resp"{estilo}>{foto}<div><h3>{e(nome)}</h3><p class="h-lead"><strong>{e(funcao)}.</strong> {e(txt)}</p></div></div>'
-    fazemos = [f"Coberturas planas, terraços e outras áreas planas, sem área mínima, incluindo terraços sobre garagens e coberturas de armazéns e pavilhões.",
+        ini = "".join(w[0] for w in nome.split()[:2]).upper()
+        equipa += (f'<div class="h-resp"><div class="h-mono" aria-hidden="true">{e(ini)}</div><div><h3>{e(nome)}</h3><p class="h-cargo">{e(funcao)}</p><p class="h-lead">{e(txt)}</p>'
+                   '<p><a class="btn whatsapp wa-direct" data-placement="sobre_equipa" href="https://wa.me/351930446198" target="_blank" rel="noopener noreferrer">WhatsApp</a> '
+                   '<a class="btn outline" href="tel:+351930446198" data-track="phone_sobre_equipa">930 446 198</a></p></div></div>')
+    fazemos = [f"Coberturas planas, terraços e outras áreas planas, incluindo terraços sobre garagens e coberturas de armazéns e pavilhões.",
                "Paredes enterradas em obra nova, antes do aterro.",
                "Tela asfáltica (uma ou duas camadas, com acabamento mineral quando fica à vista) e membranas líquidas.",
                "Obra completa (material e mão de obra) ou só execução, em subempreitada para construtoras."]
@@ -1176,8 +1177,8 @@ def pagina_sobre():
              f'<div class="wrap"><p class="h-crumbs"><a href="/">Início</a> › Sobre nós</p><h1>Sobre nós</h1><p class="h-sub">Impermeabilização de coberturas planas, terraços e paredes para construtoras, condomínios, empresas e particulares.</p></div></section>'
              f'<section class="h-sec"><div class="wrap narrow h-artigo"><h2>Quem somos</h2><p>{quem}</p>{cred}</div></section>'
              f'<section class="h-sec soft"><div class="wrap narrow"><h2>Quem faz a obra</h2>{equipa}</div></section>'
-             f'<section class="h-sec"><div class="wrap narrow h-artigo"><h2>O que fazemos</h2>{lista(fazemos)}<h2>O que não fazemos</h2>{lista(nao_fazemos)}'
-             f'<h2>Garantia</h2><p>5 anos de garantia nas obras de impermeabilização que executamos.</p><h2>Onde trabalhamos</h2><p>Fazemos obras em Lisboa e Grande Lisboa, Margem Sul, Oeste, Santarém e Ribatejo, e em todo o Algarve. Mais longe, só mediante confirmação.</p></div></section>'
+             f'<section class="h-sec"><div class="wrap h-artigo h-dois"><div><h2>O que fazemos</h2>{lista(fazemos)}</div><div><h2>O que não fazemos</h2>{lista(nao_fazemos)}</div>'
+             f'<div><h2>Garantia</h2><p>5 anos de garantia nas obras de impermeabilização que executamos.</p></div><div><h2>Onde trabalhamos</h2><p>Fazemos obras em Lisboa e Grande Lisboa, Margem Sul, Oeste, Santarém e Ribatejo, e em todo o Algarve. Mais longe, só mediante confirmação.</p></div></div></section>'
              '<section class="h-sec soft"><div class="wrap"><h2>Como trabalhamos</h2><ol class="h-passos"><li><strong>Envie medidas e fotografias</strong>Pelo WhatsApp ou email: área, localização e, se tiver, planta ou caderno de encargos.</li>'
              '<li><strong>Receba a proposta</strong>Solução, preço por m² e total, e o que está incluído.</li><li><strong>Execução</strong>Combinamos datas com a obra e acompanhamos até ao fim.</li></ol></div></section>'
              + (f'<section class="h-sec"><div class="wrap"><h2>Algumas obras</h2><div class="h-servicos h-servicos-3">{cards}</div><p style="margin-top:16px"><a href="/obras/">Ver todas as obras</a></p></div></section>' if cards else "")
@@ -1187,7 +1188,7 @@ def pagina_sobre():
              '<p class="calc-legal">O WhatsApp abre com a mensagem preenchida; só nos chega quando carregar em Enviar.</p></div></section>')
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Sobre nós", "item": url}]}
     sobre = {"@context": "https://schema.org", "@type": "AboutPage", "name": "Sobre nós", "url": url, "inLanguage": "pt-PT", "about": {"@id": NEGOCIO_ID},
-             "mentions": [{"@type": "Person", "name": "Vinícius Nascimento", "jobTitle": "Sócio-gerente, direção técnica", "worksFor": {"@id": NEGOCIO_ID}, "image": f"{SITE}/assets/vinicius-nascimento-v2.webp"}]}
+             "mentions": [{"@type": "Person", "name": "Vinícius Nascimento", "jobTitle": "Sócio-gerente, direção técnica", "worksFor": {"@id": NEGOCIO_ID}}]}
     return (cabeca("Sobre Nós: Quem Faz a Sua Impermeabilização | Lazar & Souza",
                    "Quem somos, o que fazemos e o que não fazemos: impermeabilização de coberturas planas, terraços e paredes para construtoras, condomínios e empresas.", url, [crumbs, sobre])
             + f"<main id=\"conteudo\">\n{corpo}\n</main>\n<footer></footer>\n</body>\n</html>\n")
@@ -1232,7 +1233,7 @@ def gerar_legais():
                                            "Quem somos, como funcionam os preços e as propostas, reclamações e litígios de consumo.", "Informações legais e contactos", LEGAIS),
         "telhados": pagina_texto("telhados", "Telhados de Telha: Não Fazemos | Lazar & Souza",
                                  "Não fazemos telhados de telha ou inclinados. Fazemos impermeabilização de coberturas planas, terraços e paredes.", "Telhados de telha: não fazemos",
-                                 [("O que fazemos", ['Impermeabilização de <a href="/coberturas-planas/">coberturas planas</a>, <a href="/terracos/">terraços</a> e <a href="/paredes/">paredes enterradas</a>, sem área mínima.']),
+                                 [("O que fazemos", ['Impermeabilização de <a href="/coberturas-planas/">coberturas planas</a>, <a href="/terracos/">terraços</a> e <a href="/paredes/">paredes enterradas</a>.']),
                                   ("O que não fazemos", ["Telhados de telha ou inclinados, trabalhos em grande altura e pequenas reparações."])],
                                  canonical=f"{SITE}/coberturas-planas/", extra_head='<meta http-equiv="refresh" content="4;url=/coberturas-planas/">',
                                  aviso='<p class="h-resumo">Esta página antiga mudou. Vai ser encaminhado para <a href="/coberturas-planas/">coberturas planas</a> em poucos segundos.</p>'),
