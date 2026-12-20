@@ -192,3 +192,11 @@ Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (n
 - A responsável pediu para tirar o mínimo de 100 m² «por enquanto». `minimo_obra_m2` passa a 1 em `calculadora/precos.csv` (mecanismo mantido, fácil de repor com `scripts/definir_minimo_obra.py <m²>`) e os textos do site deixam de falar em 100 m².
 - Mantém-se o valor mínimo por obra de 2.000 € sem IVA (a calculadora não dá preço abaixo disso, ou seja, em obras abaixo de cerca de 80 m²) e o «não fazemos pequenas reparações pontuais».
 - Atenção: a tabela de preços por m² foi calculada para obras de 100 m² ou mais. Em obras pequenas o custo real por m² é mais alto; confirmar com a conversa de custos antes de baixar o valor mínimo de 2.000 €.
+
+## 2026-12-20: topo da home, preços médios, garantia e zona (pedido da Valeria)
+- Garantia passa de 8 para 5 anos em todo o site, no PDF, no llms.txt e nos dados estruturados.
+- Zona: deixa de se citar Sobral de Monte Agraço e o raio de 150 km. Texto: Lisboa e Grande Lisboa, Margem Sul, Oeste, Santarém e Ribatejo, e todo o Algarve. A sede continua só nos dados legais.
+- Topo da home sem «sem área mínima» repetido, sem «até mais de 3.000 m²», sem «fotografias nossas» e sem contar as avaliações. A tabela de preços médios sobe para logo a seguir ao topo, com botão para a calculadora.
+- Preço médio publicado: tela asfáltica 1 camada 15–20 €/m², 2 camadas 20–35 €/m² (`PUBLICO` em `scripts/gerar_paginas.py`). As restantes linhas (membrana líquida, acessos) saem da tabela da home até haver valores. A calculadora continua a usar o CSV: em 2 camadas dá 35–38 €/m² por defeito, acima do intervalo publicado. Por decidir com a conversa de custos.
+- «Caves» deixa de ser usado nos textos (passa a «paredes enterradas»). O endereço /paredes/ mantém-se.
+- Clientes particulares: nova secção na home (Queijas e Sesimbra) e «Cliente: Particular» nas fichas das obras. Fotos diferentes em Coberturas planas (Sesimbra) e Terraços (Queijas).
