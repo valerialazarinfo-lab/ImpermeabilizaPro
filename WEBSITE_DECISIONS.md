@@ -200,3 +200,9 @@ Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (n
 - Preço médio publicado: tela asfáltica 1 camada 15–20 €/m², 2 camadas 20–35 €/m² (`PUBLICO` em `scripts/gerar_paginas.py`). As restantes linhas (membrana líquida, acessos) saem da tabela da home até haver valores. A calculadora continua a usar o CSV: em 2 camadas dá 35–38 €/m² por defeito, acima do intervalo publicado. Por decidir com a conversa de custos.
 - «Caves» deixa de ser usado nos textos (passa a «paredes enterradas»). O endereço /paredes/ mantém-se.
 - Clientes particulares: nova secção na home (Queijas e Sesimbra) e «Cliente: Particular» nas fichas das obras. Fotos diferentes em Coberturas planas (Sesimbra) e Terraços (Queijas).
+
+## 2026-12-20: «Como é feita a obra» (didática com desenhos)
+- Pedido da Valeria, inspirado na didática de um catálogo de fabricante: mostrar com desenhos como a tela é aplicada, sem detalhe de instalador.
+- Desenhos SVG próprios em `scripts/diagramas.py` (cobertura, terraço com pavimento, parede enterrada), com camadas numeradas, tabela «camada / para que serve» e 5 passos com «Porquê».
+- Página nova `/como-e-feita-a-obra/`, bloco na home, blocos nas páginas de coberturas planas, terraços, paredes, tela asfáltica e terraço sobre garagem, e 2 páginas novas no PDF (agora 6 páginas).
+- Só conteúdo que o site já afirma. Esquemas ilustrativos, sem escala. A validar com o Vinícius: remates na parede, pendentes, teste de alagamento («pode fazer-se»).
