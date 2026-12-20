@@ -220,3 +220,10 @@
 .h-faixa li b span{display:inline;margin:0;color:inherit;font-size:inherit}
 .h-faixa .wrap>a.btn{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;margin:0 auto;min-height:52px;padding:0 28px}
 #precos+.h-calcbar{margin-top:0;padding-top:28px}
+
+.h-como{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
+.h-como>*{min-width:0}.h-como h3{margin:0 0 6px}.h-corte{margin:0;order:-1;max-width:860px}.h-como .price-table{table-layout:auto;width:100%}.h-como .price-table-wrap{overflow-x:auto}.h-corte svg{width:100%;height:auto;display:block;border-radius:14px}
+.h-legenda{font-size:.9rem}.h-legenda td,.h-legenda th{vertical-align:top}.h-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#b8923a;color:#fff;font-weight:800;font-size:.85rem}
+.h-passos-5{grid-template-columns:repeat(5,1fr)}.h-passos-5 li strong{display:block;margin-bottom:4px}.h-passos-5 li em{display:block;margin-top:8px;font-style:normal;color:#0c7357;font-size:.9rem}
+@media(max-width:900px){.h-passos-5{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.h-passos-5{grid-template-columns:1fr}}

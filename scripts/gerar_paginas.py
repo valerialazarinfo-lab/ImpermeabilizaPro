@@ -9,6 +9,7 @@ não anunciar telhados de telha nem trabalhos em grande altura; manter os URLs e
 """
 import datetime
 import html
+import diagramas
 import json
 import pathlib
 import re
@@ -142,7 +143,7 @@ FAQ_MIN = ("Qual é o mínimo de obra?", "Por enquanto não temos área mínima.
 FAQ_IVA = ("Os preços têm IVA?", IVA_LONGO)
 FAQ_GARANTIA = ("Que garantia dão?", "Damos 5 anos de garantia nas obras de impermeabilização que executamos.")
 FAQ_ZONA = ("Em que zonas trabalham?", "Fazemos obras em Lisboa e Grande Lisboa, Margem Sul, Oeste, Santarém e Ribatejo, e em todo o Algarve. Mais longe, só mediante confirmação.")
-LINKS_SERV = [("/coberturas-planas/", "Coberturas planas"), ("/terracos/", "Terraços"), ("/impermeabilizacao-terraco-garagem/", "Terraços sobre garagens"), ("/paredes/", "Paredes enterradas"), ("/tela-asfaltica/", "Tela asfáltica"), ("/impermeabilizacao-lajes/", "Lajes"), ("/impermeabilizacao-armazens-pavilhoes/", "Armazéns e pavilhões"),
+LINKS_SERV = [("/como-e-feita-a-obra/", "Como é feita a obra"), ("/coberturas-planas/", "Coberturas planas"), ("/terracos/", "Terraços"), ("/impermeabilizacao-terraco-garagem/", "Terraços sobre garagens"), ("/paredes/", "Paredes enterradas"), ("/tela-asfaltica/", "Tela asfáltica"), ("/impermeabilizacao-lajes/", "Lajes"), ("/impermeabilizacao-armazens-pavilhoes/", "Armazéns e pavilhões"),
               ("/impermeabilizacao-condominios/", "Condomínios"), ("/empresas/", "Construtoras"), ("/precos-impermeabilizacao/", "Preços por m²"), ("/obras/", "Obras reais"), ("/guias/", "Guias")]
 PRECOS_TELA = [("material", "tela_1"), ("material", "tela_2"), ("acesso", "escadas")]
 PRECOS_TERRACO = [("material", "tela_1"), ("material", "tela_2"), ("material", "membrana_liquida"), ("acesso", "escadas")]
@@ -151,6 +152,7 @@ PRECOS_TODOS = PRECOS_TERRACO[:3] + PRECOS_MO + [("material", "cimenticia")] + P
 
 PAGINAS = {
     "coberturas-planas": dict(
+        corte="cobertura",
         titulo="Impermeabilização de Coberturas Planas | Preço por m²",
         desc=f"Impermeabilização de coberturas planas de edifícios, armazéns e pavilhões com tela asfáltica ou membrana líquida. Sem área mínima. Veja o preço por m².",
         eyebrow="COBERTURAS PLANAS", h1="Impermeabilização de coberturas planas",
@@ -163,6 +165,7 @@ PAGINAS = {
         precos=PRECOS_TELA, faq=[("Que sistema usam numa cobertura plana?", "Normalmente tela asfáltica em duas camadas com acabamento mineral quando fica exposta. Em coberturas com muitos remates ou equipamentos, membrana líquida."), FAQ_MIN, FAQ_IVA],
         servico="Impermeabilização de coberturas planas", oferta=("material", "tela_2")),
     "terracos": dict(
+        corte="terraco",
         titulo="Impermeabilização de Terraços: Preço por m² | Lazar & Souza",
         desc=f"Impermeabilização de terraços de cobertura, sobre garagens e de condomínios. Tela asfáltica ou membrana líquida, sem área mínima. Preço por m² na hora.",
         eyebrow="TERRAÇOS", h1="Impermeabilização de terraços",
@@ -174,6 +177,7 @@ PAGINAS = {
         precos=PRECOS_TERRACO, faq=[("É preciso levantar o pavimento?", "Nem sempre. Em alguns casos aplica-se o sistema sobre o cerâmico existente; quando não é possível, o pavimento tem de ser levantado antes de começarmos, porque a preparação do suporte é feita pelo cliente. Decidimos depois de ver fotografias."), FAQ_MIN, FAQ_IVA],
         servico="Impermeabilização de terraços", oferta=("material", "tela_2")),
     "impermeabilizacao-terraco-garagem": dict(
+        corte="terraco",
         titulo="Impermeabilização de Terraço sobre Garagem: Preço por m² | Lazar & Souza",
         desc=f"Infiltrações no teto da garagem? Impermeabilização de terraços sobre garagens de prédios e condomínios, com tela asfáltica. Sem área mínima.",
         eyebrow="TERRAÇOS SOBRE GARAGENS", h1="Impermeabilização de terraço sobre garagem",
@@ -193,6 +197,7 @@ PAGINAS = {
         servico="Impermeabilização de terraço sobre garagem", oferta=("material", "tela_2"),
         wa="Olá, temos infiltrações no teto da garagem e queria uma proposta para impermeabilizar o terraço por cima. Tem cerca de [m²] e fica em [localidade]."),
     "paredes": dict(
+        corte="parede",
         titulo="Impermeabilização de Caves e Paredes Enterradas | Lazar & Souza",
         desc=f"Impermeabilização de caves, fundações e paredes enterradas com tela asfáltica, em obra nova e reabilitação. Sem área mínima. Preço por m².",
         eyebrow="CAVES E PAREDES ENTERRADAS", h1="Impermeabilização de paredes enterradas",
@@ -206,6 +211,7 @@ PAGINAS = {
         faq=[("Fazem só a mão de obra?", "Sim. Trabalhamos com material e mão de obra ou só a execução, em subempreitada."), FAQ_MIN, FAQ_IVA],
         servico="Impermeabilização de paredes enterradas", oferta=("material", "tela_1")),
     "tela-asfaltica": dict(
+        corte="cobertura",
         titulo="Aplicação de Tela Asfáltica em Coberturas e Terraços | Lazar & Souza",
         desc=f"Aplicação de tela asfáltica de uma ou duas camadas em coberturas, terraços e paredes enterradas. Sem área mínima. Veja o preço por m².",
         eyebrow="TELA ASFÁLTICA", h1="Aplicação de tela asfáltica",
@@ -448,6 +454,64 @@ def og_img(chave):
     return f"{SITE}/assets/og-lazar-souza.jpg"
 
 
+
+# ---------------------------------------------------------------- «Como é feita a obra» (desenhos em corte, scripts/diagramas.py)
+COMO_TITULOS = {
+    "cobertura": ("Cobertura plana, em corte", "Do suporte ao acabamento, camada a camada. Os números do desenho são os da tabela."),
+    "terraco": ("Terraço com pavimento, em corte", "Num terraço transitável, a tela fica protegida por pavimento ou proteção pesada."),
+    "parede": ("Parede enterrada, em corte", "A impermeabilização fica do lado do terreno, protegida antes do aterro."),
+}
+
+
+def seccao_como(tipo):
+    t, intro = COMO_TITULOS[tipo]
+    return (f'<section class="h-sec" id="como"><div class="wrap"><h2>Como é feita a obra</h2>'
+            f'<p class="h-lead">Veja o que se aplica, por que ordem e para que serve cada camada.</p>{diagramas.bloco(tipo, t, intro)}'
+            f'<p><a class="btn outline" href="/como-e-feita-a-obra/">Ver o passo a passo completo</a></p></div></section>\n')
+
+
+def como_home():
+    p = RAIZ / "index.html"
+    s = p.read_text(encoding="utf-8")
+    t, intro = COMO_TITULOS["cobertura"]
+    bloco = ('<!-- como:inicio -->\n<section class="h-sec" id="como"><div class="wrap"><h2>Como é feita a obra</h2>'
+             '<p class="h-lead">Sabe o que vai ser aplicado, por que ordem e porquê. Sem surpresas na obra.</p>'
+             f'{diagramas.bloco("cobertura", t, intro, nota=True)}'
+             '<h3 style="margin-top:26px">Em cinco passos</h3>' + diagramas.passos_html() +
+             '<p style="margin-top:16px"><a class="btn outline big" href="/como-e-feita-a-obra/">Ver terraços e paredes enterradas em corte</a></p></div></section>\n<!-- como:fim -->')
+    if "<!-- como:inicio -->" in s:
+        s = re.sub(r"<!-- como:inicio -->.*?<!-- como:fim -->", lambda m: bloco, s, flags=re.S)
+    else:
+        s = s.replace('<section class="h-sec soft" id="servicos">', bloco + '\n\n<section class="h-sec soft" id="servicos">', 1)
+    p.write_text(s, encoding="utf-8")
+
+
+def pagina_como():
+    url = f"{SITE}/como-e-feita-a-obra/"
+    titulo = "Como é feita a impermeabilização: passo a passo | Lazar & Souza"
+    desc = "Veja em desenhos como se impermeabiliza uma cobertura, um terraço e uma parede enterrada: o que se aplica, por que ordem e porquê."
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Como é feita a obra", "item": url}]}
+    wa = WA_BASE + urllib.parse.quote("Olá, vi como fazem a impermeabilização e gostaria de pedir uma proposta. A obra tem cerca de [m²] e fica em [localidade].")
+    corpo = ('<section class="h-hero slim h-hero-texto"><div class="wrap"><p class="h-crumbs"><a href="/">Início</a> › Como é feita a obra</p>'
+             f'<h1>Como é feita a impermeabilização</h1><p class="h-sub">{e(desc)}</p></div></section>'
+             f'<section class="h-sec"><div class="wrap"><h2>Em cinco passos</h2><p class="h-lead">É assim que trabalhamos, e o porquê de cada passo.</p>{diagramas.passos_html()}</div></section>'
+             f'<section class="h-sec soft"><div class="wrap"><h2>Cobertura plana</h2>{diagramas.bloco("cobertura", *COMO_TITULOS["cobertura"], nota=False)}</div></section>'
+             f'<section class="h-sec"><div class="wrap"><h2>Terraço</h2>{diagramas.bloco("terraco", *COMO_TITULOS["terraco"], nota=False)}</div></section>'
+             f'<section class="h-sec soft"><div class="wrap"><h2>Parede enterrada</h2>{diagramas.bloco("parede", *COMO_TITULOS["parede"], nota=True)}</div></section>'
+             '<section class="h-sec"><div class="wrap narrow h-artigo"><h2>Cada obra é avaliada</h2>'
+             '<p>Estes desenhos são esquemas ilustrativos, sem escala. O sistema certo para a sua obra depende do suporte, dos remates e do sistema que lá está. Envie fotografias e medidas e dizemos-lhe o que aplicar.</p>'
+             f'<div class="h-cta"><div><h2>Tem uma obra para orçamentar?</h2><p>Envie medidas e fotografias. Respondemos com preço por m² e total.</p></div>'
+             f'<a class="btn whatsapp big wa-direct" data-placement="cta_como" href="{wa}" target="_blank" rel="noopener noreferrer">Pedir proposta pelo WhatsApp</a></div>'
+             '<p style="margin-top:14px"><a href="/calculadora/">Calcular o preço por m²</a> · <a href="/assets/apresentacao-lazar-souza.pdf" download>Descarregar a apresentação (PDF)</a></p></div></section>')
+    head = cabeca(titulo, desc, url, [crumbs])
+    return head + f"<main id=\"conteudo\">\n{corpo}\n</main>\n<footer></footer>\n</body>\n</html>\n"
+
+
+def gerar_como():
+    (RAIZ / "como-e-feita-a-obra").mkdir(exist_ok=True)
+    (RAIZ / "como-e-feita-a-obra" / "index.html").write_text(pagina_como(), encoding="utf-8")
+
+
 def pagina(slug, p):
     url = f"{SITE}/{slug}/"
     wa = WA_BASE + urllib.parse.quote(p.get("wa", "Olá, gostaria de pedir uma proposta de impermeabilização. A obra tem cerca de [m²] e fica em [localidade]."))
@@ -489,11 +553,13 @@ def pagina(slug, p):
              f'<div class="wrap h-hero-in"><div><p class="h-crumbs"><a href="/">Início</a> › {e(p["h1"])}</p><p class="h-eyebrow">{e(p["eyebrow"])}</p><h1>{e(p["h1"])}</h1><p class="h-sub">{minimo_span(p["sub"])}</p>'
              f'<ul class="h-chips"><li>Sem área mínima</li><li>Preço claro por m²</li><li>Fotografias reais</li></ul>'
              f'<p>Prefere falar? <a class="h-tel" href="tel:+351930446198" data-track="phone_hero">930 446 198</a> · Vinícius Nascimento</p>'
-             + ('<p><a class="h-tel" href="/assets/apresentacao-lazar-souza.pdf" download>Descarregar apresentação (PDF, 4 páginas)</a></p>' if slug in ("empresas", "impermeabilizacao-condominios") else "")
+             + ('<p><a class="h-tel" href="/assets/apresentacao-lazar-souza.pdf" download>Descarregar apresentação (PDF, 6 páginas)</a></p>' if slug in ("empresas", "impermeabilizacao-condominios") else "")
              + f'</div>{calc}</div></section>\n')
     corpo += (precos if ordem_precos_topo else sec_fotos)
     corpo += f'<section class="h-sec{" soft" if not ordem_precos_topo else ""}"><div class="wrap"><h2>{"O que inclui" if not p.get("local") else "Em " + e(p["local"]["nome"])}</h2><ul class="h-inclui">{inclui}</ul>'
     corpo += f'<div class="h-texto" style="margin-top:18px">{texto}{local}</div></div></section>\n'
+    if p.get("corte"):
+        corpo += seccao_como(p["corte"])
     corpo += (sec_fotos if ordem_precos_topo else precos)
     if p.get("dossier"):
         d = p["dossier"]
@@ -530,7 +596,7 @@ def pagina(slug, p):
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261215-calc3">
-<link rel="stylesheet" href="/assets/b2b.css?v=20261220-premium15">
+<link rel="stylesheet" href="/assets/b2b.css?v=20261220-como3">
 <script type="application/ld+json">{json.dumps(serv, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
@@ -581,7 +647,7 @@ def avaliacoes_home():
 
 
 def sitemap():
-    urls = ["", "calculadora/"] + [f"{s}/" for s in PAGINAS] + ["sobre-nos/", "obras/"] + [f"obras/{s}/" for s in obras_publicadas()] + ["guias/"] + [f"guias/{s}/" for s in GUIAS]
+    urls = ["", "calculadora/"] + [f"{s}/" for s in PAGINAS] + ["sobre-nos/", "como-e-feita-a-obra/", "obras/"] + [f"obras/{s}/" for s in obras_publicadas()] + ["guias/"] + [f"guias/{s}/" for s in GUIAS]
     corpo = "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{HOJE}</lastmod></url>\n" for u in urls)
     (RAIZ / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{corpo}</urlset>\n', encoding="utf-8")
 
@@ -936,7 +1002,7 @@ def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large"
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261215-calc3">
-<link rel="stylesheet" href="/assets/b2b.css?v=20261220-premium15">
+<link rel="stylesheet" href="/assets/b2b.css?v=20261220-como3">
 {"".join(f'<script type="application/ld+json">{json.dumps(l, ensure_ascii=False)}</script>' for l in lds)}
 </head>
 <body class="pagina-b2b">
@@ -959,6 +1025,7 @@ def apresentacao():
     obras = "".join(
         f'<div class="ob"><img src="/assets/{a["img"]}" alt=""><div><h3>{e(a["h1"])}</h3><table>{"".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in a["ficha"])}</table></div></div>'
         for a in obras_publicadas().values())
+    pdf_passos = "".join(f"<div><b>{i}. {e(t)}</b>{e(d)}<em>Porquê: {e(p)}</em></div>" for i, (t, d, p) in enumerate(diagramas.PASSOS, 1))
     serv = [("g-obra-cobertura35-depois-03.webp", "Coberturas planas", "Edifícios, armazéns, pavilhões e moradias."), ("g-obra-queijas-depois-01.webp", "Terraços", "De moradias, de cobertura, sobre garagens e de condomínios."),
             ("g-parede-real-01.webp", "Paredes enterradas", "Obra nova, antes do aterro."), ("g-telhado-real-01.webp", "Tela asfáltica", "Uma ou duas camadas, acabamento mineral.")]
     servh = "".join(f'<div class="sv"><img src="/assets/{i}" alt=""><b>{e(t)}</b><span>{e(d)}</span></div>' for i, t, d in serv)
@@ -981,6 +1048,7 @@ h2{{font-size:24px;margin:0 0 4px;color:#0a2340}}.lead{{color:#4a5e6f;margin:0 0
 .ob table{{font-size:11.5px;border-collapse:collapse}}.ob th{{text-align:left;color:#4a5e6f;padding:2px 8px 2px 0;font-weight:600}}.ob td{{padding:2px 0}}
 .price-table{{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}}.price-table th,.price-table td{{padding:7px 8px;border-bottom:1px solid #e1e8ee;text-align:left}}.price-table thead th{{background:#0a2340;color:#fff}}.price-table small{{display:block;color:#5b6d7c;font-weight:400}}.sr-only{{display:none}}
 .passos{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;margin-top:10px}}.passos div{{background:#f3f6f9;border-radius:8px;padding:9px}}.passos b{{display:block;font-size:13px}}
+.corte svg{{width:100%;height:auto;display:block}}.corte{{margin:6px 0 8px}}.h-legenda{{font-size:11px}}.h-legenda td,.h-legenda th{{padding:4px 6px}}.h-num{{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#b8923a;color:#fff;font-weight:800;font-size:11px}}.pas5{{display:grid;gap:6px;font-size:12px}}.pas5 div{{background:#f3f6f9;border-radius:8px;padding:7px 10px}}.pas5 b{{display:block;font-size:13px}}.pas5 em{{display:block;color:#0c7357;font-style:normal;font-size:11.5px;margin-top:2px}}
 .nota{{font-size:10.5px;color:#5b6d7c;line-height:1.45}}
 .rod{{position:absolute;left:15mm;right:15mm;bottom:10mm;display:flex;justify-content:space-between;font-size:10.5px;color:#5b6d7c;border-top:1px solid #e1e8ee;padding-top:6px}}
 .fim{{background:#0a2340;color:#fff;border-radius:12px;padding:14px 16px;margin-top:14px}}.fim b{{font-size:18px}}
@@ -995,6 +1063,10 @@ h2{{font-size:24px;margin:0 0 4px;color:#0a2340}}.lead{{color:#4a5e6f;margin:0 0
 <div class="para"><div><b>Construtoras e empreiteiros</b>Subempreitada com material e mão de obra, ou só execução.</div><div><b>Condomínios e administrações</b>Proposta com preço por m² e total para a assembleia.</div><div><b>Empresas e armazéns</b>Coberturas planas de grande área.</div><div><b>Particulares</b>Terraços e coberturas de moradias e prédios próprios.</div></div>
 <p class="nao">Não fazemos pequenas reparações, telhados de telha nem trabalhos em grande altura.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
 <section class="pg"><h2>Obras reais</h2><p class="lead">Obras para construtoras, condomínios e particulares.</p>{obras}<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
+<section class="pg"><h2>Como é feita a obra</h2><p class="lead">Cobertura plana em corte: o que se aplica, por que ordem e porquê.</p><div class="corte">{diagramas.svg("cobertura")}</div>{diagramas.legenda(diagramas.LEG_COBERTURA)}
+<p class="nota">Esquema ilustrativo, sem escala: as espessuras estão exageradas para se verem.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
+<section class="pg"><h2>Em cinco passos, e porquê</h2><div class="pas5">{pdf_passos}</div><h2 style="margin-top:14px;font-size:20px">Parede enterrada, em corte</h2><div class="corte">{diagramas.svg("parede")}</div>
+<p class="nota">A impermeabilização fica do lado do terreno, protegida antes do aterro. Em terrenos com água, a drenagem é definida no projeto.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
 <section class="pg"><h2>Preços de referência por m²</h2><p class="lead">Material e mão de obra, com acesso fácil. Preços claros desde o primeiro contacto. Áreas maiores têm preço por m² ligeiramente mais baixo.</p>
 {tabela_precos(PRECOS_TERRACO)}
 <p class="nota">Valores indicativos ({HOJE}); não são orçamento. {e(IVA_LONGO)} O valor final é confirmado depois de vermos a obra.</p>
@@ -1177,9 +1249,11 @@ if __name__ == "__main__":
     gerar_obras_guias()
     gerar_legais()
     gerar_sobre()
+    gerar_como()
     pagina_404()
     apresentacao()
     tabela_home()
+    como_home()
     avaliacoes_home()
     sitemap()
     llms()
