@@ -134,9 +134,9 @@ F = {
     "cob35_depois_1": ("g-obra-cobertura35-depois-01.webp", "Cobertura plana de 25 m² com a tela aplicada"),
     "cob35_depois_2": ("g-obra-cobertura35-depois-02.webp", "Cobertura plana: faixas de tela e remates nas platibandas"),
     "cob35_depois_3": ("g-obra-cobertura35-depois-03.webp", "Cobertura plana: vista geral depois da obra"),
-    "via_longa_1": ("g-obra-via-longa-01.webp", "Terraço amplo em Via Longa com tela asfáltica em faixas"),
-    "via_longa_2": ("g-obra-via-longa-02.webp", "Via Longa: tela asfáltica e remates nos muros"),
-    "via_longa_3": ("g-obra-via-longa-03.webp", "Via Longa: vista geral do terraço impermeabilizado"),
+    "vialonga_1": ("g-obra-vialonga-01.webp", "Terraço amplo em Vialonga com tela asfáltica em faixas"),
+    "vialonga_2": ("g-obra-vialonga-02.webp", "Vialonga: tela asfáltica e remates nos muros"),
+    "vialonga_3": ("g-obra-vialonga-03.webp", "Vialonga: vista geral do terraço impermeabilizado"),
     "aroeira": ("caso-aroeira-3000m2.webp", "Aroeira: mais de 3.000 m² de paredes enterradas"),
     "ericeira": ("caso-ericeira-200m2.webp", "Ericeira: terraço de cobertura com cerca de 200 m²"),
     "gaia_caso": ("caso-gaia-440m2.webp", "Vila Nova de Gaia: terraço sobre garagem com 440 m²"),
@@ -684,14 +684,14 @@ def llms():
 
 # ---------------------------------------------------------------- obras reais e guias
 OBRAS = {
-    "via-longa-terraco-campo-de-jogos": dict(
-        titulo="Obra: Terraço em Via Longa para Campo de Jogos | Lazar & Souza",
-        desc="Impermeabilização de um terraço amplo em Via Longa, para campo de jogos, com duas camadas de tela de membrana asfáltica.",
-        h1="Terraço em Via Longa para campo de jogos", img="caso-via-longa-terraco.webp",
-        ficha=[("Local", "Via Longa"), ("Tipo", "Terraço para campo de jogos"), ("Sistema", "Duas camadas de tela de membrana asfáltica")],
-        texto=["Terraço amplo impermeabilizado com duas camadas de tela de membrana asfáltica.",
+    "vialonga-terraco-campo-de-jogos": dict(
+        titulo="Obra: Terraço em Vialonga para Campo de Jogos | Lazar & Souza",
+        desc="Impermeabilização de um terraço amplo em Vialonga, para campo de jogos, com duas camadas de tela asfáltica.",
+        h1="Terraço em Vialonga para campo de jogos", img="caso-vialonga-terraco.webp",
+        ficha=[("Local", "Vialonga"), ("Tipo", "Terraço para campo de jogos"), ("Sistema", "Duas camadas de tela asfáltica")],
+        texto=["Terraço amplo impermeabilizado com duas camadas de tela asfáltica.",
                "Numa área grande como esta, a tela é aplicada em faixas sobrepostas e sobe pelos muros à volta."],
-        galeria=["via_longa_1", "via_longa_2", "via_longa_3"], galeria_titulo="Fotografias da obra", sup="terraco"),
+        galeria=["vialonga_1", "vialonga_2", "vialonga_3"], galeria_titulo="Fotografias da obra", sup="terraco"),
     "gaia-terraco-garagem-440m2": dict(
         titulo="Obra: Terraço sobre Garagem em Vila Nova de Gaia, 440 m² | Lazar & Souza",
         desc="Impermeabilização de um terraço sobre garagem com 440 m² em Vila Nova de Gaia: duas camadas de tela e acabamento mineral em xisto.",
@@ -758,7 +758,7 @@ MODELO_OBRA = dict(
 
 # Texto alternativo das fotos de capa das obras: só o que a fotografia mostra (nada inventado).
 ALT_OBRA = {
-    "via-longa-terraco-campo-de-jogos": "Terraço amplo em Via Longa com tela asfáltica aplicada em faixas",
+    "vialonga-terraco-campo-de-jogos": "Terraço amplo em Vialonga com tela asfáltica aplicada em faixas",
     "aroeira-paredes-enterradas": "Paredes enterradas impermeabilizadas com tela Imperalum, em obra na Aroeira",
     "gaia-terraco-garagem-440m2": "Terraço sobre garagem com tela asfáltica e acabamento mineral, com o rio ao fundo, em Vila Nova de Gaia",
     "ericeira-terraco-cobertura-200m2": "Terraço de cobertura com tela e acabamento mineral em xisto, na Ericeira",
@@ -981,7 +981,7 @@ def avaliacoes_llms():
 def guias_obras():
     """Ligações internas das páginas de serviço e de zona para os guias e as obras mais úteis."""
     g = ["quanto-custa-impermeabilizar-2026", "tela-asfaltica-ou-membrana-liquida", "comparar-orcamentos-impermeabilizacao", "planear-impermeabilizacao-obra-nova"]
-    o = ["via-longa-terraco-campo-de-jogos", "gaia-terraco-garagem-440m2", "ericeira-terraco-cobertura-200m2"]
+    o = ["vialonga-terraco-campo-de-jogos", "gaia-terraco-garagem-440m2", "ericeira-terraco-cobertura-200m2"]
     pub = obras_publicadas()
     lg = "".join(f'<a href="/guias/{x}/">{e(GUIAS[x]["h1"])}</a>' for x in g if x in GUIAS)
     lo = "".join(f'<a href="/obras/{x}/">{e(pub[x]["h1"])}</a>' for x in o if x in pub)
