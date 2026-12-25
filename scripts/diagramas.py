@@ -285,11 +285,37 @@ def legenda(linhas):
 LEG = {"cobertura": LEG_COBERTURA, "terraco": LEG_TERRACO, "parede": LEG_PAREDE}
 
 
+# Fotografias reais de obra para cada fase (pedido da Valeria, 25-12-2026: substituem os desenhos).
+FOTOS = {
+    "cobertura": [
+        ("g-obra-queijas-antes-01", "Preparar a superfície", "Limpar, aplicar primário e reforçar os cantos. A tela só fica bem presa numa base limpa e seca.", "Terraço em Queijas preparado, antes da tela"),
+        ("g-obra-queijas-durante-01", "Primeira camada de tela", "Rolos soldados a maçarico, em faixas que se sobrepõem. É a barreira contínua contra a água.", "Queijas: primeira camada de tela em aplicação"),
+        ("g-obra-cobertura35-durante-02", "Segunda camada", "Com acabamento mineral. Desencontra as juntas e cobre as sobreposições da primeira.", "Sesimbra: segunda camada a ser aplicada sobre a primeira"),
+        ("g-obra-cobertura35-depois-02", "Remates", "A tela sobe pelos muros. É nos cantos e encontros que a água entra mais vezes.", "Sesimbra: remates da tela nas platibandas"),
+        ("g-obra-queijas-depois-01", "Acabamento", "O mineral protege o betume do sol quando a tela fica à vista.", "Queijas: terraço terminado com acabamento mineral"),
+    ],
+    "parede": [
+        ("g-parede-real-02", "Tela na parede", "Faixas verticais soldadas a maçarico, do lado do terreno.", "Aplicação de tela numa parede enterrada"),
+        ("g-parede-real-01", "Parede com tela", "Antes do aterro, a tela leva proteção. A drenagem é definida no projeto.", "Parede enterrada coberta com tela, antes do aterro"),
+    ],
+}
+FOTOS["terraco"] = FOTOS["cobertura"][:4] + [("", "Proteção e pavimento", "Num terraço transitável, a tela fica protegida por pavimento ou proteção pesada.", "")]
+
+
+def fotos(tipo, pdf=False):
+    li = []
+    for n, (img, titulo, txt, alt) in enumerate(FOTOS[tipo], 1):
+        foto = ""
+        if img:
+            foto = (f'<img src="/assets/{img}.webp" alt="{e(alt)}">' if pdf else
+                    f'<img src="/assets/{img}.webp" alt="{e(alt)}" width="600" height="450" loading="lazy">')
+        li.append(f'<li>{foto}<div><span class="h-num">{n}</span><b>{e(titulo)}</b><p>{e(txt)}</p></div></li>')
+    return f'<ol class="h-fases">{"".join(li)}</ol>'
+
+
 def bloco(tipo, titulo, intro, nota=True):
-    """Desenho 3D à esquerda, camadas à direita."""
-    return (f'<div class="h-como"><figure class="h-corte">{svg(tipo)}'
-            + ('<figcaption>Esquema ilustrativo, sem escala: as espessuras estão exageradas para se verem.</figcaption>' if nota else "")
-            + f'</figure><div class="h-como-txt"><h3>{e(titulo)}</h3><p>{e(intro)}</p>{legenda(LEG[tipo])}</div></div>')
+    """Fases da obra em fotografias reais."""
+    return f'<div class="h-como-fotos"><h3>{e(titulo)}</h3><p>{e(intro)}</p>{fotos(tipo)}</div>'
 
 
 def passos_html(n=5):
