@@ -12,11 +12,11 @@ test('mínimo de obra lido do CSV', () => assert.equal(minimoObra(t), 1));
 test('caso base: intervalo estreito (±5%) com IVA para condomínio', () => {
   const r = calcular(base, t);
   assert.equal(r.estado, 'preco');
-  // médio: (34 + 3) €/m² × 150 = 5550 € s/IVA
+  // médio: (32 + 3) €/m² × 150 = 5250 € s/IVA
   assert.equal(r.margem, 5);
-  assert.deepEqual(r.totalSemIva, { min: 5250, max: 5850 });
+  assert.deepEqual(r.totalSemIva, { min: 5000, max: 5500 });
   assert.equal(r.iva, 23);
-  assert.deepEqual(r.m2ComIva, { min: 43, max: 48 });
+  assert.deepEqual(r.m2ComIva, { min: 41, max: 45 });
   assert.ok(r.m2ComIva.max - r.m2ComIva.min <= 5, 'intervalo por m² estreito');
 });
 
@@ -35,12 +35,17 @@ test('empresa com autoliquidação ativa: preço sem IVA', () => {
   assert.equal(calcular(base, t1).iva, 23, 'condomínio continua com IVA');
 });
 
-test('«Não sei» em suporte e remoção não muda o preço (remoção é orçamentada à parte)', () => {
-  const ns = calcular({ ...base, suporte: 'nao_sei', remocao: 'nao_sei' }, t);
-  const bom = calcular({ ...base, suporte: 'bom', remocao: 'nenhuma' }, t);
-  assert.equal(ns.naoSei, 0);
-  assert.deepEqual(ns.totalSemIva, bom.totalSemIva);
-  assert.ok(ns.notas.some((n) => /combinado à parte/.test(n)));
+test('«Não sei» no estado alarga o intervalo sem passar de 40 €/m² sem IVA', () => {
+  const ns = calcular({ ...base, suporte: 'nao_sei', remates: 'poucos' }, t);
+  assert.equal(ns.naoSei, 1);
+  assert.ok(ns.m2SemIva.max > ns.m2SemIva.min && ns.m2SemIva.max <= 40);
+});
+
+test('terraço com 2 telas nunca passa de 40 €/m² sem IVA com as perguntas do site', () => {
+  for (const suporte of ['bom', 'renovacao', 'antiga', 'nao_sei']) for (const localizacao of ['lisboa', 'margem_sul', 'santarem', 'leiria']) for (const area of [80, 150, 300, 1000]) {
+    const r = calcular({ ...base, superficie: 'terraco', remates: 'poucos', suporte, localizacao, area }, t);
+    assert.ok(r.m2SemIva.max <= 40, `${suporte}/${localizacao}/${area}: ${r.m2SemIva.max}`);
+  }
 });
 
 test('remover tela antiga: sem acréscimo de preço e com aviso de orçamento à parte', () => {
@@ -52,9 +57,9 @@ test('remover tela antiga: sem acréscimo de preço e com aviso de orçamento à
 test('economia de escala: €/m² desce com a área', () => {
   const pm = (area) => calcular({ ...base, area }, t).totalSemIva.max / area;
   const a = pm(150), b = pm(600), c = pm(2000);
-  assert.ok(a > b && b > c, `${a} > ${b} > ${c}`);
+  assert.ok(a > b && b >= c, `${a} > ${b} >= ${c}`);
   assert.equal(fatorEscala(99, t), 1);
-  assert.equal(fatorEscala(1000, t), 0.97);
+  assert.equal(fatorEscala(1000, t), 0.9);
 });
 
 test('abaixo do mínimo não dá preço', () => {
@@ -93,7 +98,7 @@ test('andaime e fora da zona: avaliação sem preço', () => {
 });
 
 test('material incompatível com a superfície é recusado', () => {
-  assert.equal(calcular({ ...base, superficie: 'parede_exterior', material: 'tela_2' }, t).estado, 'invalido');
+  assert.equal(calcular({ ...base, superficie: 'cave', material: 'xpto' }, t).estado, 'invalido');
 });
 
 test('casa de banho: serviço à parte, sem preço e sem mínimo', () => {
@@ -129,7 +134,7 @@ test('só mão de obra: preço do sistema × 0,53, extras iguais', () => {
 });
 
 test('CSV com valores errados falha de forma clara', () => {
-  assert.throws(() => lerPrecos(csv.replace('tela_1;Tela asfáltica, 1 camada;19;19', 'tela_1;Tela asfáltica, 1 camada;40;19')), /inválidos/);
+  assert.throws(() => lerPrecos(csv.replace('tela_1;Tela asfáltica, 1 camada;20;20', 'tela_1;Tela asfáltica, 1 camada;40;20')), /inválidos/);
 });
 
 test('valor mínimo por obra (2.000 € sem IVA): abaixo disso não há preço', () => {

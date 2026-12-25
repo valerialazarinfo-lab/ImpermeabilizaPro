@@ -212,3 +212,8 @@ Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (n
 - Fotografia do Vinícius retirada do site (parecia gerada e a camisola mostrava a marca antiga). Em `/sobre-nos/` e na home passou a cartão de contacto com iniciais. Só voltar a pôr fotografia real.
 - «sem área mínima» retirado dos textos públicos (decisão de 16-12-2026: não anunciar mínimo).
 - Composição: secções mais compactas, conteúdo alinhado, obras e particulares sem vazios.
+
+## 2026-12-25: preços competitivos e filtro simples (aprovado pela Valeria para publicar e testar)
+- Calculadora com perguntas básicas: superfície, área, estado, zona, cliente; material opcional. Acesso, remates, prazo, remoção e fornecimento deixam de ser perguntados.
+- Terraço/cobertura com 2 camadas: cerca de 30–34 €/m² sem IVA (até 199 m²), 29–32 (200–499), 27–30 (500+). Máximo abaixo de 40.
+- Parede exterior passa a avaliação, sem preço automático.

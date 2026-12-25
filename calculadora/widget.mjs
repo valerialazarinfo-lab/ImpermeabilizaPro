@@ -4,7 +4,7 @@
  * #calcAcoes e #calcWa (o link de WhatsApp existe no HTML para a medição de cliques do script.js).
  * Opções: data-modo="rapido" (perguntas de afinação fechadas) ou "completo".
  */
-import { lerPrecos, calcular, minimoObra } from '/calculadora/motor.mjs?v=20261206-2';
+import { lerPrecos, calcular, minimoObra } from '/calculadora/motor.mjs?v=20261225';
 
 const WA = 'https://wa.me/351930446198?text=';
 const ROTULOS = {
@@ -14,15 +14,17 @@ const ROTULOS = {
   localizacao: ['Onde fica a obra?', ''],
   fornecimento: ['Quem fornece o material?', ''],
   material: ['Material', 'Já vem a solução que recomendamos para esta superfície.'],
-  suporte: ['Estado da superfície', ''],
+  suporte: ['Em que estado está?', ''],
   remocao: ['Há sistema antigo a remover?', ''],
   acesso: ['Acesso', ''],
   remates: ['Remates', 'Muretes, soleiras, tubos, claraboias.'],
   urgencia: ['Prazo', ''],
 };
-const RAPIDAS = ['superficie', 'area', 'localizacao', 'cliente'];
-const AFINAR = ['suporte', 'remocao', 'fornecimento', 'material', 'acesso', 'remates', 'urgencia'];
-const DEFEITOS = { suporte: 'nao_sei', remocao: 'nao_sei', fornecimento: 'nos', material: 'nao_sei', acesso: 'facil', remates: 'normais', urgencia: 'normal' };
+const RAPIDAS = ['superficie', 'area', 'suporte', 'localizacao', 'cliente'];
+const AFINAR = ['material'];
+// Respostas assumidas: o visitante não as vê. Casos difíceis são avaliados na obra.
+const FIXOS = { remocao: 'nenhuma', fornecimento: 'nos', acesso: 'facil', remates: 'poucos', urgencia: 'normal' };
+const DEFEITOS = { suporte: 'nao_sei', material: 'nao_sei' };
 
 const el = (tag, attrs = {}, ...filhos) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k in e) e[k] = v; else e.setAttribute(k, v); } e.append(...filhos.filter((f) => f !== null && f !== undefined)); return e; };
 const eur = (v) => v.toLocaleString('pt-PT', { maximumFractionDigits: 0 }) + ' €';
@@ -37,7 +39,7 @@ export async function montarCalculadora(raiz) {
   const modo = raiz.dataset.modo || 'rapido';
   let t;
   try {
-    const r = await fetch('/calculadora/precos.csv?v=20261206-3', { cache: 'no-cache' });
+    const r = await fetch('/calculadora/precos.csv?v=20261225', { cache: 'no-cache' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     t = lerPrecos(await r.text());
   } catch (e) {
@@ -55,7 +57,7 @@ export async function montarCalculadora(raiz) {
     if (DEFEITOS[g] !== undefined) input.value = DEFEITOS[g];
     return el('div', { class: 'calc-campo' }, el('label', { htmlFor: 'c_' + g }, rot, ajuda ? el('small', {}, ajuda) : null), input);
   };
-  const afinar = el('details', { class: 'calc-afinar', open: modo === 'completo' }, el('summary', {}, 'Afinar o preço (opcional)'), el('div', { class: 'calc-grelha' }, ...AFINAR.map(campo)));
+  const afinar = el('details', { class: 'calc-afinar', open: modo === 'completo' }, el('summary', {}, 'Escolher o material (opcional)'), el('div', { class: 'calc-grelha' }, ...AFINAR.map(campo)));
   form.replaceChildren(el('div', { class: 'calc-grelha' }, ...RAPIDAS.map(campo)), afinar);
   const pre = new URLSearchParams(location.search);
   for (const k of ['superficie', 'cliente']) if (raiz.dataset[k] && form.elements[k]) form.elements[k].value = raiz.dataset[k];
@@ -76,8 +78,7 @@ export async function montarCalculadora(raiz) {
   const desc = (g, d) => t[g][d[g]]?.descricao || '—';
   const mensagem = (d, r) => ['Olá, fiz a estimativa na calculadora do site Lazar & Souza.', '',
     'Cliente: ' + desc('cliente', d), 'Superfície: ' + desc('superficie', d), 'Área: ' + (d.area || '—') + ' m²', 'Localização: ' + desc('localizacao', d),
-    'Material: ' + desc('material', d), 'Fornecimento: ' + desc('fornecimento', d), 'Superfície/suporte: ' + desc('suporte', d), 'Remoção: ' + desc('remocao', d), 'Acesso: ' + desc('acesso', d),
-    'Remates: ' + desc('remates', d), 'Prazo: ' + desc('urgencia', d), '',
+    'Material: ' + desc('material', d), 'Estado: ' + desc('suporte', d), '',
     r ? `Estimativa do site, sem IVA: ${intervalo(r.m2SemIva, '/m²')} · total ${intervalo(r.totalSemIva)}${r.autoliquidacao ? ' (autoliquidação)' : `. Com IVA (${r.iva}%): ${intervalo(r.m2ComIva, '/m²')} · total ${intervalo(r.totalComIva)}`}.` : '',
     'Posso enviar fotografias e a planta/medições.'].join('\n');
   const mostrarAcoes = (d, r) => {
@@ -96,13 +97,13 @@ export async function montarCalculadora(raiz) {
   };
 
   function atualizar() {
-    const d = Object.fromEntries(new FormData(form));
+    const d = { ...FIXOS, ...Object.fromEntries(new FormData(form)) };
     acoes.hidden = true;
     const r = calcular(d, t);
     if (atualizar.interagiu) medir(d, r);
     if (r.estado === 'invalido') {
       const rot = r.falta && ROTULOS[r.falta] ? ROTULOS[r.falta][0] : '';
-      res.replaceChildren(el('p', { class: 'calc-vazio' }, d.area || d.cliente || d.superficie ? (rot ? `Falta: ${rot}` : r.motivo) : 'Responda às 4 perguntas para ver o preço por m².'));
+      res.replaceChildren(el('p', { class: 'calc-vazio' }, d.area || d.cliente || d.superficie ? (rot ? `Falta: ${rot}` : r.motivo) : 'Responda às perguntas para ver o preço por m².'));
       return;
     }
     if (r.estado === 'abaixo_minimo') {
@@ -130,6 +131,7 @@ export async function montarCalculadora(raiz) {
         r.autoliquidacao ? null : el('p', {}, el('span', {}, `Por m², com IVA (${r.iva}%)`), el('b', {}, intervalo(r.m2ComIva, '/m²'))),
         r.autoliquidacao ? null : el('p', {}, el('span', {}, `Total com IVA (${r.iva}%)`), el('b', {}, intervalo(r.totalComIva)))),
       el('p', { class: 'calc-nota' }, r.naoSei ? `Com ${r.naoSei} resposta(s) «Não sei»: o mínimo é o preço se estiver tudo em bom estado e o máximo o pior caso. Responda para estreitar.` : `Intervalo de ±${r.margem}%. Valor final confirmado depois de vermos a obra.`),
+      el('p', { class: 'calc-nota' }, 'Acesso difícil, andaime ou muitos remates são avaliados na obra.'),
       ...r.notas.map((n) => el('p', { class: 'calc-nota' }, n)),
       el('p', { class: 'calc-nota' }, 'Depois de nos contactar, respondemos em 8 a 24 horas.'));
     mostrarAcoes(d, r);

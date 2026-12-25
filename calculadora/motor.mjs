@@ -132,7 +132,8 @@ export function calcular(entrada, t) {
 }
 
 function notaDe(i) {
-  if (i.chave === 'nao_sei') return i.grupo === 'suporte' ? 'Estado da superfície por confirmar: com fotografias confirmamos o valor.' : 'Se houver tela antiga a remover, o orçamento dessa remoção é combinado à parte.';
+  if (i.chave === 'nao_sei') return i.grupo === 'suporte' ? 'Estado da superfície por confirmar: com fotografias confirmamos o valor.' : 'Remoção de tela antiga, se existir, é orçamentada à parte.';
+  if (i.chave === 'antiga') return 'Remover a tela antiga, se for preciso, é orçamentado à parte depois de vermos a obra.';
   if (i.chave === 'tela_antiga') return 'Remoção da tela antiga: orçamento a combinar à parte, não incluído neste valor.';
   if (i.grupo === 'fornecimento') return 'Só mão de obra: o material é fornecido e entregue na obra pelo cliente, segundo a lista que enviamos.';
   if (i.chave === 'urgente') return 'Com água a entrar, pode ser preciso localizar a origem antes de impermeabilizar.';
