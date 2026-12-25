@@ -1036,7 +1036,7 @@ def gerar_obras_guias():
 def apresentacao():
     obras = "".join(
         f'<div class="ob"><img src="/assets/{a["img"]}" alt=""><div><h3>{e(a["h1"])}</h3><table>{"".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in a["ficha"])}</table></div></div>'
-        for a in obras_publicadas().values())
+        for a in list(obras_publicadas().values())[:5])  # uma página: as 5 primeiras
     pdf_passos = "".join(f"<div><b>{i}. {e(t)}</b>{e(d)}<em>Porquê: {e(p)}</em></div>" for i, (t, d, p) in enumerate(diagramas.PASSOS, 1))
     serv = [("g-obra-cobertura35-depois-03.webp", "Coberturas planas", "Edifícios, armazéns, pavilhões e moradias."), ("g-obra-queijas-depois-01.webp", "Terraços", "De moradias, de cobertura, sobre garagens e de condomínios."),
             ("g-parede-real-01.webp", "Paredes enterradas", "Obra nova, antes do aterro."), ("g-telhado-real-01.webp", "Tela asfáltica", "Uma ou duas camadas, acabamento mineral.")]
