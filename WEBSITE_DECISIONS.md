@@ -225,5 +225,5 @@ Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (n
 ## 2026-12-25: «Como é feita a obra» com fotografias reais (pedido da Valeria)
 - Os desenhos em corte foram substituídos por fotografias de obra, fase a fase (site e PDF).
 
-## 2026-12-25: obra de Via Longa em primeiro (pedido da Valeria)
-- Via Longa é a primeira obra real (início, /obras/, PDF). A Aroeira sai da página inicial e do PDF; a página própria mantém-se, no fim da lista. Fotografias sem metadados.
+## 2026-12-25: obra de Vialonga em primeiro (pedido da Valeria)
+- Vialonga é a primeira obra real (início, /obras/, PDF). A Aroeira sai da página inicial e do PDF; a página própria mantém-se, no fim da lista. Fotografias sem metadados.
