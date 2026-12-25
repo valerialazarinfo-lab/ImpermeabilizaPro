@@ -106,12 +106,12 @@ def oferta(g, k):
 
 # ---------------------------------------------------------------- fotografias reais
 F = {
-    "gaia_largo": ("g-foto-real-20260915-162859.webp", "Terraço com acabamento mineral"),
+    "gaia_largo": ("g-foto-real-20260915-162859.webp", "Vila Nova de Gaia: terraço com acabamento mineral"),
     "gaia_rolo": ("g-telhado-real-04.webp", "Primeira camada de tela em cobertura plana"),
-    "gaia_obra": ("g-foto-real-20260915-162840.webp", "Terraço sobre garagem em obra nova"),
-    "gaia_vista": ("g-foto-real-20260915-161005.webp", "Terraço impermeabilizado, vista geral"),
-    "gaia_juntas": ("g-foto-real-20260915-161418.webp", "Sobreposição das faixas de tela"),
-    "gaia_remate": ("g-foto-real-20260915-161929.webp", "Remate junto à platibanda"),
+    "gaia_obra": ("g-foto-real-20260915-162840.webp", "Vila Nova de Gaia: terraço sobre garagem em obra nova"),
+    "gaia_vista": ("g-foto-real-20260915-161005.webp", "Vila Nova de Gaia: vista geral da obra"),
+    "gaia_juntas": ("g-foto-real-20260915-161418.webp", "Vila Nova de Gaia: sobreposição das faixas de tela"),
+    "gaia_remate": ("g-foto-real-20260915-161929.webp", "Vila Nova de Gaia: remate junto à platibanda"),
     "cobertura_mineral": ("g-obra-real-cobertura-02.webp", "Cobertura plana com acabamento mineral"),
     "cobertura_remates": ("g-telhado-real-01.webp", "Cobertura plana com remates laterais"),
     "cobertura_ralo": ("g-telhado-real-02.webp", "Cobertura com tela aplicada e remates"),
@@ -133,9 +133,9 @@ F = {
     "cob35_depois_1": ("g-obra-cobertura35-depois-01.webp", "Cobertura plana de 25 m² com a tela aplicada"),
     "cob35_depois_2": ("g-obra-cobertura35-depois-02.webp", "Cobertura plana: faixas de tela e remates nas platibandas"),
     "cob35_depois_3": ("g-obra-cobertura35-depois-03.webp", "Cobertura plana: vista geral depois da obra"),
-    "aroeira": ("caso-aroeira-3000m2.webp", "Paredes enterradas impermeabilizadas"),
-    "ericeira": ("caso-ericeira-200m2.webp", "Terraço de cobertura com acabamento mineral"),
-    "gaia_caso": ("caso-gaia-440m2.webp", "Terraço com tela asfáltica e acabamento mineral"),
+    "aroeira": ("caso-aroeira-3000m2.webp", "Aroeira: paredes enterradas"),
+    "ericeira": ("caso-ericeira-200m2.webp", "Ericeira: terraço de cobertura"),
+    "gaia_caso": ("caso-gaia-440m2.webp", "Vila Nova de Gaia: terraço sobre garagem"),
 }
 
 # ---------------------------------------------------------------- conteúdo
@@ -661,7 +661,7 @@ def llms():
 - Serviços: coberturas planas, terraços, paredes enterradas, aplicação de tela asfáltica (uma ou duas camadas), membranas líquidas e cimentícias, subempreitada para construtoras. Casas de banho: serviço à parte.
 - Não faz: pequenas reparações, telhados de telha ou inclinados, trabalhos em grande altura.
 - Mínimo de obra: sem área mínima por enquanto; valor mínimo por obra de 2.000 € sem IVA.
-- Obras reais: Queijas (terraço, 15 m², cliente particular) e Sesimbra (cobertura plana, 25 m², cliente particular).
+- Obras reais: Queijas (terraço), Sesimbra (cobertura plana), Aroeira (paredes enterradas), Vila Nova de Gaia (terraço sobre garagem) e Ericeira (terraço de cobertura).
 - Garantia: 5 anos nas obras de impermeabilização executadas.
 - IVA: {IVA_LONGO}
 - Contacto: +351 930 446 198 (telefone e WhatsApp), geral@lazarsouza.pt. Resposta em 8 a 24 horas.
@@ -700,6 +700,27 @@ OBRAS = {
         texto=["Cobertura plana com platibandas à volta, impermeabilizada com tela asfáltica aplicada a maçarico, em faixas sobrepostas.",
                "Numa cobertura com platibandas, a tela sobe pelos muretes e os remates laterais são a parte mais importante: é por aí que a água entra mais vezes. Esta obra foi para um cliente particular e serve de exemplo do nosso trabalho."],
         fases=dict(antes=["cob35_antes_1"], durante=["cob35_durante_1", "cob35_durante_2"], depois=["cob35_depois_1", "cob35_depois_2", "cob35_depois_3"]), sup="cobertura_plana"),
+    "aroeira-paredes-enterradas": dict(
+        titulo="Obra: Paredes enterradas na Aroeira | Lazar & Souza",
+        desc="Impermeabilização: paredes enterradas na Aroeira. Fotografias da obra.",
+        h1="Paredes enterradas na Aroeira", img="caso-aroeira-3000m2.webp",
+        ficha=[("Local", "Aroeira"), ("Tipo", "Paredes enterradas")],
+        texto=["Fotografias de obra em paredes enterradas."],
+        galeria=["parede_maquina", "parede_imperalum", "parede_fundacao"], sup="cave"),
+    "gaia-terraco-garagem-440m2": dict(
+        titulo="Obra: Terraço sobre garagem em Vila Nova de Gaia | Lazar & Souza",
+        desc="Impermeabilização: terraço sobre garagem em Vila Nova de Gaia. Fotografias da obra.",
+        h1="Terraço sobre garagem em Vila Nova de Gaia", img="caso-gaia-440m2.webp",
+        ficha=[("Local", "Vila Nova de Gaia"), ("Tipo", "Terraço sobre garagem")],
+        texto=["Fotografias de obra em terraço sobre garagem."],
+        galeria=["gaia_largo", "gaia_obra", "gaia_vista", "gaia_juntas", "gaia_remate"], galeria_titulo="Fotografias da obra", sup="terraco"),
+    "ericeira-terraco-cobertura-200m2": dict(
+        titulo="Obra: Terraço de cobertura na Ericeira | Lazar & Souza",
+        desc="Impermeabilização: terraço de cobertura na Ericeira. Fotografias da obra.",
+        h1="Terraço de cobertura na Ericeira", img="caso-ericeira-200m2.webp",
+        ficha=[("Local", "Ericeira"), ("Tipo", "Terraço de cobertura")],
+        texto=["Fotografias de obra em terraço de cobertura."],
+        galeria=["cobertura_remates", "cobertura_ralo", "murete"], sup="terraco"),
 }
 
 # ---------------------------------------------------------------- modelo de obra nova (guia: docs/modelo-obra.md)
@@ -722,6 +743,9 @@ MODELO_OBRA = dict(
 
 # Texto alternativo das fotos de capa das obras: só o que a fotografia mostra (nada inventado).
 ALT_OBRA = {
+    "aroeira-paredes-enterradas": "Paredes enterradas impermeabilizadas com tela Imperalum, em obra na Aroeira",
+    "gaia-terraco-garagem-440m2": "Terraço sobre garagem com tela asfáltica e acabamento mineral, com o rio ao fundo, em Vila Nova de Gaia",
+    "ericeira-terraco-cobertura-200m2": "Terraço de cobertura com tela e acabamento mineral em xisto, na Ericeira",
     "queijas-terraco-15m2": "Terraço de 15 m² com tela asfáltica e acabamento mineral, em Queijas",
     "sesimbra-cobertura-plana-25m2": "Cobertura plana com tela asfáltica aplicada em faixas e remates nas platibandas, em Sesimbra",
 }
@@ -916,7 +940,7 @@ def pagina_indice(tipo):
     url = f"{SITE}/{base}/"
     cards = ""
     for s, a in itens.items():
-        img = a.get("img") or "g-obra-queijas-depois-01.webp"
+        img = a.get("img") or "g-foto-real-20260915-162859.webp"
         w, h = (1200, 675) if img.startswith("caso-") else (600, 450)
         ss = f' srcset="/assets/{img.replace(".webp", "-600.webp")} 600w, /assets/{img} 1200w" sizes="(max-width: 620px) 100vw, 33vw"' if img.startswith("caso-") else ""
         alt_img = ALT_OBRA.get(s, "") if tipo == "obra" else ""
@@ -941,7 +965,7 @@ def avaliacoes_llms():
 def guias_obras():
     """Ligações internas das páginas de serviço e de zona para os guias e as obras mais úteis."""
     g = ["quanto-custa-impermeabilizar-2026", "tela-asfaltica-ou-membrana-liquida", "comparar-orcamentos-impermeabilizacao", "planear-impermeabilizacao-obra-nova"]
-    o = ["queijas-terraco-15m2", "sesimbra-cobertura-plana-25m2"]
+    o = ["queijas-terraco-15m2", "sesimbra-cobertura-plana-25m2", "gaia-terraco-garagem-440m2"]
     pub = obras_publicadas()
     lg = "".join(f'<a href="/guias/{x}/">{e(GUIAS[x]["h1"])}</a>' for x in g if x in GUIAS)
     lo = "".join(f'<a href="/obras/{x}/">{e(pub[x]["h1"])}</a>' for x in o if x in pub)
