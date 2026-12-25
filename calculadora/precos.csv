@@ -19,24 +19,29 @@ cliente;outra;Outra entidade (pública, IPSS, associação);0;0;iva;;IVA à taxa
 fornecimento;nos;Nós (com material);1;1;fator;;Referência base
 fornecimento;cliente;O cliente (só mão de obra);0,53;0,53;fator;nota;Rácio de uma obra real (2026): preço com material do cliente ÷ preço com material. Confirmar com o Vinícius (pergunta 24)
 escala;1;Até 199 m²;1;1;fator;;Referência base
-escala;200;De 200 a 499 m²;0,95;0,95;fator;;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
-escala;500;De 500 a 999 m²;0,9;0,9;fator;;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
-escala;1000;1000 m² ou mais;0,9;0,9;fator;;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
+escala;200;De 200 a 499 m²;0,95;0,95;fator;;Decisão da Valeria (2026-12-25): preços competitivos
+escala;500;De 500 a 999 m²;0,88;0,88;fator;;Decisão da Valeria (2026-12-25): pequeno desconto em áreas grandes
+escala;1000;1000 m² ou mais;0,85;0,85;fator;;Decisão da Valeria (2026-12-25): desconto em áreas grandes
+escala_empresa;1;Empresas: até 149 m²;1;1;fator;;Decisão da Valeria (2026-12-25): preço competitivo para construtoras em áreas grandes
+escala_empresa;150;Empresas: de 150 a 299 m²;0,85;0,85;fator;;Decisão da Valeria (2026-12-25): preço competitivo para construtoras em áreas grandes
+escala_empresa;300;Empresas: de 300 a 499 m²;0,75;0,75;fator;;Decisão da Valeria (2026-12-25): preço competitivo para construtoras em áreas grandes
+escala_empresa;500;Empresas: de 500 a 999 m²;0,68;0,68;fator;;Decisão da Valeria (2026-12-25): preço competitivo para construtoras em áreas grandes
+escala_empresa;1000;Empresas: 1000 m² ou mais;0,64;0,64;fator;;Decisão da Valeria (2026-12-25): preço competitivo para construtoras em áreas grandes
 superficie;cobertura_plana;Cobertura plana (não transitável);1;1;fator;materiais:tela_1|tela_2|membrana_liquida,recomendado:tela_2;Referência base (fator 1)
 superficie;terraco;Terraço transitável;1;1;fator;materiais:tela_1|tela_2|membrana_liquida|cimenticia,recomendado:tela_2;Referência base (fator 1). Acabamento/proteção escolhido à parte
-superficie;varanda;Varanda;1;1,1;fator;materiais:membrana_liquida|cimenticia|tela_1,recomendado:membrana_liquida;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
+superficie;varanda;Varanda;1;1,1;fator;materiais:membrana_liquida|cimenticia|tela_1,recomendado:membrana_liquida;Decisão da Valeria (2026-12-25): preços competitivos
 superficie;cave;Cave, garagem ou parede enterrada;1,15;1,2;fator;materiais:tela_1|tela_2|cimenticia|membrana_liquida,recomendado:tela_1;Decisão comercial (2026-12-06, Vinícius): parede enterrada com 1 camada de tela reforçada, a partir dos custos internos confirmados (não publicados)
-superficie;parede_exterior;Parede exterior / fachada (até 1.º piso);1,85;2;fator;materiais:cimenticia|membrana_liquida,recomendado:cimenticia,avaliacao;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
+superficie;parede_exterior;Parede exterior / fachada (até 1.º piso);1,85;2;fator;materiais:cimenticia|membrana_liquida,recomendado:cimenticia,avaliacao;Decisão da Valeria (2026-12-25): preços competitivos
 superficie;casa_banho;Casa de banho ou zona interior (serviço à parte);0;0;fator;servico_a_parte;Decisão do negócio (2026-11-13): serviço à parte, orçamentado após avaliação; o mínimo de m² não se aplica
-material;tela_1;Tela asfáltica, 1 camada;20;20;€/m²;;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
-material;tela_2;Tela asfáltica, 2 camadas (sistema multicamada);32;32;€/m²;;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
-material;membrana_liquida;Membrana líquida (poliuretano);25;35;€/m²;;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
+material;tela_1;Tela asfáltica, 1 camada;20;20;€/m²;;Decisão da Valeria (2026-12-25): preços competitivos
+material;tela_2;Tela asfáltica, 2 camadas (sistema multicamada);32;32;€/m²;;Decisão da Valeria (2026-12-25): preços competitivos
+material;membrana_liquida;Membrana líquida (poliuretano);25;35;€/m²;;Decisão da Valeria (2026-12-25): preços competitivos
 material;cimenticia;Membrana cimentícia flexível;18;30;€/m²;;HIPÓTESE. Única referência: casadosasfaltos.com tabela de concursos 2021 (argamassa semiflexível ~18 €/m², desatualizada)
 material;nao_sei;Não sei — recomendem a melhor solução;0;0;€/m²;nao_sei;Usa o intervalo de todos os materiais aceites na superfície escolhida
-suporte;bom;Está em boas condições;0;0;€/m²;;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
-suporte;renovacao;Precisa de pequenas reparações;2;4;€/m²;;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
-suporte;antiga;Tem tela antiga ou está muito degradado;2;4;€/m²;nota;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
-suporte;nao_sei;Não sei;0;3;€/m²;nota,nao_sei;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
+suporte;bom;Está em boas condições;0;0;€/m²;;Decisão da Valeria (2026-12-25): preços competitivos
+suporte;renovacao;Precisa de pequenas reparações;2;4;€/m²;;Decisão da Valeria (2026-12-25): preços competitivos
+suporte;antiga;Tem tela antiga ou está muito degradado;2;4;€/m²;nota;Decisão da Valeria (2026-12-25): preços competitivos
+suporte;nao_sei;Não sei;0;3;€/m²;nota,nao_sei;Decisão da Valeria (2026-12-25): preços competitivos
 remocao;nenhuma;Não há sistema antigo a remover;0;0;€/m²;;Referência base
 remocao;tela_antiga;Remover tela ou membrana antiga (orçamento à parte);0;0;€/m²;nota;Decisão comercial (2026-12-06, Vinícius): a remoção depende da quantidade, contentor e meios; é sempre orçamentada à parte, depois de ver a obra
 remocao;nao_sei;Não sei;0;0;€/m²;nota,nao_sei;Decisão comercial (2026-12-06, Vinícius): remoção orçamentada à parte
@@ -52,6 +57,6 @@ urgencia;semanas;Nas próximas semanas;0;5;%;;HIPÓTESE
 urgencia;urgente;Urgente — está a entrar água;5;15;%;nota;HIPÓTESE. Infiltração ativa pode precisar de diagnóstico antes
 localizacao;lisboa;Distrito de Lisboa;0;0;%;;Decisão comercial (2026-12-06, Vinícius): referência base; deslocação já incluída no preço
 localizacao;margem_sul;Margem Sul;0;5;%;;HIPÓTESE (deslocação)
-localizacao;santarem;Distrito de Santarém;0;5;%;;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
-localizacao;leiria;Distrito de Leiria;0;5;%;;Proposta 2026-12-25 (pedido da Valeria, a aprovar): preços competitivos
+localizacao;santarem;Distrito de Santarém;0;5;%;;Decisão da Valeria (2026-12-25): preços competitivos
+localizacao;leiria;Distrito de Leiria;0;5;%;;Decisão da Valeria (2026-12-25): preços competitivos
 localizacao;fora;Outra zona do país;0;0;%;avaliacao;Fora da zona habitual: confirmar deslocação

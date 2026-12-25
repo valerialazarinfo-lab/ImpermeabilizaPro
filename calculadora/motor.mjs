@@ -48,9 +48,10 @@ const med = (i) => (i.min + i.max) / 2;
 const arred = (v, passo) => Math.round(v / passo) * passo;
 const cfg = (t, k) => t.config[k].min;
 
-export function fatorEscala(area, t) {
+export function fatorEscala(area, t, cliente) {
+  const tabela = cliente === 'empresa' && t.escala_empresa ? t.escala_empresa : t.escala;
   let melhor = null;
-  for (const e of Object.values(t.escala)) if (area >= Number(e.chave) && (!melhor || Number(e.chave) > Number(melhor.chave))) melhor = e;
+  for (const e of Object.values(tabela)) if (area >= Number(e.chave) && (!melhor || Number(e.chave) > Number(melhor.chave))) melhor = e;
   return melhor ? med(melhor) : 1;
 }
 
@@ -97,7 +98,7 @@ export function calcular(entrada, t) {
   const extras = EXTRAS.map((g) => esc[g]);
   const valor = (i, lado) => (i.regras.includes('nao_sei') ? i[lado === 'baixo' ? 'min' : 'max'] : med(i));
   const fatorPreco = cfg(t, 'fator_preco_entrada');
-  const escala = fatorEscala(area, t);
+  const escala = fatorEscala(area, t, entrada.cliente);
   const semIvaLado = (lado) => {
     const porM2 = (lado === 'baixo' ? matBaixo : matAlto) * med(esc.superficie) * med(esc.fornecimento) + extras.filter((i) => i.unidade === '€/m²').reduce((s, i) => s + valor(i, lado), 0);
     const fator = extras.filter((i) => i.unidade === '%').reduce((f, i) => f * (1 + valor(i, lado) / 100), 1);

@@ -59,7 +59,15 @@ test('economia de escala: €/m² desce com a área', () => {
   const a = pm(150), b = pm(600), c = pm(2000);
   assert.ok(a > b && b >= c, `${a} > ${b} >= ${c}`);
   assert.equal(fatorEscala(99, t), 1);
-  assert.equal(fatorEscala(1000, t), 0.9);
+  assert.equal(fatorEscala(1000, t), 0.85);
+});
+
+test('construtoras: desconto maior em áreas grandes, particulares mantêm o padrão', () => {
+  const de = (cliente, area) => calcular({ ...base, cliente, area, superficie: 'terraco', remates: 'poucos' }, t).m2SemIva;
+  assert.deepEqual(de('empresa', 100), de('particular', 100));
+  assert.deepEqual(de('particular', 300), { min: 29, max: 32 });
+  assert.deepEqual(de('empresa', 300), { min: 23, max: 25 });
+  assert.ok(de('empresa', 500).max <= 23 && de('empresa', 1000).min >= 19);
 });
 
 test('abaixo do mínimo não dá preço', () => {
