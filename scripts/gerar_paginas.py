@@ -456,9 +456,9 @@ def og_img(chave):
 
 
 
-# ---------------------------------------------------------------- «Como é feita a obra» (desenhos em corte, scripts/diagramas.py)
+# ---------------------------------------------------------------- «Como é feita a obra» (fotografias por fase, scripts/diagramas.py)
 COMO_TITULOS = {
-    "cobertura": ("Camada a camada", "Do suporte ao acabamento. Os números do desenho são os da lista."),
+    "cobertura": ("Camada a camada", "Do suporte ao acabamento, em fotografias de obra."),
     "terraco": ("Camada a camada", "Num terraço transitável, a tela fica protegida por pavimento ou proteção pesada."),
     "parede": ("Camada a camada", "A impermeabilização fica do lado do terreno, protegida antes do aterro."),
 }
@@ -478,8 +478,7 @@ def como_home():
     bloco = ('<!-- como:inicio -->\n<section class="h-sec" id="como"><div class="wrap"><h2>Como é feita a obra</h2>'
              '<p class="h-lead">Sabe o que vai ser aplicado, por que ordem e porquê. Sem surpresas na obra.</p>'
              f'{diagramas.bloco("cobertura", t, intro, nota=True)}'
-             '<h3 style="margin-top:26px">Em cinco passos</h3>' + diagramas.passos_html() +
-             '<p style="margin-top:16px"><a class="btn outline big" href="/como-e-feita-a-obra/">Ver terraços e paredes enterradas em corte</a></p></div></section>\n<!-- como:fim -->')
+                          '<p style="margin-top:16px"><a class="btn outline big" href="/como-e-feita-a-obra/">Ver terraços e paredes enterradas</a></p></div></section>\n<!-- como:fim -->')
     if "<!-- como:inicio -->" in s:
         s = re.sub(r"<!-- como:inicio -->.*?<!-- como:fim -->", lambda m: bloco, s, flags=re.S)
     else:
@@ -490,7 +489,7 @@ def como_home():
 def pagina_como():
     url = f"{SITE}/como-e-feita-a-obra/"
     titulo = "Como é feita a impermeabilização: passo a passo | Lazar & Souza"
-    desc = "Veja em desenhos como se impermeabiliza uma cobertura, um terraço e uma parede enterrada: o que se aplica, por que ordem e porquê."
+    desc = "Veja em fotografias como se impermeabiliza uma cobertura, um terraço e uma parede enterrada: o que se aplica, por que ordem e porquê."
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Como é feita a obra", "item": url}]}
     wa = WA_BASE + urllib.parse.quote("Olá, vi como fazem a impermeabilização e gostaria de pedir uma proposta. A obra tem cerca de [m²] e fica em [localidade].")
     corpo = ('<section class="h-hero slim h-hero-texto"><div class="wrap"><p class="h-crumbs"><a href="/">Início</a> › Como é feita a obra</p>'
@@ -500,7 +499,7 @@ def pagina_como():
              f'<section class="h-sec"><div class="wrap"><h2>Terraço</h2>{diagramas.bloco("terraco", *COMO_TITULOS["terraco"], nota=False)}</div></section>'
              f'<section class="h-sec soft"><div class="wrap"><h2>Parede enterrada</h2>{diagramas.bloco("parede", *COMO_TITULOS["parede"], nota=True)}</div></section>'
              '<section class="h-sec"><div class="wrap narrow h-artigo"><h2>Cada obra é avaliada</h2>'
-             '<p>Estes desenhos são esquemas ilustrativos, sem escala. O sistema certo para a sua obra depende do suporte, dos remates e do sistema que lá está. Envie fotografias e medidas e dizemos-lhe o que aplicar.</p>'
+             '<p>O sistema certo para a sua obra depende do suporte, dos remates e do sistema que lá está. Envie fotografias e medidas e dizemos-lhe o que aplicar.</p>'
              f'<div class="h-cta"><div><h2>Tem uma obra para orçamentar?</h2><p>Envie medidas e fotografias. Respondemos com preço por m² e total.</p></div>'
              f'<a class="btn whatsapp big wa-direct" data-placement="cta_como" href="{wa}" target="_blank" rel="noopener noreferrer">Pedir proposta pelo WhatsApp</a></div>'
              '<p style="margin-top:14px"><a href="/calculadora/">Calcular o preço por m²</a> · <a href="/assets/apresentacao-lazar-souza.pdf" download>Descarregar a apresentação (PDF)</a></p></div></section>')
@@ -597,7 +596,7 @@ def pagina(slug, p):
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261225b">
-<link rel="stylesheet" href="/assets/b2b.css?v=20261220-premium3d3">
+<link rel="stylesheet" href="/assets/b2b.css?v=20261225-fotos">
 <script type="application/ld+json">{json.dumps(serv, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
@@ -1003,7 +1002,7 @@ def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large"
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
 <link rel="stylesheet" href="/calculadora/calc.css?v=20261225b">
-<link rel="stylesheet" href="/assets/b2b.css?v=20261220-premium3d3">
+<link rel="stylesheet" href="/assets/b2b.css?v=20261225-fotos">
 {"".join(f'<script type="application/ld+json">{json.dumps(l, ensure_ascii=False)}</script>' for l in lds)}
 </head>
 <body class="pagina-b2b">
@@ -1049,7 +1048,7 @@ h2{{font-size:24px;margin:0 0 4px;color:#0a2340}}.lead{{color:#4a5e6f;margin:0 0
 .ob table{{font-size:11.5px;border-collapse:collapse}}.ob th{{text-align:left;color:#4a5e6f;padding:2px 8px 2px 0;font-weight:600}}.ob td{{padding:2px 0}}
 .price-table{{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}}.price-table th,.price-table td{{padding:7px 8px;border-bottom:1px solid #e1e8ee;text-align:left}}.price-table thead th{{background:#0a2340;color:#fff}}.price-table small{{display:block;color:#5b6d7c;font-weight:400}}.sr-only{{display:none}}
 .passos{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;margin-top:10px}}.passos div{{background:#f3f6f9;border-radius:8px;padding:9px}}.passos b{{display:block;font-size:13px}}
-.corte svg{{width:100%;height:auto;display:block;border-radius:12px}}.corte{{margin:6px 0 10px}}.corte.peq{{width:74%;margin:4px auto 8px}}.h-leg{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;font-size:11px}}.h-leg li{{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start}}.h-leg b{{display:block;color:#0a2340;font-size:11.5px}}.h-leg span:not(.h-num){{color:#4a5866;line-height:1.35}}.h-num{{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#c49a3c;color:#fff;font-weight:800;font-size:11.5px}}.pas5{{display:grid;gap:6px;font-size:12px}}.pas5 div{{background:#f3f6f9;border-radius:8px;padding:7px 10px}}.pas5 b{{display:block;font-size:13px}}.pas5 em{{display:block;color:#0c7357;font-style:normal;font-size:11.5px;margin-top:2px}}
+.corte svg{{width:100%;height:auto;display:block;border-radius:12px}}.corte{{margin:6px 0 10px}}.corte.peq{{width:74%;margin:4px auto 8px}}.h-leg{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;font-size:11px}}.h-leg li{{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start}}.h-leg b{{display:block;color:#0a2340;font-size:11.5px}}.h-leg span:not(.h-num){{color:#4a5866;line-height:1.35}}.h-num{{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#c49a3c;color:#fff;font-weight:800;font-size:11.5px}}.h-fases{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}}.h-fases img{{width:100%;height:42mm;object-fit:cover;border-radius:8px;display:block}}.h-fases div{{font-size:11px;margin-top:4px}}.h-fases p{{margin:2px 0 0;color:#4a5866;line-height:1.35}}.h-fases b{{color:#0a2340;margin-left:6px}}.pas5{{display:grid;gap:6px;font-size:12px}}.pas5 div{{background:#f3f6f9;border-radius:8px;padding:7px 10px}}.pas5 b{{display:block;font-size:13px}}.pas5 em{{display:block;color:#0c7357;font-style:normal;font-size:11.5px;margin-top:2px}}
 .nota{{font-size:10.5px;color:#5b6d7c;line-height:1.45}}
 .rod{{position:absolute;left:15mm;right:15mm;bottom:10mm;display:flex;justify-content:space-between;font-size:10.5px;color:#5b6d7c;border-top:1px solid #e1e8ee;padding-top:6px}}
 .fim{{background:#0a2340;color:#fff;border-radius:12px;padding:14px 16px;margin-top:14px}}.fim b{{font-size:18px}}
@@ -1064,10 +1063,8 @@ h2{{font-size:24px;margin:0 0 4px;color:#0a2340}}.lead{{color:#4a5e6f;margin:0 0
 <div class="para"><div><b>Construtoras e empreiteiros</b>Subempreitada com material e mão de obra, ou só execução.</div><div><b>Condomínios e administrações</b>Proposta com preço por m² e total para a assembleia.</div><div><b>Empresas e armazéns</b>Coberturas planas de grande área.</div><div><b>Particulares</b>Terraços e coberturas de moradias e prédios próprios.</div></div>
 <p class="nao">Não fazemos pequenas reparações, telhados de telha nem trabalhos em grande altura.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
 <section class="pg"><h2>Obras reais</h2><p class="lead">Obras para construtoras, condomínios e particulares.</p>{obras}<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
-<section class="pg"><h2>Como é feita a obra</h2><p class="lead">Cobertura plana em corte: o que se aplica, por que ordem e porquê.</p><div class="corte">{diagramas.svg("cobertura")}</div>{diagramas.legenda(diagramas.LEG_COBERTURA)}
-<p class="nota">Esquema ilustrativo, sem escala: as espessuras estão exageradas para se verem.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
-<section class="pg"><h2>Em cinco passos, e porquê</h2><div class="pas5">{pdf_passos}</div><h2 style="margin-top:14px;font-size:20px">Parede enterrada, em corte</h2><div class="corte peq">{diagramas.svg("parede")}</div>
-{diagramas.legenda(diagramas.LEG_PAREDE)}<p class="nota">Esquema ilustrativo, sem escala. Em terrenos com água, a drenagem é definida no projeto.</p><div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
+<section class="pg"><h2>Como é feita a obra</h2><p class="lead">Cobertura plana, fase a fase: o que se aplica, por que ordem e porquê.</p>{diagramas.fotos("cobertura", pdf=True)}<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
+<section class="pg"><h2>Em cinco passos, e porquê</h2><div class="pas5">{pdf_passos}</div><h2 style="margin-top:14px;font-size:20px">Parede enterrada</h2>{diagramas.fotos("parede", pdf=True)}<div class="rod"><span>Lazar &amp; Souza</span><span>930 446 198 · lazarsouza.pt</span></div></section>
 <section class="pg"><h2>Preços de referência por m²</h2><p class="lead">Material e mão de obra, com acesso fácil. Preços claros desde o primeiro contacto. Áreas maiores têm preço por m² ligeiramente mais baixo.</p>
 {tabela_precos(PRECOS_TERRACO)}
 <p class="nota">Valores indicativos ({HOJE}); não são orçamento. {e(IVA_LONGO)} O valor final é confirmado depois de vermos a obra.</p>
