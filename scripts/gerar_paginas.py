@@ -64,7 +64,8 @@ def linha(g, k):
 
 
 # Preço médio publicado nas tabelas e dados estruturados (decisão da Valeria, 20-12-2026). A calculadora continua a usar o CSV e dá valores dentro destes intervalos.
-PUBLICO = {("material", "tela_1"): (15, 20), ("material", "tela_2"): (20, 35)}
+PUBLICO = {("material", "tela_1"): (15, 20), ("material", "tela_2"): (18, 32),
+           ("mo", "tela_1"): (6, 8), ("mo", "tela_2"): (12, 14)}  # tabela revista pela Valeria a 25-12-2026
 
 
 def faixa(g, k):
@@ -577,7 +578,7 @@ def pagina(slug, p):
     corpo += (f'<section class="h-sec soft"><div class="wrap"><div class="h-cta"><div><h2>Tem uma obra para orçamentar?</h2><p>Envie medidas e fotografias. Respondemos com preço por m² e total.</p></div>'
               f'<a class="btn whatsapp big wa-direct" data-placement="cta_final" href="{wa}" target="_blank" rel="noopener noreferrer">Pedir proposta pelo WhatsApp</a></div>'
               f'<h2 style="margin-top:28px;font-size:1.2rem">Outros serviços</h2><div class="h-links">{links}</div><h2 style="margin-top:20px;font-size:1.2rem">Zonas</h2><div class="h-links">{zonas}</div>{guias_obras()}</div></section>')
-    modulo = '<script type="module" src="/calculadora/widget.mjs?v=20261225-simples"></script>' if 'data-calc ' in calc or 'data-calc>' in calc else ""
+    modulo = '<script type="module" src="/calculadora/widget.mjs?v=20261225b"></script>' if 'data-calc ' in calc or 'data-calc>' in calc else ""
     return f'''<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -595,7 +596,7 @@ def pagina(slug, p):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
-<link rel="stylesheet" href="/calculadora/calc.css?v=20261225-espaco">
+<link rel="stylesheet" href="/calculadora/calc.css?v=20261225b">
 <link rel="stylesheet" href="/assets/b2b.css?v=20261220-premium3d3">
 <script type="application/ld+json">{json.dumps(serv, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>
@@ -932,7 +933,7 @@ def pagina_artigo(caminho, a, tipo):
             f'<div class="wrap"><p class="h-crumbs"><a href="/">Início</a> › <a href="{crumbs_url}">{crumbs_nome}</a></p><p class="h-eyebrow">{"OBRA REAL" if tipo == "obra" else "GUIA"}</p><h1>{e(a["h1"])}</h1><p class="h-sub">{e(a["desc"])}</p>'
             f'<p><a class="btn whatsapp big" href="#pedido">Ver preço para a minha obra</a> <a class="h-tel" href="tel:+351930446198" data-track="phone_hero">930 446 198</a></p></div></section>')
     chave_og = a.get("og") or {"caso-aroeira-3000m2.webp": "aroeira", "caso-gaia-440m2.webp": "gaia_caso", "caso-ericeira-200m2.webp": "ericeira"}.get(a.get("img", ""))
-    return cabeca(a["titulo"], a["desc"], url, lds, imagem=og_img(chave_og) if chave_og else None) + f"<main id=\"conteudo\">\n{hero}\n{corpo}\n</main>\n<footer></footer>\n<script type=\"module\" src=\"/calculadora/widget.mjs?v=20261225-simples\"></script>\n</body>\n</html>\n"
+    return cabeca(a["titulo"], a["desc"], url, lds, imagem=og_img(chave_og) if chave_og else None) + f"<main id=\"conteudo\">\n{hero}\n{corpo}\n</main>\n<footer></footer>\n<script type=\"module\" src=\"/calculadora/widget.mjs?v=20261225b\"></script>\n</body>\n</html>\n"
 
 
 def pagina_indice(tipo):
@@ -1001,7 +1002,7 @@ def cabeca(titulo, desc, url, lds, robots="index,follow,max-image-preview:large"
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="/assets/hero-obra-terraco-800.webp" imagesrcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/style.css?v=20261207-premium6">
-<link rel="stylesheet" href="/calculadora/calc.css?v=20261225-espaco">
+<link rel="stylesheet" href="/calculadora/calc.css?v=20261225b">
 <link rel="stylesheet" href="/assets/b2b.css?v=20261220-premium3d3">
 {"".join(f'<script type="application/ld+json">{json.dumps(l, ensure_ascii=False)}</script>' for l in lds)}
 </head>
@@ -1221,7 +1222,7 @@ def pagina_404():
              '<a class="btn outline big" href="tel:+351930446198" data-track="phone_calculadora">Ligar</a><a class="btn outline big calc-email" id="calcEmail" href="mailto:geral@lazarsouza.pt">Enviar por email (com plantas)</a></div></div>'
              f'<h2 style="margin-top:28px;font-size:1.2rem">Serviços</h2><div class="h-links">{servicos}</div></div></section>')
     head = cabeca("Página não encontrada | Lazar & Souza", "Esta página não existe. Veja o preço por m² da sua obra ou escolha o serviço.", SITE + "/", [], robots="noindex,follow")
-    fim = '</main>\n<footer></footer>\n<script type="module" src="/calculadora/widget.mjs?v=20261225-simples"></script>\n</body>\n</html>\n'
+    fim = '</main>\n<footer></footer>\n<script type="module" src="/calculadora/widget.mjs?v=20261225b"></script>\n</body>\n</html>\n'
     (RAIZ / "404.html").write_text(head + '<main id="conteudo">\n' + corpo + '\n' + fim, encoding="utf-8")
 
 

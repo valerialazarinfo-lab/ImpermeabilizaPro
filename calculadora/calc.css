@@ -24,6 +24,8 @@
 .calc-legal{font-size:.78rem;color:#5b6d7c;margin:0;line-height:1.45}
 @media(max-width:560px){.calc-grelha{grid-template-columns:1fr}.calc-acoes{grid-template-columns:1fr}}
 .calc-acoes .calc-email{grid-column:1/-1}
+/* Depois de carregar, a reserva de espaço deixa de se aplicar (nunca fica um buraco branco) */
+.calc [data-calc-form]:has(select){min-height:0!important}
 /* Reserva o espaço da calculadora antes de carregar (evita a página «saltar», CLS) */
 .calc[data-modo="rapido"] [data-calc-form]{min-height:395px}
 .calc[data-modo="completo"] [data-calc-form]{min-height:588px}

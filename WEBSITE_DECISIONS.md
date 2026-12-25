@@ -217,3 +217,7 @@ Decisão da Valeria: o site deixa de ter duas marcas. O nome é Lazar & Souza (n
 - Calculadora com perguntas básicas: superfície, área, estado, zona, cliente; material opcional. Acesso, remates, prazo, remoção e fornecimento deixam de ser perguntados.
 - Terraço/cobertura com 2 camadas: cerca de 30–34 €/m² sem IVA (até 199 m²), 29–32 (200–499), 27–30 (500+). Máximo abaixo de 40.
 - Parede exterior passa a avaliação, sem preço automático.
+
+## 2026-12-25: tabela revista e desconto em áreas grandes (decisão da Valeria)
+- Tabela pública (sem IVA): 1 camada 15–20; 2 camadas 18–32; só mão de obra 1 camada 6–8, 2 camadas 12–14.
+- Calculadora: particulares e condomínios mantêm o padrão, com pequeno desconto a partir de 500 m²; empresas e construtoras têm escala própria (`escala_empresa`) a partir de 150 m².
