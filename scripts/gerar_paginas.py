@@ -360,7 +360,7 @@ PAGINAS = {
         inclui=[("Preço base", "Material e mão de obra por m²."), ("Acréscimos", "Somam-se quando se aplicam."),
                 ("Escala", "Acima de 200 m² o preço por m² desce ligeiramente."), ("IVA", IVA_CURTO)],
         texto=[f"Os preços são indicativos para obras, com acesso fácil, na zona de Lisboa e Oeste. Os preços são iguais aos da calculadora."],
-        precos=PRECOS_TODOS, faq=[FAQ_IVA, FAQ_MIN, ("O preço inclui deslocação?", "Na zona de Sobral de Monte Agraço e Oeste, sim. Para o resto do raio de 150 km pode haver um pequeno acréscimo, que a calculadora já inclui. No Algarve, a deslocação é confirmada no orçamento.")],
+        precos=PRECOS_TODOS, faq=[FAQ_IVA, FAQ_MIN, ("O preço inclui deslocação?", "Na zona de Sobral de Monte Agraço e Oeste, sim. Nas outras zonas de Lisboa, Margem Sul, Santarém e Ribatejo pode haver um pequeno acréscimo, que a calculadora já inclui. No Algarve, a deslocação é confirmada no orçamento.")],
         servico="Impermeabilização", oferta=("material", "tela_1")),
 }
 
@@ -665,7 +665,7 @@ def llms():
 - Serviços: coberturas planas, terraços, paredes enterradas, aplicação de tela asfáltica (uma ou duas camadas), membranas líquidas e cimentícias, subempreitada para construtoras. Casas de banho: serviço à parte.
 - Não faz: pequenas reparações, telhados de telha ou inclinados, trabalhos em grande altura.
 - Mínimo de obra: sem área mínima por enquanto; valor mínimo por obra de 2.000 € sem IVA.
-- Obras reais: Aroeira (mais de 3.000 m² de paredes enterradas, tela Imperalum), Vila Nova de Gaia (terraço sobre garagem, 440 m², duas camadas), Ericeira (terraço de cobertura, cerca de 200 m²).
+- Obras reais: Vialonga (terraço para campo de jogos, duas camadas de tela asfáltica), Aroeira (mais de 3.000 m² de paredes enterradas, tela Imperalum), Vila Nova de Gaia (terraço sobre garagem, 440 m², duas camadas), Ericeira (terraço de cobertura, cerca de 200 m²).
 - Garantia: 5 anos nas obras de impermeabilização executadas.
 - IVA: {IVA_LONGO}
 - Contacto: +351 930 446 198 (telefone e WhatsApp), geral@lazarsouza.pt. Resposta em 8 a 24 horas.
