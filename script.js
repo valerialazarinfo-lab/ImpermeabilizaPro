@@ -464,7 +464,7 @@ addEventListener(
 );
 
 const mobileContact = document.getElementById("mobileContact");
-const hero = document.querySelector(".hero");
+const hero = document.querySelector(".h-hero, .calc-hero, .hero");
 if (mobileContact && hero && "IntersectionObserver" in window) {
   let heroPassed = false;
   const blockers = new Set();
@@ -497,6 +497,15 @@ if (mobileContact && hero && "IntersectionObserver" in window) {
       },
       { threshold: 0 },
     ).observe(el);
+  }
+  // Na página da calculadora a barra não tapa o formulário nem o resultado.
+  const calc = document.querySelector(".calc-page [data-calc]");
+  if (calc) {
+    new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) blockers.add("calc");
+      else blockers.delete("calc");
+      render();
+    }).observe(calc);
   }
   document.querySelector(".mobile-menu")?.addEventListener("toggle", render);
   window.addEventListener("ip:consent-panel", render);
