@@ -392,27 +392,27 @@ LOCAIS = {
     "odivelas": dict(nome="Odivelas", nova=True,
         freg=["Odivelas", "Pontinha e Famões", "Póvoa de Santo Adrião e Olival Basto", "Ramada e Caneças"],
         fatores=[("Prédios e condomínios", "Terraços de cobertura de prédios em Odivelas, Póvoa de Santo Adrião e Ramada."), ("Caves e garagens", "Garagens e caves de condomínios, onde a água entra por paredes enterradas e juntas.")]),
-    "amadora": dict(nome="Amadora", em="na", nova=True,
+    "amadora": dict(nome="Amadora", em="na", de="da", nova=True,
         freg=["Águas Livres", "Alfragide", "Encosta do Sol", "Falagueira-Venda Nova", "Mina de Água", "Venteira"],
         fatores=[("Prédios e condomínios", "Concelho muito urbano: sobretudo terraços de cobertura de prédios e garagens de condomínios."), ("Comércio e serviços", "Coberturas planas de edifícios de comércio e serviços, por exemplo em Alfragide.")]),
-    "lourinha": dict(nome="Lourinhã", em="na", nova=True,
+    "lourinha": dict(nome="Lourinhã", em="na", de="da", nova=True,
         freg=["Lourinhã e Atalaia", "Miragaia e Marteleira", "Moita dos Ferreiros", "Reguengo Grande", "Ribamar", "Santa Bárbara", "São Bartolomeu dos Galegos e Moledo", "Vimeiro"],
         fatores=[("Perto do mar", "Em Ribamar e na costa, o vento e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as."), ("Armazéns agrícolas", "Coberturas planas de armazéns e pavilhões agrícolas com grandes áreas.")]),
-    "cadaval": dict(nome="Cadaval", em="no", nova=True,
+    "cadaval": dict(nome="Cadaval", em="no", de="do", nova=True,
         freg=["Alguber", "Cadaval e Pêro Moniz", "Lamas e Cercal", "Painho e Figueiros", "Peral", "Vermelha", "Vilar"],
         fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões agrícolas com grandes áreas."), ("Chuva com vento", "No Oeste a chuva vem batida pelo vento e entra sobretudo por remates, platibandas e soleiras.")]),
     "setubal": dict(nome="Setúbal", freg=[], fatores=[("Zona industrial e porto", "Armazéns e pavilhões com coberturas planas de grande área na zona industrial e portuária."), ("Perto do mar", "Junto ao mar e ao estuário, a humidade e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as.")]),
     "almada": dict(nome="Almada", freg=[], fatores=[("Prédios e condomínios", "Terraços de cobertura e garagens de prédios, onde a água entra por ralos, juntas e remates."), ("Perto do rio e do mar", "O vento e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as.")]),
-    "seixal": dict(nome="Seixal", freg=[], fatores=[("Prédios e condomínios", "Terraços de cobertura e garagens de condomínios."), ("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões com grandes áreas.")]),
-    "barreiro": dict(nome="Barreiro", freg=[], fatores=[("Zona industrial", "Armazéns e pavilhões com coberturas planas de grande área."), ("Prédios e condomínios", "Terraços de cobertura e garagens de condomínios.")]),
-    "montijo": dict(nome="Montijo", freg=[], fatores=[("Armazéns e logística", "Coberturas planas de armazéns e pavilhões com grandes áreas."), ("Moradias", "Terraços de moradias onde a área total pode ser grande.")]),
+    "seixal": dict(nome="Seixal", em="no", de="do", freg=[], fatores=[("Prédios e condomínios", "Terraços de cobertura e garagens de condomínios."), ("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões com grandes áreas.")]),
+    "barreiro": dict(nome="Barreiro", em="no", de="do", freg=[], fatores=[("Zona industrial", "Armazéns e pavilhões com coberturas planas de grande área."), ("Prédios e condomínios", "Terraços de cobertura e garagens de condomínios.")]),
+    "montijo": dict(nome="Montijo", em="no", de="do", freg=[], fatores=[("Armazéns e logística", "Coberturas planas de armazéns e pavilhões com grandes áreas."), ("Moradias", "Terraços de moradias onde a área total pode ser grande.")]),
     "palmela": dict(nome="Palmela", freg=[], fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões industriais e agrícolas com grandes áreas."), ("Moradias", "Terraços e coberturas planas de moradias com grandes áreas.")]),
     "sesimbra": dict(nome="Sesimbra", freg=[], fatores=[("Obra feita no concelho", "Cobertura plana de 25 m² em Sesimbra, mostrada como exemplo do nosso trabalho. O valor mínimo por obra é de 2.000 € sem IVA."), ("Perto do mar", "O vento e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as.")]),
     "cascais": dict(nome="Cascais", freg=[], fatores=[("Prédios e condomínios", "Terraços de cobertura e garagens de condomínios."), ("Perto do mar", "O vento e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as.")]),
     "oeiras": dict(nome="Oeiras", freg=[], fatores=[("Obra feita no concelho", "Terraço de 15 m² em Queijas, mostrado como exemplo do nosso trabalho. O valor mínimo por obra é de 2.000 € sem IVA."), ("Escritórios e condomínios", "Coberturas planas de edifícios de serviços e terraços de condomínios.")]),
-    "azambuja": dict(nome="Azambuja", em="na", freg=[], fatores=[("Armazéns e logística", "Coberturas planas de armazéns e pavilhões com grandes áreas junto à A1."), ("Moradias e quintas", "Terraços e anexos onde a área total pode ser grande.")]),
+    "azambuja": dict(nome="Azambuja", em="na", de="da", freg=[], fatores=[("Armazéns e logística", "Coberturas planas de armazéns e pavilhões com grandes áreas junto à A1."), ("Moradias e quintas", "Terraços e anexos onde a área total pode ser grande.")]),
     "santarem": dict(nome="Santarém", freg=[], fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões agrícolas e industriais com grandes áreas."), ("Condomínios", "Terraços de cobertura de prédios.")]),
-    "caldas-da-rainha": dict(nome="Caldas da Rainha", em="nas", freg=[], fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões com grandes áreas."), ("Chuva com vento", "No Oeste a chuva vem batida pelo vento e entra sobretudo por remates, platibandas e soleiras.")]),
+    "caldas-da-rainha": dict(nome="Caldas da Rainha", em="nas", de="das", freg=[], fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões com grandes áreas."), ("Chuva com vento", "No Oeste a chuva vem batida pelo vento e entra sobretudo por remates, platibandas e soleiras.")]),
     "obidos": dict(nome="Óbidos", em="em", freg=[], fatores=[("Hotelaria e moradias", "Terraços e coberturas planas de unidades hoteleiras e moradias com grandes áreas."), ("Chuva com vento", "No Oeste a chuva vem batida pelo vento e entra sobretudo por remates, platibandas e soleiras.")]),
     "peniche": dict(nome="Peniche", freg=[], fatores=[("Perto do mar", "O vento e a maresia desgastam mais depressa as telas expostas: o acabamento mineral protege-as."), ("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões com grandes áreas.")]),
     "leiria": dict(nome="Leiria", freg=[], fatores=[("Armazéns e pavilhões", "Coberturas planas de armazéns e pavilhões industriais com grandes áreas."), ("Condomínios", "Terraços de cobertura de prédios.")]),
@@ -559,7 +559,7 @@ def pagina(slug, p):
              + ('<p><a class="h-tel" href="/assets/apresentacao-lazar-souza.pdf" download>Descarregar apresentação (PDF, 6 páginas)</a></p>' if slug in ("empresas", "impermeabilizacao-condominios") else "")
              + f'</div>{calc}</div></section>\n')
     corpo += (precos if ordem_precos_topo else sec_fotos)
-    corpo += f'<section class="h-sec{" soft" if not ordem_precos_topo else ""}"><div class="wrap"><h2>{"O que inclui" if not p.get("local") else "Em " + e(p["local"]["nome"])}</h2><ul class="h-inclui">{inclui}</ul>'
+    corpo += f'<section class="h-sec{" soft" if not ordem_precos_topo else ""}"><div class="wrap"><h2>{"O que inclui" if not p.get("local") else p["local"].get("em", "em").capitalize() + " " + e(p["local"]["nome"])}</h2><ul class="h-inclui">{inclui}</ul>'
     corpo += f'<div class="h-texto" style="margin-top:18px">{texto}{local}</div></div></section>\n'
     if p.get("corte"):
         corpo += seccao_como(p["corte"])
@@ -721,7 +721,7 @@ OBRAS = {
     "sesimbra-cobertura-plana-25m2": dict(
         publicar=True, autorizacao_cliente=True,
         titulo="Obra: Cobertura Plana em Sesimbra, 25 m² | Lazar & Souza",
-        desc="Impermeabilização de uma cobertura plana de 25 m² em Sesimbra com tela asfáltica a maçarico, em faixas, com remates nas platibandas. Obra para um cliente particular.",
+        desc="Impermeabilização de uma cobertura plana de 25 m² em Sesimbra com tela asfáltica a maçarico, com remates nas platibandas. Obra para um cliente particular.",
         h1="Cobertura plana em Sesimbra", img="caso-cobertura-25m2.webp",
         ficha=[("Local", "Sesimbra"), ("Cliente", "Particular"), ("Área", "25 m²"), ("Tipo", "Cobertura plana"), ("Sistema", "Tela asfáltica Soprema aplicada a maçarico")],
         data="dezembro de 2026",
@@ -965,7 +965,8 @@ def pagina_indice(tipo):
     corpo = (f'<section class="h-hero slim"><img src="/assets/hero-obra-terraco-1600.webp" srcset="/assets/hero-obra-terraco-800.webp 800w, /assets/hero-obra-terraco-1600.webp 1600w" sizes="100vw" alt="Terraço com tela asfáltica aplicada numa obra" width="1600" height="1200" fetchpriority="high">'
              f'<div class="wrap"><p class="h-crumbs"><a href="/">Início</a> › {h1}</p><h1>{h1}</h1><p class="h-sub">{e(desc)}</p></div></section>'
              f'<section class="h-sec"><div class="wrap"><div class="h-servicos h-servicos-3">{cards}</div><p style="margin-top:24px"><a class="btn whatsapp big" href="/calculadora/">Calcular o preço da minha obra</a></p></div></section>')
-    return cabeca(f"{h1} | Lazar & Souza", desc, url, [crumbs]) + f"<main id=\"conteudo\">\n{corpo}\n</main>\n<footer></footer>\n</body>\n</html>\n"
+    titulo = "Obras de Impermeabilização Reais" if tipo == "obra" else h1
+    return cabeca(f"{titulo} | Lazar & Souza", desc, url, [crumbs]) + f"<main id=\"conteudo\">\n{corpo}\n</main>\n<footer></footer>\n</body>\n</html>\n"
 
 
 def avaliacoes_llms():
