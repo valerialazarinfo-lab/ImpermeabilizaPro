@@ -420,11 +420,17 @@ LOCAIS = {
         fatores=[("Edifícios antigos", "Terraços de cobertura com várias camadas antigas: muitas vezes é preciso remover antes de impermeabilizar."), ("Logística na cidade", "Acesso, estacionamento e licença de ocupação da via pública quando há contentor ou andaime.")]),
 }
 FOTOS_LOCAL = [["gaia_largo", "cobertura_mineral", "terraco_claraboia"], ["gaia_caso", "parede_imperalum", "gaia_rolo"], ["terraco_grua", "gaia_juntas", "aroeira"]]
+def titulo_zona(base):
+    """Nomes compridos: sem «Terraços e Coberturas», para o título não ser cortado no Google."""
+    longo = f"{base}: Terraços e Coberturas"
+    return f"{longo if len(longo) <= 62 else base} | Lazar & Souza"
+
+
 for i, (slug, d) in enumerate(LOCAIS.items()):
     n = d["nome"]
     em = d.get("em", "em")  # "na Amadora", "no Cadaval"
     PAGINAS["impermeabilizacao-" + slug] = dict(
-        titulo=f"Impermeabilização {em} {n}: Terraços e Coberturas | Lazar & Souza",
+        titulo=titulo_zona(f"Impermeabilização {em} {n}"),
         desc=f"Impermeabilização de coberturas planas, terraços e paredes {em} {n} para construtoras, condomínios e empresas. Sem área mínima.",
         eyebrow=f"IMPERMEABILIZAÇÃO · {n.upper()}", h1=f"Impermeabilização {em} {n}",
         sub=f"Coberturas planas, terraços e paredes {em} {n}, para construtoras, condomínios e empresas. Sem área mínima.",
@@ -805,7 +811,7 @@ GUIAS = {
         precos=[("material", "tela_1"), ("material", "tela_2"), ("material", "membrana_liquida"), ("acesso", "escadas")],
         faq=[("O preço inclui IVA?", "A tabela mostra os dois valores: primeiro sem IVA e depois com IVA a 23%."), ("Há um valor mínimo por obra?", "Sim: 2.000 € sem IVA por obra. Abaixo desse valor não fazemos orçamento automático.")]),
     "impermeabilizar-terraco-condominio": dict(
-        titulo="Impermeabilizar o Terraço do Condomínio: Quem Paga e Como Aprovar",
+        titulo="Terraço do Condomínio: Quem Paga a Impermeabilização",
         desc="O terraço de cobertura é parte comum do prédio. Quem paga a impermeabilização, como aprovar em assembleia e o que pedir nas propostas.",
         h1="Impermeabilizar o terraço do condomínio: quem paga e como aprovar", sup="terraco", cliente="condominio",
         resumo="O terraço de cobertura é parte comum do prédio, mesmo quando só uma fração o usa. A obra é normalmente decidida em assembleia e paga pelos condóminos na proporção da permilagem, com exceções.",
@@ -829,7 +835,7 @@ GUIAS = {
              ("Pintar o teto resolve?", "Não. Se a água vem do terraço, a mancha volta enquanto a entrada de água não for corrigida."),
              ("Fazem a reparação de só um canto do terraço?", f"Não fazemos pequenas reparações. Trabalhamos em terraços e coberturas.")]),
     "rececao-obra-impermeabilizacao": dict(
-        titulo="Receção da Obra de Impermeabilização: o que Verificar (Checklist)",
+        titulo="Receção de Obra de Impermeabilização: Checklist",
         desc="O que verificar no fim de uma obra de impermeabilização de terraço ou cobertura antes de a dar por concluída: remates, ralos, teste de alagamento e documentos.",
         h1="Receção da obra de impermeabilização: o que verificar antes de fechar", sup="cobertura_plana", cliente="condominio",
         resumo="No fim da obra, os pontos a ver são os mesmos onde a água costuma entrar: remates em platibandas e soleiras, ralos e juntas. Antes de tapar com pavimento ou proteção, é prática comum fazer um teste de alagamento. E vale a pena ficar com a descrição do sistema aplicado por escrito.",
@@ -851,7 +857,7 @@ GUIAS = {
         precos=[("material", "tela_1"), ("material", "tela_2"), ("material", "membrana_liquida")],
         faq=[("Porque é que os preços variam tanto?", "Sobretudo pela preparação, remoção do sistema antigo, remates e acessos, não tanto pelo material."), ("Vale a pena a proposta mais barata?", "Só se incluir o mesmo que as outras. Compare linha a linha.")]),
     "paredes-enterradas-obra-nova": dict(
-        titulo="Impermeabilização de Paredes Enterradas em Obra Nova: Quando e Como",
+        titulo="Paredes Enterradas em Obra Nova: como Impermeabilizar",
         desc="Quando impermeabilizar paredes enterradas numa obra nova, que sistema usar e o que coordenar com a construtora antes do aterro.",
         h1="Paredes enterradas em obra nova: quando e como impermeabilizar", sup="cave", cliente="empresa",
         resumo="A impermeabilização de paredes enterradas faz-se pelo lado de fora, depois da betonagem e antes do aterro. Depois do aterro, a reparação é muito mais cara.",
